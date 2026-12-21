@@ -1,0 +1,115 @@
+{
+  "dataset_name": "rq_multi_memory_retrieval_v1",
+  "repository_id": "rq",
+  "description": "RQ golden dataset subset for category 'multi_memory_retrieval' (6 queries).",
+  "queries": [
+    {
+      "id": "rq-multi-001",
+      "repository_id": "rq",
+      "query": "Explain RQ's scheduling and execution architecture.",
+      "category": "multi_memory_retrieval",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "e706471b-5b3a-4ed5-9f72-91bb33f5fdbf",
+        "3d12742b-aa91-456d-9aae-32b800f3c372",
+        "21abb5a8-335b-4a2d-9a95-cd81922ac987",
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff",
+        "c0883480-4665-4e8c-a456-2aae28e9f937"
+      ],
+      "relevance_grades": {
+        "e706471b-5b3a-4ed5-9f72-91bb33f5fdbf": 3,
+        "3d12742b-aa91-456d-9aae-32b800f3c372": 3,
+        "21abb5a8-335b-4a2d-9a95-cd81922ac987": 2,
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff": 2,
+        "c0883480-4665-4e8c-a456-2aae28e9f937": 2
+      }
+    },
+    {
+      "id": "rq-multi-002",
+      "repository_id": "rq",
+      "query": "What concurrency hazards exist between multiple RQ workers and schedulers sharing Redis?",
+      "category": "multi_memory_retrieval",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb",
+        "3d12742b-aa91-456d-9aae-32b800f3c372",
+        "d05558cd-bf19-41db-bdec-6e5ba997a322",
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8"
+      ],
+      "relevance_grades": {
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb": 3,
+        "3d12742b-aa91-456d-9aae-32b800f3c372": 3,
+        "d05558cd-bf19-41db-bdec-6e5ba997a322": 3,
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8": 2
+      }
+    },
+    {
+      "id": "rq-multi-003",
+      "repository_id": "rq",
+      "query": "What causes duplicate job execution in RQ and how is it prevented?",
+      "category": "multi_memory_retrieval",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968",
+        "3d12742b-aa91-456d-9aae-32b800f3c372",
+        "d05558cd-bf19-41db-bdec-6e5ba997a322"
+      ],
+      "relevance_grades": {
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968": 3,
+        "3d12742b-aa91-456d-9aae-32b800f3c372": 3,
+        "d05558cd-bf19-41db-bdec-6e5ba997a322": 2
+      }
+    },
+    {
+      "id": "rq-multi-004",
+      "repository_id": "rq",
+      "query": "How do deployment mismatches between job producers and workers cause failures?",
+      "category": "multi_memory_retrieval",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "87635dd7-a65b-4476-b24c-71956e707fae",
+        "f6d87046-8acd-4bdb-900d-3cf5b5183e7b",
+        "97c72fa3-3871-4320-b91d-ad1c756b3ba0"
+      ],
+      "relevance_grades": {
+        "87635dd7-a65b-4476-b24c-71956e707fae": 3,
+        "f6d87046-8acd-4bdb-900d-3cf5b5183e7b": 3,
+        "97c72fa3-3871-4320-b91d-ad1c756b3ba0": 1
+      }
+    },
+    {
+      "id": "rq-multi-005",
+      "repository_id": "rq",
+      "query": "Which Redis data integrity issues affect RQ job tracking and cleanup?",
+      "category": "multi_memory_retrieval",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "d05558cd-bf19-41db-bdec-6e5ba997a322",
+        "1a395a6c-f698-4cf3-a0f7-f889114c73c5",
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8",
+        "fb7b8e22-ea5b-4120-b396-37cfb911f169"
+      ],
+      "relevance_grades": {
+        "d05558cd-bf19-41db-bdec-6e5ba997a322": 3,
+        "1a395a6c-f698-4cf3-a0f7-f889114c73c5": 3,
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8": 2,
+        "fb7b8e22-ea5b-4120-b396-37cfb911f169": 2
+      }
+    },
+    {
+      "id": "rq-multi-006",
+      "repository_id": "rq",
+      "query": "How do worker lifecycle options like burst mode and max_idle_time control shutdown?",
+      "category": "multi_memory_retrieval",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "53dc4dbe-88e7-4d91-b75b-bb98116f0428",
+        "6a188a1b-02f2-4d00-8999-1ac9b34eabc2"
+      ],
+      "relevance_grades": {
+        "53dc4dbe-88e7-4d91-b75b-bb98116f0428": 3,
+        "6a188a1b-02f2-4d00-8999-1ac9b34eabc2": 3
+      }
+    }
+  ]
+}

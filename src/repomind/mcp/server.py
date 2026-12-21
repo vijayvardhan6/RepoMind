@@ -44,10 +44,11 @@ def create_mcp_server(settings: Settings | None = None) -> FastMCP[MCPRuntime]:
     @mcp.tool(
         name="search_memories",
         description=(
-            "Search repository engineering memories using natural-language semantic search. "
+            "Search repository engineering memories using hybrid semantic + full-text search "
+            "with historical intent, provenance, and related-memory discovery. "
             "Enforces repository_id isolation and optional service, module, memory_type, and "
-            "lifecycle status filters. Returns matching memories with similarity scores and "
-            "source_references."
+            "lifecycle status filters. Returns matching memories, related_memories, similarity "
+            "scores, and source_references."
         ),
     )
     async def search_memories(
@@ -131,10 +132,20 @@ def create_mcp_server(settings: Settings | None = None) -> FastMCP[MCPRuntime]:
             async with session_scope(session_factory) as session:
                 memory_service, search_service = create_services(session, runtime)
                 source_memory = await memory_service.get_memory(repo_id, parsed_id)
+                ref_labels = [
+                    " ".join(
+                        p
+                        for p in (ref.ref_type, ref.external_id, ref.description)
+                        if p
+                    )
+                    for ref in source_memory.source_references
+                ]
                 query_text = build_embedding_text(
                     title=source_memory.title,
                     memory_type=source_memory.memory_type,
                     content=source_memory.content,
+                    tags=source_memory.tags,
+                    source_references=ref_labels,
                 )
                 search_request = SemanticSearchRequest(
                     query=query_text,
@@ -143,9 +154,14 @@ def create_mcp_server(settings: Settings | None = None) -> FastMCP[MCPRuntime]:
                 )
                 search_response = await search_service.search(search_request)
 
-            related = [
-                item for item in search_response.results if item.memory.id != source_memory.id
-            ][:top_k]
+            seen_ids = {source_memory.id}
+            related: list[Any] = []
+            for item in [*search_response.results, *search_response.related_memories]:
+                if item.memory.id not in seen_ids:
+                    seen_ids.add(item.memory.id)
+                    related.append(item)
+                if len(related) >= top_k:
+                    break
             return SemanticSearchResponse(
                 query=source_memory.title,
                 repository_id=repo_id,

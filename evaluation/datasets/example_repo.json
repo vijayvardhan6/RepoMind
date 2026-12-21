@@ -1,0 +1,63 @@
+{
+  "dataset_name": "example_repo_template",
+  "repository_id": "example/repomind-demo",
+  "description": "Template golden dataset showing all supported query categories, optional metadata filters, graded relevance labels, and negative retrieval cases. Replace placeholder UUIDs with real memory UUIDs from your RepoMind database before running meaningful evaluations.",
+  "queries": [
+    {
+      "id": "direct-001",
+      "query": "Why do we use pgvector cosine similarity for memory retrieval?",
+      "category": "direct_retrieval",
+      "expected_memory_ids": [
+        "00000000-0000-0000-0000-000000000001"
+      ],
+      "notes": "Direct lookup of an architectural decision memory."
+    },
+    {
+      "id": "semantic-001",
+      "query": "How should database connection pools be cleaned up on shutdown?",
+      "category": "semantic_retrieval",
+      "expected_memory_ids": [
+        "00000000-0000-0000-0000-000000000002",
+        "00000000-0000-0000-0000-000000000003"
+      ],
+      "relevance_grades": {
+        "00000000-0000-0000-0000-000000000002": 3,
+        "00000000-0000-0000-0000-000000000003": 1
+      },
+      "notes": "Semantic paraphrase with graded relevance labels (3 = primary, 1 = supporting)."
+    },
+    {
+      "id": "conceptual-001",
+      "query": "What pitfalls affect embedding generation retries under rate limits?",
+      "category": "conceptual_retrieval",
+      "expected_memory_ids": [
+        "00000000-0000-0000-0000-000000000004"
+      ],
+      "notes": "Conceptual query across operational knowledge and pitfalls."
+    },
+    {
+      "id": "filter-001",
+      "query": "Recent active decisions for the search service",
+      "category": "metadata_filter",
+      "expected_memory_ids": [
+        "00000000-0000-0000-0000-000000000001"
+      ],
+      "filters": {
+        "memory_type": ["decision"],
+        "status": ["active"],
+        "service_name": "search"
+      },
+      "notes": "Verifies SQL-level metadata filters narrow results as expected."
+    },
+    {
+      "id": "negative-001",
+      "query": "Quantum blockchain consensus tuning parameters for GPU mining",
+      "category": "negative_retrieval",
+      "expected_memory_ids": [],
+      "filters": {
+        "min_similarity": 0.7
+      },
+      "notes": "Unrelated topic; expects zero returned memories above the similarity threshold."
+    }
+  ]
+}

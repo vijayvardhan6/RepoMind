@@ -1,0 +1,7 @@
+api_base_url: "http://localhost:8000"
+search_endpoint: "/api/v1/memories/search"
+default_top_k: 10
+default_min_similarity: 0.0
+dataset_path: "evaluation/datasets"
+results_dir: "evaluation/results"
+timeout_seconds: 30.0

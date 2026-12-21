@@ -66,6 +66,7 @@ class SemanticSearchResultItem(BaseSchema):
 
     memory: MemoryResponse
     similarity: float = Field(ge=0.0, le=1.0)
+    match_reasons: list[str] = Field(default_factory=list)
 
 
 class SemanticSearchResponse(BaseSchema):
@@ -75,3 +76,4 @@ class SemanticSearchResponse(BaseSchema):
     repository_id: str
     total: int = Field(ge=0)
     results: list[SemanticSearchResultItem] = Field(default_factory=list)
+    related_memories: list[SemanticSearchResultItem] = Field(default_factory=list)

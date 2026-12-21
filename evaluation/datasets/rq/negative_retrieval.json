@@ -1,0 +1,79 @@
+{
+  "dataset_name": "rq_negative_retrieval_v1",
+  "repository_id": "rq",
+  "description": "RQ golden dataset subset for category 'negative_retrieval' (6 queries).",
+  "queries": [
+    {
+      "id": "rq-neg-001",
+      "repository_id": "rq",
+      "query": "Does RQ require Kubernetes to execute workers?",
+      "category": "negative_retrieval",
+      "answerability": "unanswerable",
+      "expected_memory_ids": [],
+      "filters": {
+        "min_similarity": 0.75
+      },
+      "notes": "No RQ memory mentions Kubernetes."
+    },
+    {
+      "id": "rq-neg-002",
+      "repository_id": "rq",
+      "query": "How does RQ configure RabbitMQ AMQP virtual hosts and exchanges?",
+      "category": "negative_retrieval",
+      "answerability": "unanswerable",
+      "expected_memory_ids": [],
+      "filters": {
+        "min_similarity": 0.75
+      },
+      "notes": "RQ uses Redis; no RabbitMQ or AMQP memories exist."
+    },
+    {
+      "id": "rq-neg-003",
+      "repository_id": "rq",
+      "query": "What Prometheus Grafana dashboard YAML template ships with RQ?",
+      "category": "negative_retrieval",
+      "answerability": "unanswerable",
+      "expected_memory_ids": [],
+      "filters": {
+        "min_similarity": 0.75
+      },
+      "notes": "No Prometheus or Grafana dashboard memories exist."
+    },
+    {
+      "id": "rq-neg-004",
+      "repository_id": "rq",
+      "query": "How do I enable OAuth2 SSO login on the RQ web dashboard?",
+      "category": "negative_retrieval",
+      "answerability": "unanswerable",
+      "expected_memory_ids": [],
+      "filters": {
+        "min_similarity": 0.75
+      },
+      "notes": "No authentication or web dashboard memories exist."
+    },
+    {
+      "id": "rq-neg-005",
+      "repository_id": "rq",
+      "query": "What PostgreSQL partition key strategy does RQ use for job archives?",
+      "category": "negative_retrieval",
+      "answerability": "unanswerable",
+      "expected_memory_ids": [],
+      "filters": {
+        "min_similarity": 0.75
+      },
+      "notes": "RQ stores jobs in Redis, not PostgreSQL partitions."
+    },
+    {
+      "id": "rq-neg-006",
+      "repository_id": "rq",
+      "query": "How does RQ tune Kafka consumer group rebalance timeouts?",
+      "category": "negative_retrieval",
+      "answerability": "unanswerable",
+      "expected_memory_ids": [],
+      "filters": {
+        "min_similarity": 0.75
+      },
+      "notes": "No Kafka memories exist."
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "dataset_name": "rq_hard_negative_v1",
+  "repository_id": "rq",
+  "description": "RQ golden dataset subset for category 'hard_negative' (5 queries).",
+  "queries": [
+    {
+      "id": "rq-hardneg-001",
+      "repository_id": "rq",
+      "query": "Does increasing result_ttl increase the time a queued job can wait before execution?",
+      "category": "hard_negative",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "575f7a7c-5bfc-4cf5-a1f2-77d2861223ad",
+        "1a395a6c-f698-4cf3-a0f7-f889114c73c5"
+      ],
+      "relevance_grades": {
+        "575f7a7c-5bfc-4cf5-a1f2-77d2861223ad": 3,
+        "1a395a6c-f698-4cf3-a0f7-f889114c73c5": 1
+      },
+      "notes": "False premise trap directly refuted by 575f7a7c (ttl controls queued wait, result_ttl controls completed retention)."
+    },
+    {
+      "id": "rq-hardneg-002",
+      "repository_id": "rq",
+      "query": "Does passing multiple queues to one RQ worker make it execute jobs in parallel?",
+      "category": "hard_negative",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "442dcda4-f2b2-473b-bb95-5713a0c5be25",
+        "d4f7e71e-9be9-41ca-83e6-8d408688af77"
+      ],
+      "relevance_grades": {
+        "442dcda4-f2b2-473b-bb95-5713a0c5be25": 3,
+        "d4f7e71e-9be9-41ca-83e6-8d408688af77": 2
+      },
+      "notes": "False premise trap refuted by 442dcda4 (one job at a time; multiple queues only set priority order)."
+    },
+    {
+      "id": "rq-hardneg-003",
+      "repository_id": "rq",
+      "query": "Does CronScheduler execute periodic job functions directly inside the scheduler process?",
+      "category": "hard_negative",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "e706471b-5b3a-4ed5-9f72-91bb33f5fdbf"
+      ],
+      "relevance_grades": {
+        "e706471b-5b3a-4ed5-9f72-91bb33f5fdbf": 3
+      },
+      "notes": "False premise trap refuted by e706471b (CronScheduler only enqueues; separate workers execute)."
+    },
+    {
+      "id": "rq-hardneg-004",
+      "repository_id": "rq",
+      "query": "Do immediate retries with Retry(max=3) require starting workers with --with-scheduler?",
+      "category": "hard_negative",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "21abb5a8-335b-4a2d-9a95-cd81922ac987"
+      ],
+      "relevance_grades": {
+        "21abb5a8-335b-4a2d-9a95-cd81922ac987": 3
+      },
+      "notes": "Subtle misconception refuted by 21abb5a8 (only non-zero interval delayed retries require --with-scheduler)."
+    },
+    {
+      "id": "rq-hardneg-005",
+      "repository_id": "rq",
+      "query": "Does RQ provide automatic fair scheduling across high, default, and low priority queues?",
+      "category": "hard_negative",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "d4f7e71e-9be9-41ca-83e6-8d408688af77"
+      ],
+      "relevance_grades": {
+        "d4f7e71e-9be9-41ca-83e6-8d408688af77": 3
+      },
+      "notes": "False premise trap refuted by d4f7e71e (strict queue-order prioritization; low queues can starve)."
+    }
+  ]
+}

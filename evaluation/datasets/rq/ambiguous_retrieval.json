@@ -1,0 +1,92 @@
+{
+  "dataset_name": "rq_ambiguous_retrieval_v1",
+  "repository_id": "rq",
+  "description": "RQ golden dataset subset for category 'ambiguous_retrieval' (4 queries).",
+  "queries": [
+    {
+      "id": "rq-ambig-001",
+      "repository_id": "rq",
+      "query": "How does RQ handle worker failures?",
+      "category": "ambiguous_retrieval",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968",
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb",
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff",
+        "c0883480-4665-4e8c-a456-2aae28e9f937",
+        "6a188a1b-02f2-4d00-8999-1ac9b34eabc2"
+      ],
+      "relevance_grades": {
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968": 3,
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8": 3,
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb": 3,
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff": 2,
+        "c0883480-4665-4e8c-a456-2aae28e9f937": 2,
+        "6a188a1b-02f2-4d00-8999-1ac9b34eabc2": 2
+      },
+      "notes": "Broad query spanning post-commit errors, worker crashes after BLPOP, stale execution leases, child crash containment, and Redis timeout recovery."
+    },
+    {
+      "id": "rq-ambig-002",
+      "repository_id": "rq",
+      "query": "Why did my job disappear or fail to run?",
+      "category": "ambiguous_retrieval",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8",
+        "1a395a6c-f698-4cf3-a0f7-f889114c73c5",
+        "575f7a7c-5bfc-4cf5-a1f2-77d2861223ad",
+        "87635dd7-a65b-4476-b24c-71956e707fae",
+        "f6d87046-8acd-4bdb-900d-3cf5b5183e7b",
+        "21abb5a8-335b-4a2d-9a95-cd81922ac987"
+      ],
+      "relevance_grades": {
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8": 3,
+        "1a395a6c-f698-4cf3-a0f7-f889114c73c5": 2,
+        "575f7a7c-5bfc-4cf5-a1f2-77d2861223ad": 2,
+        "87635dd7-a65b-4476-b24c-71956e707fae": 2,
+        "f6d87046-8acd-4bdb-900d-3cf5b5183e7b": 2,
+        "21abb5a8-335b-4a2d-9a95-cd81922ac987": 1
+      }
+    },
+    {
+      "id": "rq-ambig-003",
+      "repository_id": "rq",
+      "query": "Redis configuration best practices for RQ",
+      "category": "ambiguous_retrieval",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "97c72fa3-3871-4320-b91d-ad1c756b3ba0",
+        "fb7b8e22-ea5b-4120-b396-37cfb911f169",
+        "6a188a1b-02f2-4d00-8999-1ac9b34eabc2",
+        "3d12742b-aa91-456d-9aae-32b800f3c372"
+      ],
+      "relevance_grades": {
+        "97c72fa3-3871-4320-b91d-ad1c756b3ba0": 3,
+        "fb7b8e22-ea5b-4120-b396-37cfb911f169": 2,
+        "6a188a1b-02f2-4d00-8999-1ac9b34eabc2": 2,
+        "3d12742b-aa91-456d-9aae-32b800f3c372": 1
+      }
+    },
+    {
+      "id": "rq-ambig-004",
+      "repository_id": "rq",
+      "query": "How do RQ retries work?",
+      "category": "ambiguous_retrieval",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "21abb5a8-335b-4a2d-9a95-cd81922ac987",
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968",
+        "d05558cd-bf19-41db-bdec-6e5ba997a322",
+        "8f3aea91-a450-45ff-8e01-94bf53cb5d05"
+      ],
+      "relevance_grades": {
+        "21abb5a8-335b-4a2d-9a95-cd81922ac987": 3,
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968": 3,
+        "d05558cd-bf19-41db-bdec-6e5ba997a322": 2,
+        "8f3aea91-a450-45ff-8e01-94bf53cb5d05": 1
+      }
+    }
+  ]
+}

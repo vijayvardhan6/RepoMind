@@ -1,0 +1,101 @@
+{
+  "dataset_name": "rq_direct_retrieval_v1",
+  "repository_id": "rq",
+  "description": "RQ golden dataset subset for category 'direct_retrieval' (7 queries).",
+  "queries": [
+    {
+      "id": "rq-direct-001",
+      "repository_id": "rq",
+      "query": "Why does RQ fork a process for every job?",
+      "category": "direct_retrieval",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "c0883480-4665-4e8c-a456-2aae28e9f937",
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff"
+      ],
+      "relevance_grades": {
+        "c0883480-4665-4e8c-a456-2aae28e9f937": 3,
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff": 3
+      },
+      "notes": "Both work-horse isolation memories directly explain the fetch-fork-execute lifecycle."
+    },
+    {
+      "id": "rq-direct-002",
+      "repository_id": "rq",
+      "query": "Why must first_seen metadata be deleted when jobs leave the IntermediateQueue?",
+      "category": "direct_retrieval",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "d05558cd-bf19-41db-bdec-6e5ba997a322"
+      ],
+      "relevance_grades": {
+        "d05558cd-bf19-41db-bdec-6e5ba997a322": 3
+      }
+    },
+    {
+      "id": "rq-direct-003",
+      "repository_id": "rq",
+      "query": "What flag must be passed to RQ workers to process delayed retries?",
+      "category": "direct_retrieval",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "21abb5a8-335b-4a2d-9a95-cd81922ac987"
+      ],
+      "relevance_grades": {
+        "21abb5a8-335b-4a2d-9a95-cd81922ac987": 3
+      }
+    },
+    {
+      "id": "rq-direct-004",
+      "repository_id": "rq",
+      "query": "How many recent execution results does RQ retain per job?",
+      "category": "direct_retrieval",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "8f3aea91-a450-45ff-8e01-94bf53cb5d05"
+      ],
+      "relevance_grades": {
+        "8f3aea91-a450-45ff-8e01-94bf53cb5d05": 3
+      }
+    },
+    {
+      "id": "rq-direct-005",
+      "repository_id": "rq",
+      "query": "What does the --burst option do on an RQ worker?",
+      "category": "direct_retrieval",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "53dc4dbe-88e7-4d91-b75b-bb98116f0428"
+      ],
+      "relevance_grades": {
+        "53dc4dbe-88e7-4d91-b75b-bb98116f0428": 3
+      }
+    },
+    {
+      "id": "rq-direct-006",
+      "repository_id": "rq",
+      "query": "Why is pickle serialization unsafe with untrusted Redis instances?",
+      "category": "direct_retrieval",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "97c72fa3-3871-4320-b91d-ad1c756b3ba0"
+      ],
+      "relevance_grades": {
+        "97c72fa3-3871-4320-b91d-ad1c756b3ba0": 3
+      }
+    },
+    {
+      "id": "rq-direct-007",
+      "repository_id": "rq",
+      "query": "How does RQ prevent WRONGTYPE errors caused by rate-limit key suffixes?",
+      "category": "direct_retrieval",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "fb7b8e22-ea5b-4120-b396-37cfb911f169"
+      ],
+      "relevance_grades": {
+        "fb7b8e22-ea5b-4120-b396-37cfb911f169": 3
+      }
+    }
+  ]
+}

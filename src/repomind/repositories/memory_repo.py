@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from uuid import UUID
 
-from sqlalchemy import func, select
+from sqlalchemy import func, literal, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -14,9 +14,129 @@ from repomind.models.memory import (
     MemoryFeedback,
     MemorySourceReference,
 )
-from repomind.schemas.enums import EmbeddingStatus, MemoryStatus
+from repomind.schemas.enums import (
+    EmbeddingStatus,
+    MemoryStatus,
+    MemoryType,
+    SourceRefType,
+)
 from repomind.schemas.memory import MemoryListFilters
 from repomind.schemas.search import SemanticSearchRequest
+from repomind.services.query_analysis import QueryAnalysis
+
+_RATIONALE_MARKERS = (
+    "motivation",
+    "rationale",
+    "instead of",
+    "originally",
+    "because",
+    "prevent",
+    "avoid",
+    "exit",
+    "status 0",
+    "introduced",
+    "systemd",
+    "docker",
+    "survive",
+)
+
+_ISSUE_MARKERS = (
+    "limitation",
+    "limitations",
+    "outage",
+    "without enforcing",
+    "bug",
+    "fail",
+    "exceed",
+    "issue",
+)
+
+
+def _score_candidate(
+    memory: Memory,
+    vector_sim: float,
+    fts_rank: float,
+    query_analysis: QueryAnalysis | None,
+) -> float:
+    """Compute a bounded [0.0, 1.0] hybrid relevance score for a candidate memory."""
+    clamped_vec = max(0.0, min(1.0, float(vector_sim)))
+    if query_analysis is None:
+        return clamped_vec
+
+    fts_score = (fts_rank / (1.0 + fts_rank)) if fts_rank > 0.0 else 0.0
+
+    # Tag overlap score
+    tag_tokens = {t.lower().replace("-", "_") for t in memory.tags}
+    tag_subtokens = {
+        part
+        for t in memory.tags
+        for part in t.lower().replace("-", "_").split("_")
+        if part
+    }
+    all_tag_terms = tag_tokens | tag_subtokens
+    kw_set = set(query_analysis.keywords)
+    if kw_set and all_tag_terms:
+        matches = len(kw_set & all_tag_terms)
+        tag_score = min(1.0, matches / min(len(kw_set), 4))
+    else:
+        tag_score = 0.0
+
+    # Provenance & external reference score
+    ref_score = 0.0
+    refs = memory.source_references or []
+    if query_analysis.external_refs:
+        for ref in refs:
+            ext = (ref.external_id or "").lower()
+            url = (ref.url or "").lower()
+            if any(r in ext or r in url for r in query_analysis.external_refs):
+                ref_score = 1.0
+                break
+    if ref_score == 0.0:
+        ref_types = {ref.ref_type for ref in refs}
+        origin_refs = {
+            SourceRefType.PULL_REQUEST.value,
+            SourceRefType.COMMIT.value,
+            SourceRefType.DOCUMENT.value,
+        }
+        issue_refs = {SourceRefType.ISSUE.value, SourceRefType.INCIDENT.value}
+        if (query_analysis.prefers_origin and ref_types & origin_refs) or (
+            query_analysis.prefers_issues and ref_types & issue_refs
+        ):
+            ref_score = 0.5
+
+    # Memory type & rationale/issue intent alignment
+    intent_score = 0.0
+    text_lower = f"{memory.title} {memory.content}".lower()
+    if query_analysis.prefers_origin:
+        if memory.memory_type == MemoryType.DECISION.value:
+            intent_score += 0.6
+        elif memory.memory_type == MemoryType.PATTERN.value:
+            intent_score += 0.35
+        elif memory.memory_type == MemoryType.CONSTRAINT.value:
+            intent_score += 0.15
+        marker_hits = sum(1 for m in _RATIONALE_MARKERS if m in text_lower)
+        intent_score += min(0.4, marker_hits * 0.15)
+    if query_analysis.prefers_issues:
+        if memory.memory_type in {MemoryType.INCIDENT.value, MemoryType.PITFALL.value}:
+            intent_score += 0.6
+        elif memory.memory_type == MemoryType.CONSTRAINT.value:
+            intent_score += 0.35
+        marker_hits = sum(1 for m in _ISSUE_MARKERS if m in text_lower)
+        intent_score += min(0.4, marker_hits * 0.15)
+    intent_score = min(1.0, intent_score)
+
+    status_adj = -0.04 if memory.status == MemoryStatus.SUPERSEDED.value else 0.0
+    conf_score = max(0.0, min(1.0, float(memory.confidence)))
+
+    combined = (
+        0.70 * clamped_vec
+        + 0.14 * fts_score
+        + 0.08 * tag_score
+        + 0.08 * max(ref_score, intent_score)
+        + 0.02 * conf_score
+        + status_adj
+    )
+    return max(0.0, min(1.0, combined))
 
 
 class MemoryRepository:
@@ -133,24 +253,51 @@ class MemoryRepository:
         embedding_provider: str,
         embedding_model: str,
         filters: SemanticSearchRequest,
+        query_analysis: QueryAnalysis | None = None,
     ) -> list[tuple[Memory, float]]:
-        """Perform pgvector cosine similarity search with SQL-level metadata filters."""
+        """Perform hybrid pgvector + PostgreSQL FTS search with metadata and intent ranking."""
         distance = MemoryEmbedding.embedding.cosine_distance(query_vector)
         similarity = (1.0 - distance).label("similarity")
 
-        conditions = [
+        or_tsquery_str = query_analysis.build_or_tsquery() if query_analysis is not None else ""
+        if or_tsquery_str:
+            tsvector_expr = func.to_tsvector(
+                "english",
+                func.concat_ws(
+                    " ",
+                    Memory.title,
+                    Memory.content,
+                    func.array_to_string(Memory.tags, " "),
+                ),
+            )
+            tsquery_expr = func.to_tsquery("english", or_tsquery_str)
+            fts_rank_expr = func.ts_rank_cd(tsvector_expr, tsquery_expr).label("fts_rank")
+        else:
+            tsvector_expr = None
+            tsquery_expr = None
+            fts_rank_expr = literal(0.0).label("fts_rank")
+
+        base_conditions = [
             Memory.repository_id == repository_id,
             MemoryEmbedding.status == EmbeddingStatus.READY.value,
             MemoryEmbedding.embedding.is_not(None),
             MemoryEmbedding.provider == embedding_provider,
             MemoryEmbedding.embedding_model == embedding_model,
-            distance <= (1.0 - filters.min_similarity),
         ]
 
         if filters.status:
-            conditions.append(Memory.status.in_([s.value for s in filters.status]))
+            base_conditions.append(Memory.status.in_([s.value for s in filters.status]))
+        elif query_analysis is not None and query_analysis.is_historical:
+            base_conditions.append(
+                Memory.status.notin_(
+                    [
+                        MemoryStatus.REJECTED.value,
+                        MemoryStatus.DEPRECATED.value,
+                    ]
+                )
+            )
         else:
-            conditions.append(
+            base_conditions.append(
                 Memory.status.notin_(
                     [
                         MemoryStatus.REJECTED.value,
@@ -161,29 +308,165 @@ class MemoryRepository:
             )
 
         if filters.memory_type:
-            conditions.append(Memory.memory_type.in_([t.value for t in filters.memory_type]))
+            base_conditions.append(Memory.memory_type.in_([t.value for t in filters.memory_type]))
         if filters.scope is not None:
-            conditions.append(Memory.scope == filters.scope.value)
+            base_conditions.append(Memory.scope == filters.scope.value)
         if filters.service_name is not None:
-            conditions.append(Memory.service_name == filters.service_name)
+            base_conditions.append(Memory.service_name == filters.service_name)
         if filters.module_name is not None:
-            conditions.append(Memory.module_name == filters.module_name)
+            base_conditions.append(Memory.module_name == filters.module_name)
         if filters.tags:
-            conditions.append(Memory.tags.overlap(filters.tags))
+            base_conditions.append(Memory.tags.overlap(filters.tags))
 
-        stmt = (
-            select(Memory, similarity)
+        candidate_limit = min(max(filters.top_k * 5, 50), 200)
+        vector_conditions = [*base_conditions, distance <= (1.0 - filters.min_similarity)]
+
+        vector_stmt = (
+            select(Memory, similarity, fts_rank_expr)
             .join(MemoryEmbedding, MemoryEmbedding.memory_id == Memory.id)
-            .where(*conditions)
+            .where(*vector_conditions)
             .options(selectinload(Memory.source_references))
             .order_by(distance.asc())
-            .limit(filters.top_k)
+            .limit(candidate_limit)
         )
-        rows = (await self._session.execute(stmt)).all()
-        return [
-            (memory, max(0.0, min(1.0, float(score))))
-            for memory, score in rows
+        vector_rows = (await self._session.execute(vector_stmt)).all()
+
+        candidates: dict[UUID, tuple[Memory, float, float]] = {}
+        for memory, vec_sim, fts_rank in vector_rows:
+            candidates[memory.id] = (
+                memory,
+                max(0.0, min(1.0, float(vec_sim))),
+                max(0.0, float(fts_rank or 0.0)),
+            )
+
+        # Supplement with top lexical / external_ref matches when no strict min_similarity is set
+        if tsvector_expr is not None and tsquery_expr is not None and filters.min_similarity == 0.0:
+            lexical_filters = [tsvector_expr.op("@@")(tsquery_expr)]
+            if query_analysis is not None and query_analysis.external_refs:
+                ref_subq = (
+                    select(MemorySourceReference.memory_id)
+                    .where(
+                        or_(
+                            *[
+                                MemorySourceReference.external_id.ilike(f"%{ref}%")
+                                for ref in query_analysis.external_refs
+                            ]
+                        )
+                    )
+                )
+                lexical_filters.append(Memory.id.in_(ref_subq))
+
+            lexical_stmt = (
+                select(Memory, similarity, fts_rank_expr)
+                .join(MemoryEmbedding, MemoryEmbedding.memory_id == Memory.id)
+                .where(*base_conditions, or_(*lexical_filters))
+                .options(selectinload(Memory.source_references))
+                .order_by(fts_rank_expr.desc(), distance.asc())
+                .limit(min(max(filters.top_k * 2, 20), 50))
+            )
+            lexical_rows = (await self._session.execute(lexical_stmt)).all()
+            for memory, vec_sim, fts_rank in lexical_rows:
+                if memory.id not in candidates:
+                    candidates[memory.id] = (
+                        memory,
+                        max(0.0, min(1.0, float(vec_sim))),
+                        max(0.0, float(fts_rank or 0.0)),
+                    )
+
+        scored = [
+            (
+                memory,
+                _score_candidate(memory, vec_sim, fts_rank, query_analysis),
+            )
+            for memory, vec_sim, fts_rank in candidates.values()
         ]
+        scored.sort(key=lambda item: item[1], reverse=True)
+        return scored[: filters.top_k]
+
+    async def find_related_memories(
+        self,
+        *,
+        repository_id: str,
+        seed_memories: list[Memory],
+        exclude_ids: set[UUID],
+        limit: int = 5,
+        include_superseded: bool = False,
+    ) -> list[tuple[Memory, float]]:
+        """Discover related memories in the same repository via tags, modules, paths, and links."""
+        if not seed_memories or limit <= 0:
+            return []
+
+        seed_ids = {m.id for m in seed_memories}
+        seed_tags = sorted(
+            {t for m in seed_memories for t in (m.tags or []) if t.lower() != repository_id.lower()}
+        )
+        seed_modules = sorted({m.module_name for m in seed_memories if m.module_name})
+        seed_paths = sorted({p for m in seed_memories for p in (m.scope_paths or [])})
+        linked_parent_ids = {
+            m.supersedes_memory_id for m in seed_memories if m.supersedes_memory_id is not None
+        }
+
+        relation_clauses = []
+        if seed_tags:
+            relation_clauses.append(Memory.tags.overlap(seed_tags))
+        if seed_modules:
+            relation_clauses.append(Memory.module_name.in_(seed_modules))
+        if seed_paths:
+            relation_clauses.append(Memory.scope_paths.overlap(seed_paths))
+        if linked_parent_ids:
+            relation_clauses.append(Memory.id.in_(linked_parent_ids))
+        if seed_ids:
+            relation_clauses.append(Memory.supersedes_memory_id.in_(seed_ids))
+
+        if not relation_clauses:
+            return []
+
+        excluded_statuses = [MemoryStatus.REJECTED.value, MemoryStatus.DEPRECATED.value]
+        if not include_superseded:
+            excluded_statuses.append(MemoryStatus.SUPERSEDED.value)
+
+        conditions = [
+            Memory.repository_id == repository_id,
+            Memory.status.notin_(excluded_statuses),
+            or_(*relation_clauses),
+        ]
+        if exclude_ids:
+            conditions.append(Memory.id.notin_(exclude_ids))
+
+        stmt = (
+            select(Memory)
+            .where(*conditions)
+            .options(selectinload(Memory.source_references))
+            .limit(min(limit * 4, 40))
+        )
+        rows = list((await self._session.execute(stmt)).scalars().all())
+
+        seed_tag_set = set(seed_tags)
+        seed_module_set = set(seed_modules)
+        seed_path_set = set(seed_paths)
+        seed_types = {m.memory_type for m in seed_memories}
+
+        related_scored: list[tuple[Memory, float]] = []
+        for candidate in rows:
+            score = 0.0
+            if candidate.id in linked_parent_ids or candidate.supersedes_memory_id in seed_ids:
+                score += 0.55
+            shared_tags = len(seed_tag_set.intersection(candidate.tags or []))
+            if seed_tag_set and shared_tags:
+                score += 0.35 * min(1.0, shared_tags / min(len(seed_tag_set), 4))
+            if candidate.module_name and candidate.module_name in seed_module_set:
+                score += 0.2
+            if seed_path_set.intersection(candidate.scope_paths or []):
+                score += 0.2
+            if (
+                candidate.memory_type == MemoryType.DECISION.value
+                and MemoryType.DECISION.value not in seed_types
+            ):
+                score += 0.1
+            related_scored.append((candidate, max(0.0, min(1.0, score))))
+
+        related_scored.sort(key=lambda item: item[1], reverse=True)
+        return related_scored[:limit]
 
     async def create_feedback(self, feedback: MemoryFeedback) -> MemoryFeedback:
         """Persist a MemoryFeedback record without modifying the target memory."""

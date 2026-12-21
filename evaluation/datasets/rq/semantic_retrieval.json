@@ -1,0 +1,102 @@
+{
+  "dataset_name": "rq_semantic_retrieval_v1",
+  "repository_id": "rq",
+  "description": "RQ golden dataset subset for category 'semantic_retrieval' (7 queries).",
+  "queries": [
+    {
+      "id": "rq-semantic-001",
+      "repository_id": "rq",
+      "query": "How does RQ isolate failures between job executions?",
+      "category": "semantic_retrieval",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff",
+        "c0883480-4665-4e8c-a456-2aae28e9f937"
+      ],
+      "relevance_grades": {
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff": 3,
+        "c0883480-4665-4e8c-a456-2aae28e9f937": 3
+      }
+    },
+    {
+      "id": "rq-semantic-002",
+      "repository_id": "rq",
+      "query": "How can a slow child task accidentally overwrite results from a replacement worker?",
+      "category": "semantic_retrieval",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb"
+      ],
+      "relevance_grades": {
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb": 3
+      }
+    },
+    {
+      "id": "rq-semantic-003",
+      "repository_id": "rq",
+      "query": "Why could an email or payment job run twice after already succeeding in Redis?",
+      "category": "semantic_retrieval",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968"
+      ],
+      "relevance_grades": {
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968": 3
+      }
+    },
+    {
+      "id": "rq-semantic-004",
+      "repository_id": "rq",
+      "query": "What causes downstream chained tasks to raise NoSuchJobError before starting?",
+      "category": "semantic_retrieval",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "1a395a6c-f698-4cf3-a0f7-f889114c73c5"
+      ],
+      "relevance_grades": {
+        "1a395a6c-f698-4cf3-a0f7-f889114c73c5": 3
+      }
+    },
+    {
+      "id": "rq-semantic-005",
+      "repository_id": "rq",
+      "query": "Why might a background consumer stay stuck retrying forever during Redis blips?",
+      "category": "semantic_retrieval",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "6a188a1b-02f2-4d00-8999-1ac9b34eabc2"
+      ],
+      "relevance_grades": {
+        "6a188a1b-02f2-4d00-8999-1ac9b34eabc2": 3
+      }
+    },
+    {
+      "id": "rq-semantic-006",
+      "repository_id": "rq",
+      "query": "Why does defining a callable inside __main__ break distributed execution?",
+      "category": "semantic_retrieval",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "87635dd7-a65b-4476-b24c-71956e707fae"
+      ],
+      "relevance_grades": {
+        "87635dd7-a65b-4476-b24c-71956e707fae": 3
+      }
+    },
+    {
+      "id": "rq-semantic-007",
+      "repository_id": "rq",
+      "query": "How can two scheduling processes end up enqueuing duplicate periodic runs?",
+      "category": "semantic_retrieval",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "3d12742b-aa91-456d-9aae-32b800f3c372",
+        "e706471b-5b3a-4ed5-9f72-91bb33f5fdbf"
+      ],
+      "relevance_grades": {
+        "3d12742b-aa91-456d-9aae-32b800f3c372": 3,
+        "e706471b-5b3a-4ed5-9f72-91bb33f5fdbf": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "dataset_name": "rq_metadata_filter_v1",
+  "repository_id": "rq",
+  "description": "RQ golden dataset subset for category 'metadata_filter' (5 queries).",
+  "queries": [
+    {
+      "id": "rq-filter-001",
+      "repository_id": "rq",
+      "query": "Retrieve only worker-related memories",
+      "category": "metadata_filter",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "6a188a1b-02f2-4d00-8999-1ac9b34eabc2",
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968",
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb"
+      ],
+      "relevance_grades": {
+        "6a188a1b-02f2-4d00-8999-1ac9b34eabc2": 3,
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968": 3,
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8": 3,
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb": 3
+      },
+      "filters": {
+        "module_name": "worker"
+      },
+      "notes": "Exactly 4 active memories have module_name='worker'."
+    },
+    {
+      "id": "rq-filter-002",
+      "repository_id": "rq",
+      "query": "Retrieve active operational knowledge and pitfalls about RQ workers and jobs",
+      "category": "metadata_filter",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "f6d87046-8acd-4bdb-900d-3cf5b5183e7b"
+      ],
+      "relevance_grades": {
+        "f6d87046-8acd-4bdb-900d-3cf5b5183e7b": 3
+      },
+      "filters": {
+        "memory_type": [
+          "pitfall"
+        ]
+      },
+      "notes": "Only f6d87046 has memory_type='pitfall' (currently pending)."
+    },
+    {
+      "id": "rq-filter-003",
+      "repository_id": "rq",
+      "query": "Retrieve scheduler-related memories",
+      "category": "metadata_filter",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "3d12742b-aa91-456d-9aae-32b800f3c372",
+        "21abb5a8-335b-4a2d-9a95-cd81922ac987"
+      ],
+      "relevance_grades": {
+        "3d12742b-aa91-456d-9aae-32b800f3c372": 3,
+        "21abb5a8-335b-4a2d-9a95-cd81922ac987": 2
+      },
+      "filters": {
+        "tags": [
+          "scheduler"
+        ]
+      },
+      "notes": "Exact tag match for 'scheduler' returns 3d12742b and 21abb5a8."
+    },
+    {
+      "id": "rq-filter-004",
+      "repository_id": "rq",
+      "query": "Retrieve active RQ job serialization security constraints",
+      "category": "metadata_filter",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "97c72fa3-3871-4320-b91d-ad1c756b3ba0"
+      ],
+      "relevance_grades": {
+        "97c72fa3-3871-4320-b91d-ad1c756b3ba0": 3
+      },
+      "filters": {
+        "status": [
+          "active"
+        ],
+        "module_name": "serialization"
+      },
+      "notes": "Tests combined status + module_name filtering."
+    },
+    {
+      "id": "rq-filter-005",
+      "repository_id": "rq",
+      "query": "Retrieve operational knowledge memories about RQ worker modes and results",
+      "category": "metadata_filter",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "53dc4dbe-88e7-4d91-b75b-bb98116f0428",
+        "e706471b-5b3a-4ed5-9f72-91bb33f5fdbf",
+        "c0883480-4665-4e8c-a456-2aae28e9f937",
+        "8f3aea91-a450-45ff-8e01-94bf53cb5d05"
+      ],
+      "relevance_grades": {
+        "53dc4dbe-88e7-4d91-b75b-bb98116f0428": 3,
+        "e706471b-5b3a-4ed5-9f72-91bb33f5fdbf": 3,
+        "c0883480-4665-4e8c-a456-2aae28e9f937": 3,
+        "8f3aea91-a450-45ff-8e01-94bf53cb5d05": 3
+      },
+      "filters": {
+        "memory_type": [
+          "operational_knowledge"
+        ],
+        "status": [
+          "pending"
+        ]
+      },
+      "notes": "Exactly 4 memories match memory_type='operational_knowledge' and status='pending'."
+    }
+  ]
+}

@@ -102,6 +102,20 @@ def _build_source_references(
     ]
 
 
+def _format_source_ref_labels(refs: list[MemorySourceReference]) -> list[str]:
+    labels: list[str] = []
+    for ref in refs:
+        parts = [ref.ref_type]
+        if ref.external_id:
+            parts.append(ref.external_id)
+        if ref.description:
+            parts.append(ref.description)
+        elif ref.url:
+            parts.append(ref.url)
+        labels.append(" ".join(parts))
+    return labels
+
+
 class MemoryService:
     """Orchestrates memory validation, lifecycle rules, and repository persistence."""
 
@@ -119,18 +133,28 @@ class MemoryService:
         title: str,
         memory_type: str,
         content: str,
+        tags: list[str] | None = None,
+        source_references: list[str] | None = None,
         memory_id: UUID | None = None,
     ) -> MemoryEmbedding | None:
         if self._embedding_service is None:
             return None
         now = datetime.now(UTC)
-        text = build_embedding_text(title=title, memory_type=memory_type, content=content)
+        text = build_embedding_text(
+            title=title,
+            memory_type=memory_type,
+            content=content,
+            tags=tags,
+            source_references=source_references,
+        )
         content_hash = compute_content_hash(text)
         try:
             content_hash, result = await self._embedding_service.generate_document_embedding(
                 title=title,
                 memory_type=memory_type,
                 content=content,
+                tags=tags,
+                source_references=source_references,
             )
             return MemoryEmbedding(
                 memory_id=memory_id,
@@ -196,6 +220,8 @@ class MemoryService:
             title=memory.title,
             memory_type=memory.memory_type,
             content=memory.content,
+            tags=memory.tags,
+            source_references=_format_source_ref_labels(memory.source_references),
         )
         if embedding_record is not None:
             memory.embeddings.append(embedding_record)
@@ -255,6 +281,8 @@ class MemoryService:
             title=memory.title,
             memory_type=memory.memory_type,
             content=memory.content,
+            tags=memory.tags,
+            source_references=_format_source_ref_labels(memory.source_references),
         )
 
         if payload.title is not None:
@@ -287,10 +315,13 @@ class MemoryService:
         memory.updated_by = payload.updated_by
         memory.updated_at = datetime.now(UTC)
 
+        new_ref_labels = _format_source_ref_labels(memory.source_references)
         new_embedding_text = build_embedding_text(
             title=memory.title,
             memory_type=memory.memory_type,
             content=memory.content,
+            tags=memory.tags,
+            source_references=new_ref_labels,
         )
         if new_embedding_text != previous_embedding_text:
             embedding_record = await self._build_embedding_record(
@@ -298,6 +329,8 @@ class MemoryService:
                 title=memory.title,
                 memory_type=memory.memory_type,
                 content=memory.content,
+                tags=memory.tags,
+                source_references=new_ref_labels,
             )
             if embedding_record is not None:
                 await self._repo.upsert_embedding(embedding_record)
@@ -424,6 +457,8 @@ class MemoryService:
             title=replacement.title,
             memory_type=replacement.memory_type,
             content=replacement.content,
+            tags=replacement.tags,
+            source_references=_format_source_ref_labels(replacement.source_references),
         )
         if embedding_record is not None:
             replacement.embeddings.append(embedding_record)

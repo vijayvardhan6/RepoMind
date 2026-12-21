@@ -1,0 +1,92 @@
+{
+  "dataset_name": "rq_conceptual_retrieval_v1",
+  "repository_id": "rq",
+  "description": "RQ golden dataset subset for category 'conceptual_retrieval' (5 queries).",
+  "queries": [
+    {
+      "id": "rq-conceptual-001",
+      "repository_id": "rq",
+      "query": "Explain RQ's worker execution model.",
+      "category": "conceptual_retrieval",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff",
+        "c0883480-4665-4e8c-a456-2aae28e9f937",
+        "442dcda4-f2b2-473b-bb95-5713a0c5be25",
+        "d4f7e71e-9be9-41ca-83e6-8d408688af77"
+      ],
+      "relevance_grades": {
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff": 3,
+        "c0883480-4665-4e8c-a456-2aae28e9f937": 3,
+        "442dcda4-f2b2-473b-bb95-5713a0c5be25": 2,
+        "d4f7e71e-9be9-41ca-83e6-8d408688af77": 1
+      }
+    },
+    {
+      "id": "rq-conceptual-002",
+      "repository_id": "rq",
+      "query": "How should teams scale job throughput when queues have different priorities?",
+      "category": "conceptual_retrieval",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "442dcda4-f2b2-473b-bb95-5713a0c5be25",
+        "d4f7e71e-9be9-41ca-83e6-8d408688af77",
+        "53dc4dbe-88e7-4d91-b75b-bb98116f0428"
+      ],
+      "relevance_grades": {
+        "442dcda4-f2b2-473b-bb95-5713a0c5be25": 3,
+        "d4f7e71e-9be9-41ca-83e6-8d408688af77": 3,
+        "53dc4dbe-88e7-4d91-b75b-bb98116f0428": 1
+      }
+    },
+    {
+      "id": "rq-conceptual-003",
+      "repository_id": "rq",
+      "query": "How does RQ manage job lifecycle expiration and result history in Redis?",
+      "category": "conceptual_retrieval",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "575f7a7c-5bfc-4cf5-a1f2-77d2861223ad",
+        "8f3aea91-a450-45ff-8e01-94bf53cb5d05",
+        "1a395a6c-f698-4cf3-a0f7-f889114c73c5"
+      ],
+      "relevance_grades": {
+        "575f7a7c-5bfc-4cf5-a1f2-77d2861223ad": 3,
+        "8f3aea91-a450-45ff-8e01-94bf53cb5d05": 3,
+        "1a395a6c-f698-4cf3-a0f7-f889114c73c5": 2
+      }
+    },
+    {
+      "id": "rq-conceptual-004",
+      "repository_id": "rq",
+      "query": "What serialization constraints must producers and workers satisfy together?",
+      "category": "conceptual_retrieval",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "f6d87046-8acd-4bdb-900d-3cf5b5183e7b",
+        "97c72fa3-3871-4320-b91d-ad1c756b3ba0",
+        "87635dd7-a65b-4476-b24c-71956e707fae"
+      ],
+      "relevance_grades": {
+        "f6d87046-8acd-4bdb-900d-3cf5b5183e7b": 3,
+        "97c72fa3-3871-4320-b91d-ad1c756b3ba0": 3,
+        "87635dd7-a65b-4476-b24c-71956e707fae": 2
+      }
+    },
+    {
+      "id": "rq-conceptual-005",
+      "repository_id": "rq",
+      "query": "When should SimpleWorker be avoided in production deployments?",
+      "category": "conceptual_retrieval",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff",
+        "c0883480-4665-4e8c-a456-2aae28e9f937"
+      ],
+      "relevance_grades": {
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff": 3,
+        "c0883480-4665-4e8c-a456-2aae28e9f937": 2
+      }
+    }
+  ]
+}
