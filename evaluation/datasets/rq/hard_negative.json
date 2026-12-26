@@ -10,12 +10,10 @@
       "category": "hard_negative",
       "answerability": "answerable",
       "expected_memory_ids": [
-        "575f7a7c-5bfc-4cf5-a1f2-77d2861223ad",
-        "1a395a6c-f698-4cf3-a0f7-f889114c73c5"
+        "575f7a7c-5bfc-4cf5-a1f2-77d2861223ad"
       ],
       "relevance_grades": {
-        "575f7a7c-5bfc-4cf5-a1f2-77d2861223ad": 3,
-        "1a395a6c-f698-4cf3-a0f7-f889114c73c5": 1
+        "575f7a7c-5bfc-4cf5-a1f2-77d2861223ad": 3
       },
       "notes": "False premise trap directly refuted by 575f7a7c (ttl controls queued wait, result_ttl controls completed retention)."
     },
@@ -31,7 +29,7 @@
       ],
       "relevance_grades": {
         "442dcda4-f2b2-473b-bb95-5713a0c5be25": 3,
-        "d4f7e71e-9be9-41ca-83e6-8d408688af77": 2
+        "d4f7e71e-9be9-41ca-83e6-8d408688af77": 1
       },
       "notes": "False premise trap refuted by 442dcda4 (one job at a time; multiple queues only set priority order)."
     },

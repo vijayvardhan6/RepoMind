@@ -90,12 +90,10 @@
       "category": "semantic_retrieval",
       "answerability": "answerable",
       "expected_memory_ids": [
-        "3d12742b-aa91-456d-9aae-32b800f3c372",
-        "e706471b-5b3a-4ed5-9f72-91bb33f5fdbf"
+        "3d12742b-aa91-456d-9aae-32b800f3c372"
       ],
       "relevance_grades": {
-        "3d12742b-aa91-456d-9aae-32b800f3c372": 3,
-        "e706471b-5b3a-4ed5-9f72-91bb33f5fdbf": 1
+        "3d12742b-aa91-456d-9aae-32b800f3c372": 3
       }
     }
   ]

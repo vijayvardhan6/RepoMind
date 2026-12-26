@@ -29,7 +29,7 @@
     {
       "id": "rq-filter-002",
       "repository_id": "rq",
-      "query": "Retrieve active operational knowledge and pitfalls about RQ workers and jobs",
+      "query": "Retrieve pitfall memories about RQ workers and jobs",
       "category": "metadata_filter",
       "answerability": "answerable",
       "expected_memory_ids": [

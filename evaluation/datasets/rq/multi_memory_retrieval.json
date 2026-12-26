@@ -1,7 +1,7 @@
 {
   "dataset_name": "rq_multi_memory_retrieval_v1",
   "repository_id": "rq",
-  "description": "RQ golden dataset subset for category 'multi_memory_retrieval' (6 queries).",
+  "description": "RQ golden dataset subset for category 'multi_memory_retrieval' (7 queries).",
   "queries": [
     {
       "id": "rq-multi-001",
@@ -33,14 +33,12 @@
       "expected_memory_ids": [
         "295f68a0-230f-43bb-86a5-6244ed6c63eb",
         "3d12742b-aa91-456d-9aae-32b800f3c372",
-        "d05558cd-bf19-41db-bdec-6e5ba997a322",
-        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8"
+        "d05558cd-bf19-41db-bdec-6e5ba997a322"
       ],
       "relevance_grades": {
         "295f68a0-230f-43bb-86a5-6244ed6c63eb": 3,
         "3d12742b-aa91-456d-9aae-32b800f3c372": 3,
-        "d05558cd-bf19-41db-bdec-6e5ba997a322": 3,
-        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8": 2
+        "d05558cd-bf19-41db-bdec-6e5ba997a322": 3
       }
     },
     {
@@ -52,12 +50,14 @@
       "expected_memory_ids": [
         "14b5cf17-d303-4190-adb2-5ccfd8ad8968",
         "3d12742b-aa91-456d-9aae-32b800f3c372",
-        "d05558cd-bf19-41db-bdec-6e5ba997a322"
+        "d05558cd-bf19-41db-bdec-6e5ba997a322",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb"
       ],
       "relevance_grades": {
         "14b5cf17-d303-4190-adb2-5ccfd8ad8968": 3,
         "3d12742b-aa91-456d-9aae-32b800f3c372": 3,
-        "d05558cd-bf19-41db-bdec-6e5ba997a322": 2
+        "d05558cd-bf19-41db-bdec-6e5ba997a322": 2,
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb": 1
       }
     },
     {
@@ -110,6 +110,26 @@
         "53dc4dbe-88e7-4d91-b75b-bb98116f0428": 3,
         "6a188a1b-02f2-4d00-8999-1ac9b34eabc2": 3
       }
+    },
+    {
+      "id": "rq-multi-007",
+      "repository_id": "rq",
+      "query": "Redis configuration best practices for RQ",
+      "category": "multi_memory_retrieval",
+      "answerability": "answerable",
+      "expected_memory_ids": [
+        "97c72fa3-3871-4320-b91d-ad1c756b3ba0",
+        "fb7b8e22-ea5b-4120-b396-37cfb911f169",
+        "6a188a1b-02f2-4d00-8999-1ac9b34eabc2",
+        "3d12742b-aa91-456d-9aae-32b800f3c372"
+      ],
+      "relevance_grades": {
+        "97c72fa3-3871-4320-b91d-ad1c756b3ba0": 3,
+        "fb7b8e22-ea5b-4120-b396-37cfb911f169": 2,
+        "6a188a1b-02f2-4d00-8999-1ac9b34eabc2": 2,
+        "3d12742b-aa91-456d-9aae-32b800f3c372": 1
+      },
+      "notes": "Reclassified from ambiguous_retrieval (formerly rq-ambig-003): broad question synthesizing multiple Redis-related engineering memories."
     }
   ]
 }
