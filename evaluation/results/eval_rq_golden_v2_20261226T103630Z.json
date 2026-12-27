@@ -1,0 +1,2469 @@
+{
+  "timestamp": "2026-12-26T10:36:03.133542+00:00",
+  "dataset_name": "rq_golden_v2",
+  "dataset_file": "evaluation/datasets/rq",
+  "repository_id": "rq",
+  "top_k": 5,
+  "config": {
+    "api_base_url": "http://localhost:8000",
+    "search_endpoint": "/api/v1/memories/search",
+    "default_top_k": 10,
+    "default_min_similarity": 0.0,
+    "dataset_path": "evaluation/datasets",
+    "results_dir": "evaluation/results",
+    "timeout_seconds": 30.0
+  },
+  "summary": {
+    "total_queries": 45,
+    "positive_queries": 39,
+    "positive_evaluated": 39,
+    "negative_queries": 6,
+    "negative_evaluated": 6,
+    "error_count": 0,
+    "passed_count": 33,
+    "failed_count": 12,
+    "hit_rate_at_k": 1.0,
+    "recall_at_k": 0.8987,
+    "precision_at_k": 0.3744,
+    "mrr": 0.9295,
+    "ndcg_at_k": 0.8973,
+    "negative_accuracy": 1.0,
+    "false_positive_rate": 0.0,
+    "filter_violation_queries": 0
+  },
+  "category_metrics": {
+    "ambiguous_retrieval": {
+      "total_queries": 3,
+      "positive_queries": 3,
+      "positive_evaluated": 3,
+      "negative_queries": 0,
+      "negative_evaluated": 0,
+      "error_count": 0,
+      "passed_count": 0,
+      "failed_count": 3,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.65,
+      "precision_at_k": 0.6,
+      "mrr": 0.8333,
+      "ndcg_at_k": 0.7444,
+      "negative_accuracy": null,
+      "false_positive_rate": null,
+      "filter_violation_queries": 0
+    },
+    "conceptual_retrieval": {
+      "total_queries": 5,
+      "positive_queries": 5,
+      "positive_evaluated": 5,
+      "negative_queries": 0,
+      "negative_evaluated": 0,
+      "error_count": 0,
+      "passed_count": 3,
+      "failed_count": 2,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.8833,
+      "precision_at_k": 0.52,
+      "mrr": 1.0,
+      "ndcg_at_k": 0.9454,
+      "negative_accuracy": null,
+      "false_positive_rate": null,
+      "filter_violation_queries": 0
+    },
+    "direct_retrieval": {
+      "total_queries": 7,
+      "positive_queries": 7,
+      "positive_evaluated": 7,
+      "negative_queries": 0,
+      "negative_evaluated": 0,
+      "error_count": 0,
+      "passed_count": 7,
+      "failed_count": 0,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2286,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "negative_accuracy": null,
+      "false_positive_rate": null,
+      "filter_violation_queries": 0
+    },
+    "hard_negative": {
+      "total_queries": 5,
+      "positive_queries": 5,
+      "positive_evaluated": 5,
+      "negative_queries": 0,
+      "negative_evaluated": 0,
+      "error_count": 0,
+      "passed_count": 5,
+      "failed_count": 0,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.24,
+      "mrr": 1.0,
+      "ndcg_at_k": 0.9948,
+      "negative_accuracy": null,
+      "false_positive_rate": null,
+      "filter_violation_queries": 0
+    },
+    "metadata_filter": {
+      "total_queries": 5,
+      "positive_queries": 5,
+      "positive_evaluated": 5,
+      "negative_queries": 0,
+      "negative_evaluated": 0,
+      "error_count": 0,
+      "passed_count": 5,
+      "failed_count": 0,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.48,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "negative_accuracy": null,
+      "false_positive_rate": null,
+      "filter_violation_queries": 0
+    },
+    "multi_memory_retrieval": {
+      "total_queries": 7,
+      "positive_queries": 7,
+      "positive_evaluated": 7,
+      "negative_queries": 0,
+      "negative_evaluated": 0,
+      "error_count": 0,
+      "passed_count": 1,
+      "failed_count": 6,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.7405,
+      "precision_at_k": 0.5143,
+      "mrr": 1.0,
+      "ndcg_at_k": 0.8433,
+      "negative_accuracy": null,
+      "false_positive_rate": null,
+      "filter_violation_queries": 0
+    },
+    "negative_retrieval": {
+      "total_queries": 6,
+      "positive_queries": 0,
+      "positive_evaluated": 0,
+      "negative_queries": 6,
+      "negative_evaluated": 6,
+      "error_count": 0,
+      "passed_count": 6,
+      "failed_count": 0,
+      "hit_rate_at_k": null,
+      "recall_at_k": null,
+      "precision_at_k": null,
+      "mrr": null,
+      "ndcg_at_k": null,
+      "negative_accuracy": 1.0,
+      "false_positive_rate": 0.0,
+      "filter_violation_queries": 0
+    },
+    "semantic_retrieval": {
+      "total_queries": 7,
+      "positive_queries": 7,
+      "positive_evaluated": 7,
+      "negative_queries": 0,
+      "negative_evaluated": 0,
+      "error_count": 0,
+      "passed_count": 6,
+      "failed_count": 1,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.9286,
+      "precision_at_k": 0.2,
+      "mrr": 0.6786,
+      "ndcg_at_k": 0.7367,
+      "negative_accuracy": null,
+      "false_positive_rate": null,
+      "filter_violation_queries": 0
+    }
+  },
+  "latency": {
+    "count": 45,
+    "min_latency_ms": 449.768,
+    "avg_latency_ms": 584.983,
+    "p95_latency_ms": 623.378,
+    "max_latency_ms": 2979.162
+  },
+  "failed_cases": [
+    {
+      "id": "rq-ambig-001",
+      "query": "How does RQ handle worker failures?",
+      "category": "ambiguous_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968",
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb",
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff",
+        "c0883480-4665-4e8c-a456-2aae28e9f937"
+      ],
+      "retrieved_memory_ids": [
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb",
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8",
+        "6a188a1b-02f2-4d00-8999-1ac9b34eabc2",
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff"
+      ],
+      "similarity_scores": [
+        0.6923885322978671,
+        0.681443254730214,
+        0.6748185007428376,
+        0.6745603775450694,
+        0.661086471647884
+      ],
+      "latency_ms": 2979.162,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.8,
+      "precision_at_k": 0.8,
+      "mrr": 1.0,
+      "ndcg_at_k": 0.925613304997084,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": false,
+      "failure_reasons": [
+        "incomplete_recall"
+      ]
+    },
+    {
+      "id": "rq-ambig-002",
+      "query": "Why did my job disappear or fail to run?",
+      "category": "ambiguous_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8",
+        "1a395a6c-f698-4cf3-a0f7-f889114c73c5",
+        "575f7a7c-5bfc-4cf5-a1f2-77d2861223ad",
+        "87635dd7-a65b-4476-b24c-71956e707fae",
+        "f6d87046-8acd-4bdb-900d-3cf5b5183e7b"
+      ],
+      "retrieved_memory_ids": [
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb",
+        "1a395a6c-f698-4cf3-a0f7-f889114c73c5",
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8",
+        "e706471b-5b3a-4ed5-9f72-91bb33f5fdbf",
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff"
+      ],
+      "similarity_scores": [
+        0.586846127584305,
+        0.5850600441586893,
+        0.5804898880261736,
+        0.5667783021661542,
+        0.5539941251425173
+      ],
+      "latency_ms": 553.352,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.4,
+      "precision_at_k": 0.4,
+      "mrr": 0.5,
+      "ndcg_at_k": 0.41982334274730443,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": false,
+      "failure_reasons": [
+        "incomplete_recall"
+      ]
+    },
+    {
+      "id": "rq-ambig-004",
+      "query": "How do RQ retries work?",
+      "category": "ambiguous_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "21abb5a8-335b-4a2d-9a95-cd81922ac987",
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968",
+        "d05558cd-bf19-41db-bdec-6e5ba997a322",
+        "8f3aea91-a450-45ff-8e01-94bf53cb5d05"
+      ],
+      "retrieved_memory_ids": [
+        "21abb5a8-335b-4a2d-9a95-cd81922ac987",
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968",
+        "6a188a1b-02f2-4d00-8999-1ac9b34eabc2",
+        "8f3aea91-a450-45ff-8e01-94bf53cb5d05",
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff"
+      ],
+      "similarity_scores": [
+        0.6147947517886663,
+        0.6143612794122563,
+        0.5984413840137586,
+        0.56119232395942,
+        0.5561860964613162
+      ],
+      "latency_ms": 532.518,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.75,
+      "precision_at_k": 0.6,
+      "mrr": 1.0,
+      "ndcg_at_k": 0.8876167507410939,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": false,
+      "failure_reasons": [
+        "incomplete_recall"
+      ]
+    },
+    {
+      "id": "rq-conceptual-001",
+      "query": "Explain RQ's worker execution model.",
+      "category": "conceptual_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff",
+        "c0883480-4665-4e8c-a456-2aae28e9f937",
+        "442dcda4-f2b2-473b-bb95-5713a0c5be25",
+        "d4f7e71e-9be9-41ca-83e6-8d408688af77"
+      ],
+      "retrieved_memory_ids": [
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff",
+        "c0883480-4665-4e8c-a456-2aae28e9f937",
+        "442dcda4-f2b2-473b-bb95-5713a0c5be25",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb",
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968"
+      ],
+      "similarity_scores": [
+        0.7185592825537438,
+        0.6857765385510706,
+        0.6625937410237693,
+        0.6538493085362445,
+        0.6408289406396817
+      ],
+      "latency_ms": 633.614,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.75,
+      "precision_at_k": 0.6,
+      "mrr": 1.0,
+      "ndcg_at_k": 0.9677327793493801,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": false,
+      "failure_reasons": [
+        "incomplete_recall"
+      ]
+    },
+    {
+      "id": "rq-conceptual-002",
+      "query": "How should teams scale job throughput when queues have different priorities?",
+      "category": "conceptual_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "442dcda4-f2b2-473b-bb95-5713a0c5be25",
+        "d4f7e71e-9be9-41ca-83e6-8d408688af77",
+        "53dc4dbe-88e7-4d91-b75b-bb98116f0428"
+      ],
+      "retrieved_memory_ids": [
+        "442dcda4-f2b2-473b-bb95-5713a0c5be25",
+        "d4f7e71e-9be9-41ca-83e6-8d408688af77",
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb",
+        "d05558cd-bf19-41db-bdec-6e5ba997a322"
+      ],
+      "similarity_scores": [
+        0.5983498515853451,
+        0.5777004663062885,
+        0.5527299877441076,
+        0.5238562152780846,
+        0.5107307504875229
+      ],
+      "latency_ms": 574.818,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.6666666666666666,
+      "precision_at_k": 0.4,
+      "mrr": 1.0,
+      "ndcg_at_k": 0.9580414003446834,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": false,
+      "failure_reasons": [
+        "incomplete_recall"
+      ]
+    },
+    {
+      "id": "rq-multi-001",
+      "query": "Explain RQ's scheduling and execution architecture.",
+      "category": "multi_memory_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "e706471b-5b3a-4ed5-9f72-91bb33f5fdbf",
+        "3d12742b-aa91-456d-9aae-32b800f3c372",
+        "21abb5a8-335b-4a2d-9a95-cd81922ac987",
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff",
+        "c0883480-4665-4e8c-a456-2aae28e9f937"
+      ],
+      "retrieved_memory_ids": [
+        "e706471b-5b3a-4ed5-9f72-91bb33f5fdbf",
+        "c0883480-4665-4e8c-a456-2aae28e9f937",
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb",
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968"
+      ],
+      "similarity_scores": [
+        0.6829210516185886,
+        0.6336895656722263,
+        0.6300213666666882,
+        0.6176003226072125,
+        0.6097731779490845
+      ],
+      "latency_ms": 625.232,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.6,
+      "precision_at_k": 0.6,
+      "mrr": 1.0,
+      "ndcg_at_k": 0.6762134226951657,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": false,
+      "failure_reasons": [
+        "incomplete_recall"
+      ]
+    },
+    {
+      "id": "rq-multi-002",
+      "query": "What concurrency hazards exist between multiple RQ workers and schedulers sharing Redis?",
+      "category": "multi_memory_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb",
+        "3d12742b-aa91-456d-9aae-32b800f3c372",
+        "d05558cd-bf19-41db-bdec-6e5ba997a322"
+      ],
+      "retrieved_memory_ids": [
+        "3d12742b-aa91-456d-9aae-32b800f3c372",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb",
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8",
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968",
+        "442dcda4-f2b2-473b-bb95-5713a0c5be25"
+      ],
+      "similarity_scores": [
+        0.693123668947036,
+        0.648783860991742,
+        0.6461594713200103,
+        0.6358965787834254,
+        0.6339022874106135
+      ],
+      "latency_ms": 585.326,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.6666666666666666,
+      "precision_at_k": 0.4,
+      "mrr": 1.0,
+      "ndcg_at_k": 0.7653606369886218,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": false,
+      "failure_reasons": [
+        "incomplete_recall"
+      ]
+    },
+    {
+      "id": "rq-multi-003",
+      "query": "What causes duplicate job execution in RQ and how is it prevented?",
+      "category": "multi_memory_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968",
+        "3d12742b-aa91-456d-9aae-32b800f3c372",
+        "d05558cd-bf19-41db-bdec-6e5ba997a322",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb"
+      ],
+      "retrieved_memory_ids": [
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb",
+        "3d12742b-aa91-456d-9aae-32b800f3c372",
+        "8f3aea91-a450-45ff-8e01-94bf53cb5d05",
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8"
+      ],
+      "similarity_scores": [
+        0.711182125688027,
+        0.6744246316441884,
+        0.6304589772987074,
+        0.6283145367258673,
+        0.624894640739434
+      ],
+      "latency_ms": 515.008,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.75,
+      "precision_at_k": 0.6,
+      "mrr": 1.0,
+      "ndcg_at_k": 0.833953368652663,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": false,
+      "failure_reasons": [
+        "incomplete_recall"
+      ]
+    },
+    {
+      "id": "rq-multi-004",
+      "query": "How do deployment mismatches between job producers and workers cause failures?",
+      "category": "multi_memory_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "87635dd7-a65b-4476-b24c-71956e707fae",
+        "f6d87046-8acd-4bdb-900d-3cf5b5183e7b",
+        "97c72fa3-3871-4320-b91d-ad1c756b3ba0"
+      ],
+      "retrieved_memory_ids": [
+        "87635dd7-a65b-4476-b24c-71956e707fae",
+        "f6d87046-8acd-4bdb-900d-3cf5b5183e7b",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb",
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8",
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968"
+      ],
+      "similarity_scores": [
+        0.6758848420514026,
+        0.6407445914025238,
+        0.6276753207826438,
+        0.6157682273689234,
+        0.6052023503516076
+      ],
+      "latency_ms": 533.002,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.6666666666666666,
+      "precision_at_k": 0.4,
+      "mrr": 1.0,
+      "ndcg_at_k": 0.9580414003446834,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": false,
+      "failure_reasons": [
+        "incomplete_recall"
+      ]
+    },
+    {
+      "id": "rq-multi-005",
+      "query": "Which Redis data integrity issues affect RQ job tracking and cleanup?",
+      "category": "multi_memory_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "d05558cd-bf19-41db-bdec-6e5ba997a322",
+        "1a395a6c-f698-4cf3-a0f7-f889114c73c5",
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8",
+        "fb7b8e22-ea5b-4120-b396-37cfb911f169"
+      ],
+      "retrieved_memory_ids": [
+        "1a395a6c-f698-4cf3-a0f7-f889114c73c5",
+        "d05558cd-bf19-41db-bdec-6e5ba997a322",
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968",
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb"
+      ],
+      "similarity_scores": [
+        0.6766097169771805,
+        0.6717996772339581,
+        0.6695810055316664,
+        0.6684277539795294,
+        0.6625749404951253
+      ],
+      "latency_ms": 493.333,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.75,
+      "precision_at_k": 0.6,
+      "mrr": 1.0,
+      "ndcg_at_k": 0.8944296728234234,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": false,
+      "failure_reasons": [
+        "incomplete_recall"
+      ]
+    },
+    {
+      "id": "rq-multi-007",
+      "query": "Redis configuration best practices for RQ",
+      "category": "multi_memory_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "97c72fa3-3871-4320-b91d-ad1c756b3ba0",
+        "fb7b8e22-ea5b-4120-b396-37cfb911f169",
+        "6a188a1b-02f2-4d00-8999-1ac9b34eabc2",
+        "3d12742b-aa91-456d-9aae-32b800f3c372"
+      ],
+      "retrieved_memory_ids": [
+        "6a188a1b-02f2-4d00-8999-1ac9b34eabc2",
+        "fb7b8e22-ea5b-4120-b396-37cfb911f169",
+        "97c72fa3-3871-4320-b91d-ad1c756b3ba0",
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968",
+        "21abb5a8-335b-4a2d-9a95-cd81922ac987"
+      ],
+      "similarity_scores": [
+        0.6222901485098393,
+        0.619308450224641,
+        0.6160644912489722,
+        0.5970314723983258,
+        0.5897217187372609
+      ],
+      "latency_ms": 615.962,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.75,
+      "precision_at_k": 0.6,
+      "mrr": 1.0,
+      "ndcg_at_k": 0.775425302877186,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": false,
+      "failure_reasons": [
+        "incomplete_recall"
+      ]
+    },
+    {
+      "id": "rq-semantic-001",
+      "query": "How does RQ isolate failures between job executions?",
+      "category": "semantic_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff",
+        "c0883480-4665-4e8c-a456-2aae28e9f937"
+      ],
+      "retrieved_memory_ids": [
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb",
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8",
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff",
+        "1a395a6c-f698-4cf3-a0f7-f889114c73c5"
+      ],
+      "similarity_scores": [
+        0.729472042482391,
+        0.7133766142739144,
+        0.6919565398179102,
+        0.6863606630950382,
+        0.6748825347940142
+      ],
+      "latency_ms": 557.563,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.5,
+      "precision_at_k": 0.2,
+      "mrr": 0.25,
+      "ndcg_at_k": 0.2640681225725909,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": false,
+      "failure_reasons": [
+        "incomplete_recall"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "rq-ambig-001",
+      "query": "How does RQ handle worker failures?",
+      "category": "ambiguous_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968",
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb",
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff",
+        "c0883480-4665-4e8c-a456-2aae28e9f937"
+      ],
+      "retrieved_memory_ids": [
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb",
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8",
+        "6a188a1b-02f2-4d00-8999-1ac9b34eabc2",
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff"
+      ],
+      "similarity_scores": [
+        0.6923885322978671,
+        0.681443254730214,
+        0.6748185007428376,
+        0.6745603775450694,
+        0.661086471647884
+      ],
+      "latency_ms": 2979.162,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.8,
+      "precision_at_k": 0.8,
+      "mrr": 1.0,
+      "ndcg_at_k": 0.925613304997084,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": false,
+      "failure_reasons": [
+        "incomplete_recall"
+      ]
+    },
+    {
+      "id": "rq-ambig-002",
+      "query": "Why did my job disappear or fail to run?",
+      "category": "ambiguous_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8",
+        "1a395a6c-f698-4cf3-a0f7-f889114c73c5",
+        "575f7a7c-5bfc-4cf5-a1f2-77d2861223ad",
+        "87635dd7-a65b-4476-b24c-71956e707fae",
+        "f6d87046-8acd-4bdb-900d-3cf5b5183e7b"
+      ],
+      "retrieved_memory_ids": [
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb",
+        "1a395a6c-f698-4cf3-a0f7-f889114c73c5",
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8",
+        "e706471b-5b3a-4ed5-9f72-91bb33f5fdbf",
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff"
+      ],
+      "similarity_scores": [
+        0.586846127584305,
+        0.5850600441586893,
+        0.5804898880261736,
+        0.5667783021661542,
+        0.5539941251425173
+      ],
+      "latency_ms": 553.352,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.4,
+      "precision_at_k": 0.4,
+      "mrr": 0.5,
+      "ndcg_at_k": 0.41982334274730443,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": false,
+      "failure_reasons": [
+        "incomplete_recall"
+      ]
+    },
+    {
+      "id": "rq-ambig-004",
+      "query": "How do RQ retries work?",
+      "category": "ambiguous_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "21abb5a8-335b-4a2d-9a95-cd81922ac987",
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968",
+        "d05558cd-bf19-41db-bdec-6e5ba997a322",
+        "8f3aea91-a450-45ff-8e01-94bf53cb5d05"
+      ],
+      "retrieved_memory_ids": [
+        "21abb5a8-335b-4a2d-9a95-cd81922ac987",
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968",
+        "6a188a1b-02f2-4d00-8999-1ac9b34eabc2",
+        "8f3aea91-a450-45ff-8e01-94bf53cb5d05",
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff"
+      ],
+      "similarity_scores": [
+        0.6147947517886663,
+        0.6143612794122563,
+        0.5984413840137586,
+        0.56119232395942,
+        0.5561860964613162
+      ],
+      "latency_ms": 532.518,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.75,
+      "precision_at_k": 0.6,
+      "mrr": 1.0,
+      "ndcg_at_k": 0.8876167507410939,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": false,
+      "failure_reasons": [
+        "incomplete_recall"
+      ]
+    },
+    {
+      "id": "rq-conceptual-001",
+      "query": "Explain RQ's worker execution model.",
+      "category": "conceptual_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff",
+        "c0883480-4665-4e8c-a456-2aae28e9f937",
+        "442dcda4-f2b2-473b-bb95-5713a0c5be25",
+        "d4f7e71e-9be9-41ca-83e6-8d408688af77"
+      ],
+      "retrieved_memory_ids": [
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff",
+        "c0883480-4665-4e8c-a456-2aae28e9f937",
+        "442dcda4-f2b2-473b-bb95-5713a0c5be25",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb",
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968"
+      ],
+      "similarity_scores": [
+        0.7185592825537438,
+        0.6857765385510706,
+        0.6625937410237693,
+        0.6538493085362445,
+        0.6408289406396817
+      ],
+      "latency_ms": 633.614,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.75,
+      "precision_at_k": 0.6,
+      "mrr": 1.0,
+      "ndcg_at_k": 0.9677327793493801,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": false,
+      "failure_reasons": [
+        "incomplete_recall"
+      ]
+    },
+    {
+      "id": "rq-conceptual-002",
+      "query": "How should teams scale job throughput when queues have different priorities?",
+      "category": "conceptual_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "442dcda4-f2b2-473b-bb95-5713a0c5be25",
+        "d4f7e71e-9be9-41ca-83e6-8d408688af77",
+        "53dc4dbe-88e7-4d91-b75b-bb98116f0428"
+      ],
+      "retrieved_memory_ids": [
+        "442dcda4-f2b2-473b-bb95-5713a0c5be25",
+        "d4f7e71e-9be9-41ca-83e6-8d408688af77",
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb",
+        "d05558cd-bf19-41db-bdec-6e5ba997a322"
+      ],
+      "similarity_scores": [
+        0.5983498515853451,
+        0.5777004663062885,
+        0.5527299877441076,
+        0.5238562152780846,
+        0.5107307504875229
+      ],
+      "latency_ms": 574.818,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.6666666666666666,
+      "precision_at_k": 0.4,
+      "mrr": 1.0,
+      "ndcg_at_k": 0.9580414003446834,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": false,
+      "failure_reasons": [
+        "incomplete_recall"
+      ]
+    },
+    {
+      "id": "rq-conceptual-003",
+      "query": "How does RQ manage job lifecycle expiration and result history in Redis?",
+      "category": "conceptual_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "575f7a7c-5bfc-4cf5-a1f2-77d2861223ad",
+        "8f3aea91-a450-45ff-8e01-94bf53cb5d05",
+        "1a395a6c-f698-4cf3-a0f7-f889114c73c5"
+      ],
+      "retrieved_memory_ids": [
+        "1a395a6c-f698-4cf3-a0f7-f889114c73c5",
+        "575f7a7c-5bfc-4cf5-a1f2-77d2861223ad",
+        "8f3aea91-a450-45ff-8e01-94bf53cb5d05",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb",
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968"
+      ],
+      "similarity_scores": [
+        0.7165335654805874,
+        0.703572932782838,
+        0.6884223698063665,
+        0.679705228083262,
+        0.6729581081707292
+      ],
+      "latency_ms": 539.052,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.6,
+      "mrr": 1.0,
+      "ndcg_at_k": 0.8451593915771352,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "rq-conceptual-004",
+      "query": "What serialization constraints must producers and workers satisfy together?",
+      "category": "conceptual_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "f6d87046-8acd-4bdb-900d-3cf5b5183e7b",
+        "97c72fa3-3871-4320-b91d-ad1c756b3ba0",
+        "87635dd7-a65b-4476-b24c-71956e707fae"
+      ],
+      "retrieved_memory_ids": [
+        "f6d87046-8acd-4bdb-900d-3cf5b5183e7b",
+        "97c72fa3-3871-4320-b91d-ad1c756b3ba0",
+        "87635dd7-a65b-4476-b24c-71956e707fae",
+        "442dcda4-f2b2-473b-bb95-5713a0c5be25",
+        "d4f7e71e-9be9-41ca-83e6-8d408688af77"
+      ],
+      "similarity_scores": [
+        0.6325512292009814,
+        0.593776767490018,
+        0.5891519490435779,
+        0.5865394319965547,
+        0.5690472296639523
+      ],
+      "latency_ms": 495.559,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.6,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "rq-conceptual-005",
+      "query": "When should SimpleWorker be avoided in production deployments?",
+      "category": "conceptual_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff",
+        "c0883480-4665-4e8c-a456-2aae28e9f937"
+      ],
+      "retrieved_memory_ids": [
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff",
+        "87635dd7-a65b-4476-b24c-71956e707fae",
+        "c0883480-4665-4e8c-a456-2aae28e9f937",
+        "e706471b-5b3a-4ed5-9f72-91bb33f5fdbf",
+        "442dcda4-f2b2-473b-bb95-5713a0c5be25"
+      ],
+      "similarity_scores": [
+        0.5512728076721157,
+        0.5152596511458561,
+        0.5100212298697541,
+        0.5066854813713596,
+        0.49849645507637824
+      ],
+      "latency_ms": 504.397,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.4,
+      "mrr": 1.0,
+      "ndcg_at_k": 0.95583058934618,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "rq-direct-001",
+      "query": "Why does RQ fork a process for every job?",
+      "category": "direct_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "c0883480-4665-4e8c-a456-2aae28e9f937",
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff"
+      ],
+      "retrieved_memory_ids": [
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff",
+        "c0883480-4665-4e8c-a456-2aae28e9f937",
+        "442dcda4-f2b2-473b-bb95-5713a0c5be25",
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb"
+      ],
+      "similarity_scores": [
+        0.6994440868050401,
+        0.6720591164449402,
+        0.6385234702767286,
+        0.6312474541081192,
+        0.6311727540024569
+      ],
+      "latency_ms": 519.174,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.4,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "rq-direct-002",
+      "query": "Why must first_seen metadata be deleted when jobs leave the IntermediateQueue?",
+      "category": "direct_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "d05558cd-bf19-41db-bdec-6e5ba997a322"
+      ],
+      "retrieved_memory_ids": [
+        "d05558cd-bf19-41db-bdec-6e5ba997a322",
+        "1a395a6c-f698-4cf3-a0f7-f889114c73c5",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb",
+        "e706471b-5b3a-4ed5-9f72-91bb33f5fdbf",
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8"
+      ],
+      "similarity_scores": [
+        0.7074738500032919,
+        0.5793420365684132,
+        0.5650416668728825,
+        0.5593140157017207,
+        0.5503530694063673
+      ],
+      "latency_ms": 509.973,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "rq-direct-003",
+      "query": "What flag must be passed to RQ workers to process delayed retries?",
+      "category": "direct_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "21abb5a8-335b-4a2d-9a95-cd81922ac987"
+      ],
+      "retrieved_memory_ids": [
+        "21abb5a8-335b-4a2d-9a95-cd81922ac987",
+        "6a188a1b-02f2-4d00-8999-1ac9b34eabc2",
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff",
+        "c0883480-4665-4e8c-a456-2aae28e9f937",
+        "e706471b-5b3a-4ed5-9f72-91bb33f5fdbf"
+      ],
+      "similarity_scores": [
+        0.6701344493868706,
+        0.6073912199020902,
+        0.6019800449829612,
+        0.595692591318444,
+        0.5943480697867862
+      ],
+      "latency_ms": 524.287,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "rq-direct-004",
+      "query": "How many recent execution results does RQ retain per job?",
+      "category": "direct_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "8f3aea91-a450-45ff-8e01-94bf53cb5d05"
+      ],
+      "retrieved_memory_ids": [
+        "8f3aea91-a450-45ff-8e01-94bf53cb5d05",
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb",
+        "1a395a6c-f698-4cf3-a0f7-f889114c73c5",
+        "575f7a7c-5bfc-4cf5-a1f2-77d2861223ad"
+      ],
+      "similarity_scores": [
+        0.7471126412749916,
+        0.6570942310038694,
+        0.6427886860759728,
+        0.6310716231007855,
+        0.6262080421348724
+      ],
+      "latency_ms": 508.125,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "rq-direct-005",
+      "query": "What does the --burst option do on an RQ worker?",
+      "category": "direct_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "53dc4dbe-88e7-4d91-b75b-bb98116f0428"
+      ],
+      "retrieved_memory_ids": [
+        "53dc4dbe-88e7-4d91-b75b-bb98116f0428",
+        "442dcda4-f2b2-473b-bb95-5713a0c5be25",
+        "21abb5a8-335b-4a2d-9a95-cd81922ac987",
+        "d4f7e71e-9be9-41ca-83e6-8d408688af77",
+        "6a188a1b-02f2-4d00-8999-1ac9b34eabc2"
+      ],
+      "similarity_scores": [
+        0.6803019004943822,
+        0.5979895560211208,
+        0.5878181289951427,
+        0.5852877839789169,
+        0.5801697454617476
+      ],
+      "latency_ms": 591.007,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "rq-direct-006",
+      "query": "Why is pickle serialization unsafe with untrusted Redis instances?",
+      "category": "direct_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "97c72fa3-3871-4320-b91d-ad1c756b3ba0"
+      ],
+      "retrieved_memory_ids": [
+        "97c72fa3-3871-4320-b91d-ad1c756b3ba0",
+        "fb7b8e22-ea5b-4120-b396-37cfb911f169",
+        "f6d87046-8acd-4bdb-900d-3cf5b5183e7b",
+        "3d12742b-aa91-456d-9aae-32b800f3c372",
+        "6a188a1b-02f2-4d00-8999-1ac9b34eabc2"
+      ],
+      "similarity_scores": [
+        0.7073928330239201,
+        0.5324527008094241,
+        0.5157351334982405,
+        0.507220492583491,
+        0.491690933266256
+      ],
+      "latency_ms": 528.274,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "rq-direct-007",
+      "query": "How does RQ prevent WRONGTYPE errors caused by rate-limit key suffixes?",
+      "category": "direct_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "fb7b8e22-ea5b-4120-b396-37cfb911f169"
+      ],
+      "retrieved_memory_ids": [
+        "fb7b8e22-ea5b-4120-b396-37cfb911f169",
+        "6a188a1b-02f2-4d00-8999-1ac9b34eabc2",
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968",
+        "3d12742b-aa91-456d-9aae-32b800f3c372",
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8"
+      ],
+      "similarity_scores": [
+        0.7648325610524519,
+        0.5685286566796601,
+        0.5620973665664348,
+        0.5519107141667127,
+        0.5413006455022012
+      ],
+      "latency_ms": 474.787,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "rq-hardneg-001",
+      "query": "Does increasing result_ttl increase the time a queued job can wait before execution?",
+      "category": "hard_negative",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "575f7a7c-5bfc-4cf5-a1f2-77d2861223ad"
+      ],
+      "retrieved_memory_ids": [
+        "575f7a7c-5bfc-4cf5-a1f2-77d2861223ad",
+        "8f3aea91-a450-45ff-8e01-94bf53cb5d05",
+        "1a395a6c-f698-4cf3-a0f7-f889114c73c5",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb",
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968"
+      ],
+      "similarity_scores": [
+        0.6737362950793819,
+        0.6465967859689441,
+        0.6399636158908265,
+        0.5896514388366327,
+        0.5848019179241447
+      ],
+      "latency_ms": 572.791,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "rq-hardneg-002",
+      "query": "Does passing multiple queues to one RQ worker make it execute jobs in parallel?",
+      "category": "hard_negative",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "442dcda4-f2b2-473b-bb95-5713a0c5be25",
+        "d4f7e71e-9be9-41ca-83e6-8d408688af77"
+      ],
+      "retrieved_memory_ids": [
+        "442dcda4-f2b2-473b-bb95-5713a0c5be25",
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8",
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff",
+        "d4f7e71e-9be9-41ca-83e6-8d408688af77",
+        "c0883480-4665-4e8c-a456-2aae28e9f937"
+      ],
+      "similarity_scores": [
+        0.6841606253754704,
+        0.6263153635630946,
+        0.607377040782346,
+        0.6043426443539783,
+        0.6004082089007141
+      ],
+      "latency_ms": 525.242,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.4,
+      "mrr": 1.0,
+      "ndcg_at_k": 0.9737576937588317,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "rq-hardneg-003",
+      "query": "Does CronScheduler execute periodic job functions directly inside the scheduler process?",
+      "category": "hard_negative",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "e706471b-5b3a-4ed5-9f72-91bb33f5fdbf"
+      ],
+      "retrieved_memory_ids": [
+        "e706471b-5b3a-4ed5-9f72-91bb33f5fdbf",
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff",
+        "c0883480-4665-4e8c-a456-2aae28e9f937",
+        "21abb5a8-335b-4a2d-9a95-cd81922ac987",
+        "87635dd7-a65b-4476-b24c-71956e707fae"
+      ],
+      "similarity_scores": [
+        0.6625178509264738,
+        0.5722985458536319,
+        0.5614523031984681,
+        0.5438708161920764,
+        0.538503172267816
+      ],
+      "latency_ms": 511.232,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "rq-hardneg-004",
+      "query": "Do immediate retries with Retry(max=3) require starting workers with --with-scheduler?",
+      "category": "hard_negative",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "21abb5a8-335b-4a2d-9a95-cd81922ac987"
+      ],
+      "retrieved_memory_ids": [
+        "21abb5a8-335b-4a2d-9a95-cd81922ac987",
+        "e706471b-5b3a-4ed5-9f72-91bb33f5fdbf",
+        "6a188a1b-02f2-4d00-8999-1ac9b34eabc2",
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968",
+        "3d12742b-aa91-456d-9aae-32b800f3c372"
+      ],
+      "similarity_scores": [
+        0.6972538847927159,
+        0.6012642693549504,
+        0.5875036089888234,
+        0.5704890046433078,
+        0.5621121640282606
+      ],
+      "latency_ms": 588.157,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "rq-hardneg-005",
+      "query": "Does RQ provide automatic fair scheduling across high, default, and low priority queues?",
+      "category": "hard_negative",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "d4f7e71e-9be9-41ca-83e6-8d408688af77"
+      ],
+      "retrieved_memory_ids": [
+        "d4f7e71e-9be9-41ca-83e6-8d408688af77",
+        "e706471b-5b3a-4ed5-9f72-91bb33f5fdbf",
+        "442dcda4-f2b2-473b-bb95-5713a0c5be25",
+        "3d12742b-aa91-456d-9aae-32b800f3c372",
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8"
+      ],
+      "similarity_scores": [
+        0.6859522249127094,
+        0.586575317773157,
+        0.5790672614969773,
+        0.567016508703024,
+        0.5658919232307591
+      ],
+      "latency_ms": 591.516,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "rq-filter-001",
+      "query": "Retrieve only worker-related memories",
+      "category": "metadata_filter",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": {
+        "module_name": "worker"
+      },
+      "expected_memory_ids": [
+        "6a188a1b-02f2-4d00-8999-1ac9b34eabc2",
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968",
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb"
+      ],
+      "retrieved_memory_ids": [
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb",
+        "6a188a1b-02f2-4d00-8999-1ac9b34eabc2",
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968"
+      ],
+      "similarity_scores": [
+        0.5256943784534494,
+        0.5222863225325606,
+        0.4997643043667245,
+        0.492585169458334
+      ],
+      "latency_ms": 551.911,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.8,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "rq-filter-002",
+      "query": "Retrieve pitfall memories about RQ workers and jobs",
+      "category": "metadata_filter",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": {
+        "memory_type": [
+          "pitfall"
+        ]
+      },
+      "expected_memory_ids": [
+        "f6d87046-8acd-4bdb-900d-3cf5b5183e7b"
+      ],
+      "retrieved_memory_ids": [
+        "f6d87046-8acd-4bdb-900d-3cf5b5183e7b"
+      ],
+      "similarity_scores": [
+        0.6735195718710693
+      ],
+      "latency_ms": 563.972,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "rq-filter-003",
+      "query": "Retrieve scheduler-related memories",
+      "category": "metadata_filter",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": {
+        "tags": [
+          "scheduler"
+        ]
+      },
+      "expected_memory_ids": [
+        "3d12742b-aa91-456d-9aae-32b800f3c372",
+        "21abb5a8-335b-4a2d-9a95-cd81922ac987"
+      ],
+      "retrieved_memory_ids": [
+        "3d12742b-aa91-456d-9aae-32b800f3c372",
+        "21abb5a8-335b-4a2d-9a95-cd81922ac987"
+      ],
+      "similarity_scores": [
+        0.5607996955391383,
+        0.5391359889443661
+      ],
+      "latency_ms": 536.849,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.4,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "rq-filter-004",
+      "query": "Retrieve active RQ job serialization security constraints",
+      "category": "metadata_filter",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": {
+        "module_name": "serialization",
+        "status": [
+          "active"
+        ]
+      },
+      "expected_memory_ids": [
+        "97c72fa3-3871-4320-b91d-ad1c756b3ba0"
+      ],
+      "retrieved_memory_ids": [
+        "97c72fa3-3871-4320-b91d-ad1c756b3ba0"
+      ],
+      "similarity_scores": [
+        0.6976484308201378
+      ],
+      "latency_ms": 496.85,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "rq-filter-005",
+      "query": "Retrieve operational knowledge memories about RQ worker modes and results",
+      "category": "metadata_filter",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": {
+        "memory_type": [
+          "operational_knowledge"
+        ],
+        "status": [
+          "pending"
+        ]
+      },
+      "expected_memory_ids": [
+        "53dc4dbe-88e7-4d91-b75b-bb98116f0428",
+        "e706471b-5b3a-4ed5-9f72-91bb33f5fdbf",
+        "c0883480-4665-4e8c-a456-2aae28e9f937",
+        "8f3aea91-a450-45ff-8e01-94bf53cb5d05"
+      ],
+      "retrieved_memory_ids": [
+        "8f3aea91-a450-45ff-8e01-94bf53cb5d05",
+        "53dc4dbe-88e7-4d91-b75b-bb98116f0428",
+        "c0883480-4665-4e8c-a456-2aae28e9f937",
+        "e706471b-5b3a-4ed5-9f72-91bb33f5fdbf"
+      ],
+      "similarity_scores": [
+        0.6689755499314787,
+        0.6642670288597396,
+        0.6285155793517404,
+        0.5977702892088397
+      ],
+      "latency_ms": 517.232,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.8,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "rq-multi-001",
+      "query": "Explain RQ's scheduling and execution architecture.",
+      "category": "multi_memory_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "e706471b-5b3a-4ed5-9f72-91bb33f5fdbf",
+        "3d12742b-aa91-456d-9aae-32b800f3c372",
+        "21abb5a8-335b-4a2d-9a95-cd81922ac987",
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff",
+        "c0883480-4665-4e8c-a456-2aae28e9f937"
+      ],
+      "retrieved_memory_ids": [
+        "e706471b-5b3a-4ed5-9f72-91bb33f5fdbf",
+        "c0883480-4665-4e8c-a456-2aae28e9f937",
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb",
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968"
+      ],
+      "similarity_scores": [
+        0.6829210516185886,
+        0.6336895656722263,
+        0.6300213666666882,
+        0.6176003226072125,
+        0.6097731779490845
+      ],
+      "latency_ms": 625.232,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.6,
+      "precision_at_k": 0.6,
+      "mrr": 1.0,
+      "ndcg_at_k": 0.6762134226951657,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": false,
+      "failure_reasons": [
+        "incomplete_recall"
+      ]
+    },
+    {
+      "id": "rq-multi-002",
+      "query": "What concurrency hazards exist between multiple RQ workers and schedulers sharing Redis?",
+      "category": "multi_memory_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb",
+        "3d12742b-aa91-456d-9aae-32b800f3c372",
+        "d05558cd-bf19-41db-bdec-6e5ba997a322"
+      ],
+      "retrieved_memory_ids": [
+        "3d12742b-aa91-456d-9aae-32b800f3c372",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb",
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8",
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968",
+        "442dcda4-f2b2-473b-bb95-5713a0c5be25"
+      ],
+      "similarity_scores": [
+        0.693123668947036,
+        0.648783860991742,
+        0.6461594713200103,
+        0.6358965787834254,
+        0.6339022874106135
+      ],
+      "latency_ms": 585.326,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.6666666666666666,
+      "precision_at_k": 0.4,
+      "mrr": 1.0,
+      "ndcg_at_k": 0.7653606369886218,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": false,
+      "failure_reasons": [
+        "incomplete_recall"
+      ]
+    },
+    {
+      "id": "rq-multi-003",
+      "query": "What causes duplicate job execution in RQ and how is it prevented?",
+      "category": "multi_memory_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968",
+        "3d12742b-aa91-456d-9aae-32b800f3c372",
+        "d05558cd-bf19-41db-bdec-6e5ba997a322",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb"
+      ],
+      "retrieved_memory_ids": [
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb",
+        "3d12742b-aa91-456d-9aae-32b800f3c372",
+        "8f3aea91-a450-45ff-8e01-94bf53cb5d05",
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8"
+      ],
+      "similarity_scores": [
+        0.711182125688027,
+        0.6744246316441884,
+        0.6304589772987074,
+        0.6283145367258673,
+        0.624894640739434
+      ],
+      "latency_ms": 515.008,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.75,
+      "precision_at_k": 0.6,
+      "mrr": 1.0,
+      "ndcg_at_k": 0.833953368652663,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": false,
+      "failure_reasons": [
+        "incomplete_recall"
+      ]
+    },
+    {
+      "id": "rq-multi-004",
+      "query": "How do deployment mismatches between job producers and workers cause failures?",
+      "category": "multi_memory_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "87635dd7-a65b-4476-b24c-71956e707fae",
+        "f6d87046-8acd-4bdb-900d-3cf5b5183e7b",
+        "97c72fa3-3871-4320-b91d-ad1c756b3ba0"
+      ],
+      "retrieved_memory_ids": [
+        "87635dd7-a65b-4476-b24c-71956e707fae",
+        "f6d87046-8acd-4bdb-900d-3cf5b5183e7b",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb",
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8",
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968"
+      ],
+      "similarity_scores": [
+        0.6758848420514026,
+        0.6407445914025238,
+        0.6276753207826438,
+        0.6157682273689234,
+        0.6052023503516076
+      ],
+      "latency_ms": 533.002,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.6666666666666666,
+      "precision_at_k": 0.4,
+      "mrr": 1.0,
+      "ndcg_at_k": 0.9580414003446834,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": false,
+      "failure_reasons": [
+        "incomplete_recall"
+      ]
+    },
+    {
+      "id": "rq-multi-005",
+      "query": "Which Redis data integrity issues affect RQ job tracking and cleanup?",
+      "category": "multi_memory_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "d05558cd-bf19-41db-bdec-6e5ba997a322",
+        "1a395a6c-f698-4cf3-a0f7-f889114c73c5",
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8",
+        "fb7b8e22-ea5b-4120-b396-37cfb911f169"
+      ],
+      "retrieved_memory_ids": [
+        "1a395a6c-f698-4cf3-a0f7-f889114c73c5",
+        "d05558cd-bf19-41db-bdec-6e5ba997a322",
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968",
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb"
+      ],
+      "similarity_scores": [
+        0.6766097169771805,
+        0.6717996772339581,
+        0.6695810055316664,
+        0.6684277539795294,
+        0.6625749404951253
+      ],
+      "latency_ms": 493.333,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.75,
+      "precision_at_k": 0.6,
+      "mrr": 1.0,
+      "ndcg_at_k": 0.8944296728234234,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": false,
+      "failure_reasons": [
+        "incomplete_recall"
+      ]
+    },
+    {
+      "id": "rq-multi-006",
+      "query": "How do worker lifecycle options like burst mode and max_idle_time control shutdown?",
+      "category": "multi_memory_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "53dc4dbe-88e7-4d91-b75b-bb98116f0428",
+        "6a188a1b-02f2-4d00-8999-1ac9b34eabc2"
+      ],
+      "retrieved_memory_ids": [
+        "53dc4dbe-88e7-4d91-b75b-bb98116f0428",
+        "6a188a1b-02f2-4d00-8999-1ac9b34eabc2",
+        "575f7a7c-5bfc-4cf5-a1f2-77d2861223ad",
+        "442dcda4-f2b2-473b-bb95-5713a0c5be25",
+        "d4f7e71e-9be9-41ca-83e6-8d408688af77"
+      ],
+      "similarity_scores": [
+        0.6856753034192834,
+        0.6210114466482047,
+        0.54331713899437,
+        0.5357575081113055,
+        0.5309956555634202
+      ],
+      "latency_ms": 523.677,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.4,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "rq-multi-007",
+      "query": "Redis configuration best practices for RQ",
+      "category": "multi_memory_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "97c72fa3-3871-4320-b91d-ad1c756b3ba0",
+        "fb7b8e22-ea5b-4120-b396-37cfb911f169",
+        "6a188a1b-02f2-4d00-8999-1ac9b34eabc2",
+        "3d12742b-aa91-456d-9aae-32b800f3c372"
+      ],
+      "retrieved_memory_ids": [
+        "6a188a1b-02f2-4d00-8999-1ac9b34eabc2",
+        "fb7b8e22-ea5b-4120-b396-37cfb911f169",
+        "97c72fa3-3871-4320-b91d-ad1c756b3ba0",
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968",
+        "21abb5a8-335b-4a2d-9a95-cd81922ac987"
+      ],
+      "similarity_scores": [
+        0.6222901485098393,
+        0.619308450224641,
+        0.6160644912489722,
+        0.5970314723983258,
+        0.5897217187372609
+      ],
+      "latency_ms": 615.962,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.75,
+      "precision_at_k": 0.6,
+      "mrr": 1.0,
+      "ndcg_at_k": 0.775425302877186,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": false,
+      "failure_reasons": [
+        "incomplete_recall"
+      ]
+    },
+    {
+      "id": "rq-neg-001",
+      "query": "Does RQ require Kubernetes to execute workers?",
+      "category": "negative_retrieval",
+      "answerability": "unanswerable",
+      "is_negative": true,
+      "top_k": 5,
+      "filters": {
+        "min_similarity": 0.75
+      },
+      "expected_memory_ids": [],
+      "retrieved_memory_ids": [],
+      "similarity_scores": [],
+      "latency_ms": 459.978,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": null,
+      "recall_at_k": null,
+      "precision_at_k": null,
+      "mrr": null,
+      "ndcg_at_k": null,
+      "negative_accuracy": 1.0,
+      "false_positive": 0.0,
+      "filter_violations": [],
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "rq-neg-002",
+      "query": "How does RQ configure RabbitMQ AMQP virtual hosts and exchanges?",
+      "category": "negative_retrieval",
+      "answerability": "unanswerable",
+      "is_negative": true,
+      "top_k": 5,
+      "filters": {
+        "min_similarity": 0.75
+      },
+      "expected_memory_ids": [],
+      "retrieved_memory_ids": [],
+      "similarity_scores": [],
+      "latency_ms": 491.851,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": null,
+      "recall_at_k": null,
+      "precision_at_k": null,
+      "mrr": null,
+      "ndcg_at_k": null,
+      "negative_accuracy": 1.0,
+      "false_positive": 0.0,
+      "filter_violations": [],
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "rq-neg-003",
+      "query": "What Prometheus Grafana dashboard YAML template ships with RQ?",
+      "category": "negative_retrieval",
+      "answerability": "unanswerable",
+      "is_negative": true,
+      "top_k": 5,
+      "filters": {
+        "min_similarity": 0.75
+      },
+      "expected_memory_ids": [],
+      "retrieved_memory_ids": [],
+      "similarity_scores": [],
+      "latency_ms": 514.138,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": null,
+      "recall_at_k": null,
+      "precision_at_k": null,
+      "mrr": null,
+      "ndcg_at_k": null,
+      "negative_accuracy": 1.0,
+      "false_positive": 0.0,
+      "filter_violations": [],
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "rq-neg-004",
+      "query": "How do I enable OAuth2 SSO login on the RQ web dashboard?",
+      "category": "negative_retrieval",
+      "answerability": "unanswerable",
+      "is_negative": true,
+      "top_k": 5,
+      "filters": {
+        "min_similarity": 0.75
+      },
+      "expected_memory_ids": [],
+      "retrieved_memory_ids": [],
+      "similarity_scores": [],
+      "latency_ms": 511.191,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": null,
+      "recall_at_k": null,
+      "precision_at_k": null,
+      "mrr": null,
+      "ndcg_at_k": null,
+      "negative_accuracy": 1.0,
+      "false_positive": 0.0,
+      "filter_violations": [],
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "rq-neg-005",
+      "query": "What PostgreSQL partition key strategy does RQ use for job archives?",
+      "category": "negative_retrieval",
+      "answerability": "unanswerable",
+      "is_negative": true,
+      "top_k": 5,
+      "filters": {
+        "min_similarity": 0.75
+      },
+      "expected_memory_ids": [],
+      "retrieved_memory_ids": [],
+      "similarity_scores": [],
+      "latency_ms": 449.768,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": null,
+      "recall_at_k": null,
+      "precision_at_k": null,
+      "mrr": null,
+      "ndcg_at_k": null,
+      "negative_accuracy": 1.0,
+      "false_positive": 0.0,
+      "filter_violations": [],
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "rq-neg-006",
+      "query": "How does RQ tune Kafka consumer group rebalance timeouts?",
+      "category": "negative_retrieval",
+      "answerability": "unanswerable",
+      "is_negative": true,
+      "top_k": 5,
+      "filters": {
+        "min_similarity": 0.75
+      },
+      "expected_memory_ids": [],
+      "retrieved_memory_ids": [],
+      "similarity_scores": [],
+      "latency_ms": 474.59,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": null,
+      "recall_at_k": null,
+      "precision_at_k": null,
+      "mrr": null,
+      "ndcg_at_k": null,
+      "negative_accuracy": 1.0,
+      "false_positive": 0.0,
+      "filter_violations": [],
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "rq-semantic-001",
+      "query": "How does RQ isolate failures between job executions?",
+      "category": "semantic_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff",
+        "c0883480-4665-4e8c-a456-2aae28e9f937"
+      ],
+      "retrieved_memory_ids": [
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb",
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8",
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff",
+        "1a395a6c-f698-4cf3-a0f7-f889114c73c5"
+      ],
+      "similarity_scores": [
+        0.729472042482391,
+        0.7133766142739144,
+        0.6919565398179102,
+        0.6863606630950382,
+        0.6748825347940142
+      ],
+      "latency_ms": 557.563,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.5,
+      "precision_at_k": 0.2,
+      "mrr": 0.25,
+      "ndcg_at_k": 0.2640681225725909,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": false,
+      "failure_reasons": [
+        "incomplete_recall"
+      ]
+    },
+    {
+      "id": "rq-semantic-002",
+      "query": "How can a slow child task accidentally overwrite results from a replacement worker?",
+      "category": "semantic_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb"
+      ],
+      "retrieved_memory_ids": [
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb",
+        "8f3aea91-a450-45ff-8e01-94bf53cb5d05",
+        "442dcda4-f2b2-473b-bb95-5713a0c5be25",
+        "d4f7e71e-9be9-41ca-83e6-8d408688af77"
+      ],
+      "similarity_scores": [
+        0.5596752349694971,
+        0.5591675953726992,
+        0.5561028272122494,
+        0.5512080889151683,
+        0.5452900096138982
+      ],
+      "latency_ms": 509.251,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr": 0.5,
+      "ndcg_at_k": 0.6309297535714575,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "rq-semantic-003",
+      "query": "Why could an email or payment job run twice after already succeeding in Redis?",
+      "category": "semantic_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968"
+      ],
+      "retrieved_memory_ids": [
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb",
+        "1a395a6c-f698-4cf3-a0f7-f889114c73c5",
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8",
+        "d05558cd-bf19-41db-bdec-6e5ba997a322"
+      ],
+      "similarity_scores": [
+        0.6523020318422337,
+        0.6141409289360189,
+        0.6078694397418637,
+        0.5951917039714072,
+        0.5794568165155123
+      ],
+      "latency_ms": 519.468,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "rq-semantic-004",
+      "query": "What causes downstream chained tasks to raise NoSuchJobError before starting?",
+      "category": "semantic_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "1a395a6c-f698-4cf3-a0f7-f889114c73c5"
+      ],
+      "retrieved_memory_ids": [
+        "1a395a6c-f698-4cf3-a0f7-f889114c73c5",
+        "d4f7e71e-9be9-41ca-83e6-8d408688af77",
+        "21abb5a8-335b-4a2d-9a95-cd81922ac987",
+        "7cbcdcf2-dd79-4f8b-afd2-f5950c50bca8",
+        "53dc4dbe-88e7-4d91-b75b-bb98116f0428"
+      ],
+      "similarity_scores": [
+        0.5215533038997653,
+        0.4770130746081832,
+        0.4740513992100948,
+        0.46972790288066396,
+        0.4686043553382629
+      ],
+      "latency_ms": 490.957,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "rq-semantic-005",
+      "query": "Why might a background consumer stay stuck retrying forever during Redis blips?",
+      "category": "semantic_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "6a188a1b-02f2-4d00-8999-1ac9b34eabc2"
+      ],
+      "retrieved_memory_ids": [
+        "6a188a1b-02f2-4d00-8999-1ac9b34eabc2",
+        "21abb5a8-335b-4a2d-9a95-cd81922ac987",
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968",
+        "d05558cd-bf19-41db-bdec-6e5ba997a322",
+        "fb7b8e22-ea5b-4120-b396-37cfb911f169"
+      ],
+      "similarity_scores": [
+        0.5906756505891664,
+        0.5899729187315,
+        0.5773480681036782,
+        0.5558166054816688,
+        0.5447347485667118
+      ],
+      "latency_ms": 523.271,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr": 1.0,
+      "ndcg_at_k": 1.0,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "rq-semantic-006",
+      "query": "Why does defining a callable inside __main__ break distributed execution?",
+      "category": "semantic_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "87635dd7-a65b-4476-b24c-71956e707fae"
+      ],
+      "retrieved_memory_ids": [
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff",
+        "87635dd7-a65b-4476-b24c-71956e707fae",
+        "295f68a0-230f-43bb-86a5-6244ed6c63eb",
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968",
+        "c0883480-4665-4e8c-a456-2aae28e9f937"
+      ],
+      "similarity_scores": [
+        0.5678185162106776,
+        0.5573565450456851,
+        0.557312227394746,
+        0.5085907965357601,
+        0.5074275560903093
+      ],
+      "latency_ms": 511.353,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr": 0.5,
+      "ndcg_at_k": 0.6309297535714575,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "rq-semantic-007",
+      "query": "How can two scheduling processes end up enqueuing duplicate periodic runs?",
+      "category": "semantic_retrieval",
+      "answerability": "answerable",
+      "is_negative": false,
+      "top_k": 5,
+      "filters": null,
+      "expected_memory_ids": [
+        "3d12742b-aa91-456d-9aae-32b800f3c372"
+      ],
+      "retrieved_memory_ids": [
+        "e706471b-5b3a-4ed5-9f72-91bb33f5fdbf",
+        "3d12742b-aa91-456d-9aae-32b800f3c372",
+        "14b5cf17-d303-4190-adb2-5ccfd8ad8968",
+        "21abb5a8-335b-4a2d-9a95-cd81922ac987",
+        "bcba0a50-c1e2-4c87-8eb1-9faf63c47eff"
+      ],
+      "similarity_scores": [
+        0.6293342977130867,
+        0.602737570862001,
+        0.531043760496405,
+        0.5257158746939493,
+        0.5217175117615268
+      ],
+      "latency_ms": 495.48,
+      "status_code": 200,
+      "error": null,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr": 0.5,
+      "ndcg_at_k": 0.6309297535714575,
+      "negative_accuracy": null,
+      "false_positive": null,
+      "filter_violations": [],
+      "passed": true,
+      "failure_reasons": []
+    }
+  ]
+}

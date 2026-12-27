@@ -23,6 +23,12 @@ from repomind.schemas.enums import (
 from repomind.schemas.memory import MemoryListFilters
 from repomind.schemas.search import SemanticSearchRequest
 from repomind.services.query_analysis import QueryAnalysis
+from repomind.services.ranking import (
+    CandidateSignals,
+    RetrievalConfig,
+    count_exact_identifier_matches,
+    fuse_candidates_rrf,
+)
 
 _RATIONALE_MARKERS = (
     "motivation",
@@ -142,8 +148,13 @@ def _score_candidate(
 class MemoryRepository:
     """Repository encapsulating all SQLAlchemy operations for Memory records."""
 
-    def __init__(self, session: AsyncSession) -> None:
+    def __init__(
+        self,
+        session: AsyncSession,
+        retrieval_config: RetrievalConfig | None = None,
+    ) -> None:
         self._session = session
+        self._retrieval_config = retrieval_config or RetrievalConfig()
 
     async def create(self, memory: Memory) -> Memory:
         """Persist a new Memory record with its attached source references."""
@@ -254,28 +265,46 @@ class MemoryRepository:
         embedding_model: str,
         filters: SemanticSearchRequest,
         query_analysis: QueryAnalysis | None = None,
+        retrieval_config: RetrievalConfig | None = None,
+        limit_override: int | None = None,
     ) -> list[tuple[Memory, float]]:
-        """Perform hybrid pgvector + PostgreSQL FTS search with metadata and intent ranking."""
+        """Perform hybrid pgvector + PostgreSQL FTS (English & unstemmed simple) search."""
+        cfg = retrieval_config or self._retrieval_config
+        effective_limit = limit_override if limit_override is not None else filters.top_k
+
         distance = MemoryEmbedding.embedding.cosine_distance(query_vector)
         similarity = (1.0 - distance).label("similarity")
 
+        searchable_text_expr = func.concat_ws(
+            " ",
+            Memory.title,
+            Memory.content,
+            func.array_to_string(Memory.tags, " "),
+        )
+
         or_tsquery_str = query_analysis.build_or_tsquery() if query_analysis is not None else ""
         if or_tsquery_str:
-            tsvector_expr = func.to_tsvector(
-                "english",
-                func.concat_ws(
-                    " ",
-                    Memory.title,
-                    Memory.content,
-                    func.array_to_string(Memory.tags, " "),
-                ),
-            )
+            tsvector_expr = func.to_tsvector("english", searchable_text_expr)
             tsquery_expr = func.to_tsquery("english", or_tsquery_str)
             fts_rank_expr = func.ts_rank_cd(tsvector_expr, tsquery_expr).label("fts_rank")
         else:
             tsvector_expr = None
             tsquery_expr = None
             fts_rank_expr = literal(0.0).label("fts_rank")
+
+        simple_tsquery_str = (
+            query_analysis.build_simple_tsquery() if query_analysis is not None else ""
+        )
+        if simple_tsquery_str:
+            simple_tsvector_expr = func.to_tsvector("simple", searchable_text_expr)
+            simple_tsquery_expr = func.to_tsquery("simple", simple_tsquery_str)
+            simple_fts_rank_expr = func.ts_rank_cd(
+                simple_tsvector_expr, simple_tsquery_expr
+            ).label("simple_fts_rank")
+        else:
+            simple_tsvector_expr = None
+            simple_tsquery_expr = None
+            simple_fts_rank_expr = literal(0.0).label("simple_fts_rank")
 
         base_conditions = [
             Memory.repository_id == repository_id,
@@ -318,11 +347,11 @@ class MemoryRepository:
         if filters.tags:
             base_conditions.append(Memory.tags.overlap(filters.tags))
 
-        candidate_limit = min(max(filters.top_k * 5, 50), 200)
+        candidate_limit = min(max(effective_limit * 5, 50), 200)
         vector_conditions = [*base_conditions, distance <= (1.0 - filters.min_similarity)]
 
         vector_stmt = (
-            select(Memory, similarity, fts_rank_expr)
+            select(Memory, similarity, fts_rank_expr, simple_fts_rank_expr)
             .join(MemoryEmbedding, MemoryEmbedding.memory_id == Memory.id)
             .where(*vector_conditions)
             .options(selectinload(Memory.source_references))
@@ -331,57 +360,90 @@ class MemoryRepository:
         )
         vector_rows = (await self._session.execute(vector_stmt)).all()
 
-        candidates: dict[UUID, tuple[Memory, float, float]] = {}
-        for memory, vec_sim, fts_rank in vector_rows:
-            candidates[memory.id] = (
-                memory,
-                max(0.0, min(1.0, float(vec_sim))),
-                max(0.0, float(fts_rank or 0.0)),
+        candidates: dict[UUID, CandidateSignals] = {}
+        for memory, vec_sim, fts_rank, simple_fts_rank in vector_rows:
+            candidates[memory.id] = CandidateSignals(
+                memory=memory,
+                vector_sim=max(0.0, min(1.0, float(vec_sim))),
+                fts_rank=max(0.0, float(fts_rank or 0.0)),
+                simple_fts_rank=max(0.0, float(simple_fts_rank or 0.0)),
             )
 
-        # Supplement with top lexical / external_ref matches when no strict min_similarity is set
-        if tsvector_expr is not None and tsquery_expr is not None and filters.min_similarity == 0.0:
-            lexical_filters = [tsvector_expr.op("@@")(tsquery_expr)]
+        # Supplement with lexical / unstemmed / exact-identifier / external_ref matches
+        # when no strict min_similarity threshold is requested.
+        if (
+            (tsvector_expr is not None or simple_tsvector_expr is not None)
+            and filters.min_similarity == 0.0
+        ):
+            lexical_filters = []
+            if tsvector_expr is not None and tsquery_expr is not None:
+                lexical_filters.append(tsvector_expr.op("@@")(tsquery_expr))
+            if simple_tsvector_expr is not None and simple_tsquery_expr is not None:
+                lexical_filters.append(simple_tsvector_expr.op("@@")(simple_tsquery_expr))
+            if query_analysis is not None and query_analysis.identifiers:
+                for ident in query_analysis.identifiers:
+                    lexical_filters.append(searchable_text_expr.ilike(f"%{ident}%"))
             if query_analysis is not None and query_analysis.external_refs:
-                ref_subq = (
-                    select(MemorySourceReference.memory_id)
-                    .where(
-                        or_(
-                            *[
-                                MemorySourceReference.external_id.ilike(f"%{ref}%")
-                                for ref in query_analysis.external_refs
-                            ]
-                        )
+                ref_subq = select(MemorySourceReference.memory_id).where(
+                    or_(
+                        *[
+                            MemorySourceReference.external_id.ilike(f"%{ref}%")
+                            for ref in query_analysis.external_refs
+                        ]
                     )
                 )
                 lexical_filters.append(Memory.id.in_(ref_subq))
 
-            lexical_stmt = (
-                select(Memory, similarity, fts_rank_expr)
-                .join(MemoryEmbedding, MemoryEmbedding.memory_id == Memory.id)
-                .where(*base_conditions, or_(*lexical_filters))
-                .options(selectinload(Memory.source_references))
-                .order_by(fts_rank_expr.desc(), distance.asc())
-                .limit(min(max(filters.top_k * 2, 20), 50))
-            )
-            lexical_rows = (await self._session.execute(lexical_stmt)).all()
-            for memory, vec_sim, fts_rank in lexical_rows:
-                if memory.id not in candidates:
-                    candidates[memory.id] = (
-                        memory,
-                        max(0.0, min(1.0, float(vec_sim))),
-                        max(0.0, float(fts_rank or 0.0)),
-                    )
+            if lexical_filters:
+                lexical_stmt = (
+                    select(Memory, similarity, fts_rank_expr, simple_fts_rank_expr)
+                    .join(MemoryEmbedding, MemoryEmbedding.memory_id == Memory.id)
+                    .where(*base_conditions, or_(*lexical_filters))
+                    .options(selectinload(Memory.source_references))
+                    .order_by(simple_fts_rank_expr.desc(), fts_rank_expr.desc(), distance.asc())
+                    .limit(min(max(effective_limit * 2, 20), 50))
+                )
+                lexical_rows = (await self._session.execute(lexical_stmt)).all()
+                for memory, vec_sim, fts_rank, simple_fts_rank in lexical_rows:
+                    if memory.id not in candidates:
+                        candidates[memory.id] = CandidateSignals(
+                            memory=memory,
+                            vector_sim=max(0.0, min(1.0, float(vec_sim))),
+                            fts_rank=max(0.0, float(fts_rank or 0.0)),
+                            simple_fts_rank=max(0.0, float(simple_fts_rank or 0.0)),
+                        )
 
-        scored = [
-            (
-                memory,
-                _score_candidate(memory, vec_sim, fts_rank, query_analysis),
-            )
-            for memory, vec_sim, fts_rank in candidates.values()
-        ]
-        scored.sort(key=lambda item: item[1], reverse=True)
-        return scored[: filters.top_k]
+        # Populate exact identifier match signals without English stemming
+        identifiers = query_analysis.identifiers if query_analysis is not None else ()
+        if identifiers:
+            n_idents = len(identifiers)
+            for sig in candidates.values():
+                text_blob = (
+                    f"{sig.memory.title}\n{sig.memory.content}\n"
+                    f"{' '.join(sig.memory.tags or [])}"
+                )
+                hits = count_exact_identifier_matches(text_blob, identifiers)
+                sig.exact_ident_hits = hits
+                sig.exact_ident_ratio = hits / n_idents
+
+        if cfg.strategy == "hybrid_rrf":
+            scored = fuse_candidates_rrf(list(candidates.values()), query_analysis, cfg)
+        else:
+            scored = [
+                (
+                    sig.memory,
+                    _score_candidate(
+                        sig.memory,
+                        sig.vector_sim,
+                        sig.fts_rank,
+                        query_analysis,
+                    ),
+                )
+                for sig in candidates.values()
+            ]
+            scored.sort(key=lambda item: item[1], reverse=True)
+
+        return scored[:effective_limit]
 
     async def find_related_memories(
         self,

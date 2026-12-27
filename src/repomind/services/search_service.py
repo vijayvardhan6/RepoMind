@@ -14,6 +14,13 @@ from repomind.schemas.search import (
 )
 from repomind.services.embedding_service import EmbeddingService
 from repomind.services.query_analysis import QueryAnalysis, analyze_query
+from repomind.services.ranking import (
+    RerankerProtocol,
+    RetrievalConfig,
+    count_exact_identifier_matches,
+    create_reranker,
+    mmr_select,
+)
 
 
 class SearchRepositoryProtocol(Protocol):
@@ -60,6 +67,10 @@ def _build_match_reasons(memory: Memory, analysis: QueryAnalysis) -> list[str]:
         for ref in (memory.source_references or [])
     ):
         reasons.append("provenance_ref")
+    if analysis.identifiers:
+        text_blob = f"{memory.title}\n{memory.content}\n{' '.join(memory.tags or [])}"
+        if count_exact_identifier_matches(text_blob, analysis.identifiers) > 0:
+            reasons.append("exact_identifier")
     kw_set = set(analysis.keywords)
     tag_tokens = {
         part
@@ -79,9 +90,14 @@ class SemanticSearchService:
         self,
         repository: SearchRepositoryProtocol,
         embedding_service: EmbeddingService,
+        *,
+        retrieval_config: RetrievalConfig | None = None,
+        reranker: RerankerProtocol | None = None,
     ) -> None:
         self._repo = repository
         self._embedding_service = embedding_service
+        self._config = retrieval_config or RetrievalConfig()
+        self._reranker = reranker if reranker is not None else create_reranker(self._config)
 
     async def search(self, request: SemanticSearchRequest) -> SemanticSearchResponse:
         """Analyze and embed the query, retrieve matching memories, and surface related context."""
@@ -89,19 +105,54 @@ class SemanticSearchService:
         query_embedding = await self._embedding_service.generate_query_embedding(
             analysis.expanded_query
         )
-        rows = await self._repo.search_semantic(
-            repository_id=request.repository_id,
-            query_vector=query_embedding.vector,
-            embedding_provider=query_embedding.provider,
-            embedding_model=query_embedding.model,
-            filters=request,
-            query_analysis=analysis,
-        )
+
+        # Retrieve a wider candidate pool when reranking or MMR diversity is enabled
+        candidate_k = request.top_k
+        if self._reranker is not None:
+            candidate_k = max(candidate_k, self._config.rerank_candidate_k)
+        if self._config.mmr_enabled:
+            candidate_k = max(candidate_k, self._config.mmr_candidate_k)
+
+        repo_kwargs: dict[str, object] = {
+            "repository_id": request.repository_id,
+            "query_vector": query_embedding.vector,
+            "embedding_provider": query_embedding.provider,
+            "embedding_model": query_embedding.model,
+            "filters": request,
+            "query_analysis": analysis,
+        }
+        if candidate_k > request.top_k:
+            repo_kwargs["limit_override"] = candidate_k
+
+        rows = await self._repo.search_semantic(**repo_kwargs)  # type: ignore[arg-type]
+
+        extra_reasons: list[str] = []
+        if self._reranker is not None and rows:
+            rows = self._reranker.rerank(
+                request.query,
+                rows,
+                top_k=max(request.top_k, self._config.mmr_candidate_k)
+                if self._config.mmr_enabled
+                else request.top_k,
+                query_analysis=analysis,
+            )
+            extra_reasons.append("reranked")
+
+        if self._config.mmr_enabled and rows:
+            rows = mmr_select(
+                rows,
+                top_k=request.top_k,
+                lambda_param=self._config.mmr_lambda,
+            )
+            extra_reasons.append("mmr_diverse")
+        else:
+            rows = rows[: request.top_k]
+
         items = [
             SemanticSearchResultItem(
                 memory=MemoryResponse.model_validate(memory),
                 similarity=score,
-                match_reasons=_build_match_reasons(memory, analysis),
+                match_reasons=[*_build_match_reasons(memory, analysis), *extra_reasons],
             )
             for memory, score in rows
         ]

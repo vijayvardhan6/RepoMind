@@ -14,6 +14,7 @@ from repomind.repositories.memory_repo import MemoryRepository
 from repomind.services.embedding_service import EmbeddingService
 from repomind.services.health_service import HealthService, ReadinessProbe
 from repomind.services.memory_service import MemoryService
+from repomind.services.ranking import RetrievalConfig
 from repomind.services.search_service import SemanticSearchService
 
 
@@ -75,9 +76,13 @@ def get_embedding_service(
 
 def get_memory_repository(
     session: Annotated[AsyncSession, Depends(get_db_session)],
+    settings: Annotated[Settings, Depends(get_app_settings)],
 ) -> MemoryRepository:
     """Construct MemoryRepository bound to the request database session."""
-    return MemoryRepository(session=session)
+    return MemoryRepository(
+        session=session,
+        retrieval_config=RetrievalConfig.from_settings(settings),
+    )
 
 
 def get_memory_service(
@@ -91,6 +96,11 @@ def get_memory_service(
 def get_search_service(
     repository: Annotated[MemoryRepository, Depends(get_memory_repository)],
     embedding_service: Annotated[EmbeddingService, Depends(get_embedding_service)],
+    settings: Annotated[Settings, Depends(get_app_settings)],
 ) -> SemanticSearchService:
     """Construct SemanticSearchService for semantic retrieval endpoints."""
-    return SemanticSearchService(repository=repository, embedding_service=embedding_service)
+    return SemanticSearchService(
+        repository=repository,
+        embedding_service=embedding_service,
+        retrieval_config=RetrievalConfig.from_settings(settings),
+    )

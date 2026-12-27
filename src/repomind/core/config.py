@@ -52,6 +52,29 @@ class Settings(BaseSettings):
     # Optional MCP repository pinning (enforces single-repository isolation when set)
     mcp_repository_id: str | None = None
 
+    # Retrieval strategy configuration (P0: hybrid RRF + exact identifier matching)
+    retrieval_strategy: Literal["hybrid_weighted", "hybrid_rrf"] = "hybrid_rrf"
+    retrieval_rrf_k: int = Field(default=60, ge=1, le=1000)
+    retrieval_vector_weight: float = Field(default=1.0, ge=0.0, le=10.0)
+    retrieval_fts_weight: float = Field(default=0.7, ge=0.0, le=10.0)
+    retrieval_simple_fts_weight: float = Field(default=0.8, ge=0.0, le=10.0)
+    retrieval_exact_ident_weight: float = Field(default=1.2, ge=0.0, le=10.0)
+    retrieval_tag_weight: float = Field(default=0.06, ge=0.0, le=10.0)
+    retrieval_intent_weight: float = Field(default=0.08, ge=0.0, le=10.0)
+    # P1: Generic hubness dampening (0.0 disables; penalizes broad over-matching docs)
+    retrieval_hubness_penalty: float = Field(default=0.0, ge=0.0, le=1.0)
+
+    # P1: Optional reranking stage (Top-N -> Top-K)
+    rerank_enabled: bool = False
+    rerank_backend: Literal["none", "lexical", "cross_encoder"] = "none"
+    rerank_candidate_k: int = Field(default=10, ge=1, le=100)
+    rerank_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+
+    # P2: Optional MMR diversity-aware selection
+    mmr_enabled: bool = False
+    mmr_lambda: float = Field(default=0.75, ge=0.0, le=1.0)
+    mmr_candidate_k: int = Field(default=15, ge=1, le=100)
+
 
 @lru_cache
 def get_settings() -> Settings:
