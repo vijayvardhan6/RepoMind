@@ -1,14 +1,275 @@
 # RepoMind
 
-Repository-aware engineering memory system for AI coding assistants.
+**A persistent, repository-scoped engineering memory layer for AI coding assistants.**
 
-## Prerequisites
+RepoMind captures verified engineering knowledge—architectural decisions, constraints, incidents, pitfalls, patterns, dependencies, and operational notes—stores it with provenance and lifecycle tracking in PostgreSQL + `pgvector`, and serves relevant context to AI coding agents over a REST API and Model Context Protocol (MCP) server.
+
+---
+
+## Table of Contents
+
+- [What is RepoMind?](#what-is-repomind)
+- [The Problem](#the-problem)
+- [The Solution](#the-solution)
+- [Key Features](#key-features)
+- [Architecture](#architecture)
+- [How It Works](#how-it-works)
+- [Practical Examples](#practical-examples)
+- [Tech Stack](#tech-stack)
+- [Getting Started](#getting-started)
+- [Evaluation & Benchmarks](#evaluation--benchmarks)
+- [Configuration](#configuration)
+- [Roadmap](#roadmap)
+- [Documentation](#documentation)
+
+---
+
+## What is RepoMind?
+
+AI coding assistants are effective at reading the current state of a codebase, tracing call paths, and generating edits. What they do not retain across sessions is the **engineering history behind the code**—why a constraint exists, what previously broke in production, or which alternatives were already tried and rejected.
+
+RepoMind acts as an assistant-independent memory backend that complements code search and IDE context:
+
+- **Canonical records, not raw document chunks:** Knowledge is stored as structured, typed memories in PostgreSQL, with vector embeddings serving strictly as a retrieval index.
+- **Evidence over guesses:** Active memories require source references (PRs, commits, issues, incidents, documents, or manual notes).
+- **Lifecycle-aware retrieval:** Decisions evolve over time. Superseded, deprecated, and rejected memories are preserved for traceability without polluting default search results.
+- **Standard agent interface:** Coding assistants (GitHub Copilot in VS Code, Claude Code, Cursor, or any MCP-compatible client) query RepoMind selectively via MCP tools.
+
+---
+
+## The Problem
+
+Coding agents start each session with what they can inspect right now: source files, tests, and local documentation. Critical engineering context is routinely missing from those files because it is spread across:
+
+- Pull request discussions and code review comments
+- Incident reports and postmortems
+- Architecture decision records and design docs
+- Debugging sessions and developer handoffs
+- Temporary compatibility constraints waiting on external consumers
+
+Without persistent, repository-scoped memory, coding agents can propose locally reasonable changes that:
+
+- Remove compatibility adapters still depended on by downstream webhooks or consumers
+- Reintroduce retry or caching bugs that were fixed in a past incident
+- Violate operational invariants that are not obvious from a single file
+
+---
+
+## The Solution
+
+RepoMind separates **canonical engineering knowledge** from **retrieval indexing**:
+
+1. **Capture & Structure** — Store typed records (`decision`, `constraint`, `incident`, `pattern`, `pitfall`, `dependency`, `operational_knowledge`) scoped to a `repository_id`, and optionally to a `service_name`, `module_name`, `scope_paths`, and `tags`.
+2. **Track Provenance & Lifecycle** — Attach `source_references` to every record and enforce an explicit state machine (`pending`, `active`, `superseded`, `deprecated`, `rejected`) so unverified drafts and outdated decisions do not silently surface as trusted guidance.
+3. **Index for Hybrid Search** — Generate asymmetric 1536-dimensional `gemini-embedding-001` embeddings (`RETRIEVAL_DOCUMENT` / `RETRIEVAL_QUERY`) stored in a decoupled `memory_embeddings` table alongside SHA-256 content hashes.
+4. **Retrieve with Precision** — Combine `pgvector` HNSW cosine search with PostgreSQL `english` FTS, unstemmed `simple` FTS, exact technical identifier matching, and provenance `external_id` lookup via Reciprocal Rank Fusion (RRF), with optional reranking and MMR diversity selection.
+5. **Serve via REST & MCP** — Expose full CRUD/lifecycle management over FastAPI and read/feedback tools (`search_memories`, `get_memory`, `get_related_memories`, `report_memory_feedback`) over MCP.
+
+---
+
+## Key Features
+
+- **Repository-Scoped Isolation:** Every query and mutation requires a `repository_id` enforced in SQL `WHERE` clauses. The MCP server can also be pinned to a single workspace via `REPOMIND_MCP_REPOSITORY_ID`.
+- **Canonical Schema with Normalized Provenance:** Four PostgreSQL tables (`memories`, `memory_source_refs`, `memory_embeddings`, `memory_feedback`) managed via async Alembic migrations.
+- **Lifecycle State Machine & Atomic Supersession:** Enforces allowed transitions (`pending → active | rejected`, `active → deprecated`, `deprecated → active`), requires provenance for `active` memories, soft-archives on `DELETE`, and atomically links replacements via `supersedes_memory_id`.
+- **Content-Hash-Aware Embedding Pipeline:** Uses Google GenAI `gemini-embedding-001` (1536d) with asymmetric document/query task types. Skips re-embedding on metadata-only edits and stores `status: "failed"` on provider errors without losing the canonical memory record.
+- **Hybrid RRF Retrieval (`hybrid_rrf`):** Default four-channel Reciprocal Rank Fusion blending `pgvector` cosine similarity, `english` full-text search, unstemmed `simple` full-text search, and exact `ILIKE` matching on technical identifiers (`--burst`, `__main__`, `BLPOP`, `CronScheduler`, etc.). Legacy `hybrid_weighted` scoring is retained for A/B comparison.
+- **Deterministic Query Analysis:** Extracts keywords, historical/rationale intent, issue/incident intent, PR/issue references (`#2526`, `PR-2526`), and exact technical symbols without LLM query expansion.
+- **Optional Reranking & Diversity Selection:** Supports Top-N → Top-K reranking (`lexical` or `cross_encoder` via `sentence-transformers`) and Maximal Marginal Relevance (MMR) diversity selection.
+- **Related Memory Discovery:** Returns up to `min(top_k, 5)` adjacent memories linked via supersession edges, shared tags, `module_name`, or `scope_paths`.
+- **MCP Server Integration:** Built with the official Python `mcp` SDK (`repomind-mcp` / `python -m repomind.mcp`), supporting `stdio` (default) and optional `streamable-http` transport.
+- **Non-Destructive Agent Feedback:** `report_memory_feedback` logs `stale`, `irrelevant`, `incorrect`, or `conflicting` signals without letting agents mutate or delete canonical memories.
+- **Reproducible Evaluation Framework:** Built-in CLI evaluator (`evaluation/`) supporting golden datasets, Hit Rate@K, Recall@K, Precision@K, MRR, nDCG@K, Negative Accuracy, False Positive Rate, filter-violation checks, latency percentiles, and persistent embedding caching.
+
+---
+
+## Architecture
+
+```mermaid
+flowchart TB
+    subgraph Clients["Clients & AI Coding Assistants"]
+        HTTP["REST Client / curl / Swagger UI"]
+        AGENT["Copilot / Claude Code / Cursor"]
+    end
+
+    subgraph Interfaces["Interface Layer"]
+        API["FastAPI REST API\n(/api/v1/...)"]
+        MCP["MCP Server\n(repomind-mcp, stdio / streamable-http)"]
+    end
+
+    subgraph Services["Service Layer"]
+        MS["MemoryService\n(CRUD, lifecycle, supersession)"]
+        SS["SemanticSearchService\n(orchestration & related memories)"]
+        QA["query_analysis\n(intent, refs, exact identifiers)"]
+        ES["EmbeddingService\n(hashing, RETRIEVAL_DOCUMENT / QUERY)"]
+        RK["Hybrid Ranking\n(RRF / weighted, optional rerank & MMR)"]
+    end
+
+    subgraph Providers["External / ML Providers"]
+        GENAI["Google GenAI\n(gemini-embedding-001, 1536d)"]
+        CE["Optional Cross-Encoder\n(sentence-transformers)"]
+    end
+
+    subgraph Storage["PostgreSQL 16+ with pgvector"]
+        MEM[("memories\n(canonical records)")]
+        REF[("memory_source_refs\n(provenance)")]
+        EMB[("memory_embeddings\n(VECTOR(1536) HNSW)")]
+        FB[("memory_feedback\n(quality signals)")]
+    end
+
+    HTTP --> API
+    AGENT <--> MCP
+
+    API --> MS
+    API --> SS
+    MCP --> SS
+    MCP --> MS
+
+    MS --> ES
+    MS --> MEM
+    MS --> REF
+    MS --> EMB
+    MS --> FB
+
+    SS --> QA
+    SS --> ES
+    SS --> MEM
+    SS --> EMB
+    SS --> REF
+    SS --> RK
+
+    ES --> GENAI
+    RK -.-> CE
+```
+
+---
+
+## How It Works
+
+### 1. Memory Lifecycle
+
+Every memory record moves through an explicit state machine managed by `src/repomind/services/lifecycle.py`:
+
+```mermaid
+stateDiagram-v2
+    [*] --> pending : Create draft (provenance optional)
+    [*] --> active : Create trusted (provenance required)
+    pending --> active : Approve / transition (provenance required)
+    pending --> rejected : Reject / archive
+    active --> deprecated : Deprecate / archive
+    deprecated --> active : Restore
+    active --> superseded : Atomic supersede (linked replacement)
+    rejected --> [*]
+    superseded --> [*]
+```
+
+- **Default retrieval excludes** `rejected`, `deprecated`, and (unless historical intent or an explicit `status` filter is provided) `superseded` memories.
+- **`DELETE` is non-destructive:** It soft-archives memories via lifecycle transitions (`active → deprecated`, `pending → rejected`) to preserve historical evidence.
+- **Supersession is atomic:** `POST .../supersede` marks the existing `active` memory as `superseded` and creates the new `active` replacement linked via `supersedes_memory_id` in one transaction.
+
+### 2. Write / Ingestion Flow
+
+1. A client submits a memory to `POST /api/v1/repositories/{repository_id}/memories`.
+2. RepoMind validates `repository_id`, `scope`, `confidence` (`0.0`–`1.0`), and provenance (`>= 1` entry in `source_references` if `status` is `active`).
+3. RepoMind constructs canonical embedding text from `title`, `memory_type`, `tags`, `source_references`, and `content`, then computes its SHA-256 hash.
+4. `EmbeddingService` calls Google GenAI (`RETRIEVAL_DOCUMENT`) and stores the 1536d vector in `memory_embeddings` with `status: "ready"` (or `status: "failed"` with `error_message` if the API is unavailable).
+5. On `PATCH`, embeddings are regenerated **only** when the embedded content hash changes; metadata-only edits skip the embedding call.
+
+### 3. Read / Retrieval Flow (API & MCP)
+
+```mermaid
+sequenceDiagram
+    participant Agent as Coding Assistant
+    participant MCP as RepoMind MCP
+    participant Search as SemanticSearchService
+    participant DB as PostgreSQL + pgvector
+
+    Agent->>MCP: search_memories(query, repository_id, filters)
+    MCP->>Search: Execute repository-scoped search
+    Search->>Search: Analyze query (keywords, intent, exact identifiers)
+    Search->>Search: Embed query (RETRIEVAL_QUERY)
+    Search->>DB: HNSW cosine search + FTS (english/simple) + exact ILIKE
+    DB-->>Search: Filtered candidate pool (strict repo, status & metadata)
+    Search->>Search: Hybrid RRF fusion + optional rerank + optional MMR
+    Search->>DB: Find related memories (supersession, tags, module, paths)
+    DB-->>Search: Adjacent context memories
+    Search-->>MCP: Ranked results + similarity scores + source_references
+    MCP-->>Agent: Grounded engineering context
+```
+
+---
+
+## Practical Examples
+
+### Example 1: Preserving API Compatibility Before a Refactor
+
+**Engineering question:**
+> "Can we remove the legacy `status_code` field from the payment webhook response?"
+
+**Stored memory (`constraint`, `status: active`):**
+```json
+{
+  "title": "Retain legacy payment response format",
+  "content": "External webhook consumers still parse the v1 status_code field. Keep the legacy response envelope until Q3 migration finishes.",
+  "memory_type": "constraint",
+  "scope": "repository",
+  "service_name": "payment",
+  "module_name": "checkout",
+  "tags": ["payments", "api-compat"],
+  "confidence": 0.95,
+  "source_references": [
+    {
+      "ref_type": "pull_request",
+      "external_id": "PR-412",
+      "url": "https://github.com/acme/payment-service/pull/412"
+    }
+  ]
+}
+```
+
+**Why it helps:** Instead of treating the legacy envelope as dead code based only on local references, the agent sees the active constraint and its PR provenance before proposing a breaking change.
+
+### Example 2: Exact Technical Identifiers & Failure Modes
+
+**Engineering question:**
+> "Why does defining a callable inside `__main__` break distributed execution?"
+
+Standard English stemming and pure dense embeddings can under-weight literal symbols such as `__main__`, `first_seen`, `max_idle_time`, `--burst`, `BLPOP`, or `WRONGTYPE`. RepoMind's deterministic `query_analysis` extracts those tokens and queries them with PostgreSQL's unstemmed `simple` FTS dictionary and case-insensitive literal `ILIKE` matching alongside `pgvector` similarity, surfacing the exact pitfall memory ahead of broadly worded worker memories.
+
+### Example 3: MCP Tool Prompts in Copilot / Claude Code
+
+Once connected to RepoMind over MCP, coding assistants can invoke:
+
+- **Search constraints:** *"Use RepoMind `search_memories` for `repository_id: 'payment-service'` to check why we retain the legacy payment response format."*
+- **Inspect provenance:** *"Call `get_memory` for memory `<uuid>` in `payment-service` and show its PR/commit `source_references`."*
+- **Explore related context:** *"Call `get_related_memories` for memory `<uuid>` in `payment-service` to find related constraints or incidents."*
+- **Flag outdated knowledge:** *"Call `report_memory_feedback` on memory `<uuid>` in `payment-service` with `feedback_type: 'stale'` explaining that the v1 webhook endpoint was retired."*
+
+---
+
+## Tech Stack
+
+| Component | Technology | Role |
+| --- | --- | --- |
+| API Framework | **FastAPI** + **Uvicorn** | Async REST API, dependency injection, OpenAPI/Swagger docs |
+| Validation & Config | **Pydantic v2** + **pydantic-settings** | Strict request/response schemas and `REPOMIND_*` env configuration |
+| Database | **PostgreSQL 16+** | Canonical memory records, metadata filters, FTS (`english` / `simple`), provenance |
+| Vector Search | **pgvector** (HNSW cosine index) | 1536-dimensional approximate nearest-neighbor semantic search |
+| ORM & Migrations | **SQLAlchemy 2.0 (`asyncpg`)** + **Alembic** | Async database access and versioned schema migrations |
+| Embeddings | **Google GenAI (`google-genai`)** | `gemini-embedding-001` asymmetric document/query embeddings |
+| Reranking (Optional) | **sentence-transformers** | Optional neural cross-encoder Top-N → Top-K reranking |
+| Agent Protocol | **MCP Python SDK (`mcp`)** | `repomind-mcp` server exposing tools over `stdio` / `streamable-http` |
+| Testing & Linting | **pytest**, **pytest-asyncio**, **httpx**, **Ruff** | Unit, API contract, and DB/pgvector integration tests + linting |
+
+---
+
+## Getting Started
+
+### Prerequisites
 
 - **Python 3.12+**
-- **PostgreSQL 16+ with `pgvector`** (either your **local PostgreSQL** installation with `pgvector`, or Docker Compose)
-- **Google Gemini API Key** (for `gemini-embedding-001` embeddings; optional if you only run unit tests or health checks)
-
-## Quickstart: Installation & Setup
+- **PostgreSQL 16+ with `pgvector`** (local install or Docker Compose via `docker-compose.yml`)
+- **Google Gemini API Key** for `gemini-embedding-001` embeddings (optional if only running unit tests or health checks)
 
 ### 1. Create and Activate a Virtual Environment
 
@@ -26,18 +287,18 @@ source .venv/bin/activate
 
 ### 2. Install Dependencies
 
-Using `pip` with the requirements files:
+Using `pip`:
 ```bash
 pip install -r requirements-dev.txt
 pip install -e .
 ```
 
-Or using `uv` with `pyproject.toml`:
+Or using `uv`:
 ```bash
 uv pip install -e ".[dev]"
 ```
 
-For production/runtime-only installs:
+For runtime-only installs:
 ```bash
 pip install -r requirements.txt
 pip install .
@@ -45,7 +306,7 @@ pip install .
 
 ### 3. Configure Environment Variables
 
-Copy `.env.example` to `.env` and fill in your Google API key:
+Copy `.env.example` to `.env`:
 
 **Windows (PowerShell):**
 ```powershell
@@ -57,66 +318,35 @@ Copy-Item .env.example .env
 cp .env.example .env
 ```
 
-Edit `.env`:
+Set your database URL and Google GenAI API key in `.env`:
 ```dotenv
 REPOMIND_DATABASE_URL=postgresql+asyncpg://postgres:postgres@localhost:5432/repomind
 REPOMIND_GOOGLE_API_KEY=your-google-genai-api-key
 ```
 
-### 4. Start the API Server (Auto-Initializes Database & Migrations)
+### 4. Start PostgreSQL and the API Server
 
-Make sure your local PostgreSQL is running (or optionally start Docker Postgres with `docker compose up -d postgres`), then run:
+Start Docker Postgres (skip if using an existing local PostgreSQL instance with `pgvector`):
+```bash
+docker compose up -d postgres
+```
 
+Run the API server:
 ```bash
 uvicorn repomind.main:app --reload
 ```
 
-When `REPOMIND_DATABASE_URL` is set and `REPOMIND_AUTO_MIGRATE=true` (the default), starting the API server automatically:
-1. Creates the target database (e.g. `repomind`) if it does not exist yet.
-2. Runs `alembic upgrade head` to enable `pgvector` and create/update all tables and indexes.
+With `REPOMIND_AUTO_MIGRATE=true` (the default), startup automatically creates the target database if it does not exist and runs `alembic upgrade head` to enable `pgvector` and create or update all tables and indexes.
 
-Verify the server is running:
+Verify the server:
 - Liveness: `http://localhost:8000/health`
 - Readiness (checks Postgres + `pgvector`): `http://localhost:8000/ready`
 - Swagger UI: `http://localhost:8000/docs`
 - OpenAPI JSON: `http://localhost:8000/openapi.json`
 
-## How to Test
+### 5. Create & Search a Memory
 
-### Run Unit & API Integration Tests (No Database Required)
-```bash
-pytest
-```
-> When PostgreSQL is not reachable, database integration tests in `tests/integration/test_database.py` skip automatically while all unit and FastAPI contract tests run.
-
-### Run Full Integration Tests (With Live PostgreSQL + `pgvector`)
-1. Start Postgres and run migrations:
-   ```bash
-   docker compose up -d postgres
-   alembic upgrade head
-   ```
-2. Point `REPOMIND_TEST_DATABASE_URL` (or `REPOMIND_DATABASE_URL`) at your test database and run:
-   ```bash
-   pytest -v
-   ```
-
-### Run Linter
-```bash
-ruff check src tests
-```
-
-## How the Basic Flow Works
-
-RepoMind stores canonical engineering memories in PostgreSQL, enforces lifecycle & provenance rules, indexes them with 1536-dimensional `gemini-embedding-001` vectors in `pgvector`, and retrieves them by cosine similarity.
-
-### 1. Create a Memory (`POST /api/v1/repositories/{repository_id}/memories`)
-Memories can be created as `pending` (drafts awaiting review, provenance optional) or `active` (trusted for retrieval, requires at least one entry in `source_references`).
-
-On creation, RepoMind:
-- Validates repository ID, scope, confidence, and provenance.
-- Builds canonical embedding text from `title`, `memory_type`, and `content`.
-- Calls Google GenAI (`RETRIEVAL_DOCUMENT`) and stores the vector in `memory_embeddings` with `status: "ready"` (or `status: "failed"` if the embedding API is unavailable, without losing the canonical memory).
-
+**Create an active memory:**
 ```bash
 curl -X POST "http://localhost:8000/api/v1/repositories/payment-service/memories" \
   -H "Content-Type: application/json" \
@@ -141,13 +371,7 @@ curl -X POST "http://localhost:8000/api/v1/repositories/payment-service/memories
   }'
 ```
 
-### 2. Semantic Search (`POST /api/v1/memories/search`)
-When an AI coding assistant or developer queries RepoMind:
-- RepoMind embeds the natural-language `query` using `RETRIEVAL_QUERY`.
-- Executes a `pgvector` cosine similarity query (`1 - cosine_distance`) using the HNSW index.
-- Enforces `repository_id` isolation and SQL-level metadata filters (`service_name`, `module_name`, `memory_type`, `scope`, `status`, `tags`).
-- Excludes `rejected`, `deprecated`, and `superseded` memories by default and only returns memories with `ready` embeddings.
-
+**Run semantic/hybrid search:**
 ```bash
 curl -X POST "http://localhost:8000/api/v1/memories/search" \
   -H "Content-Type: application/json" \
@@ -160,76 +384,105 @@ curl -X POST "http://localhost:8000/api/v1/memories/search" \
   }'
 ```
 
-### 3. Update, Transition, Supersede & Archive
-- **Update (`PATCH .../memories/{memory_id}`)**: Partially updates mutable (`pending`/`active`) memories. Existing `source_references` are preserved if omitted. Embeddings are regenerated **only** when `title`, `memory_type`, or `content` changes.
-- **Transition (`POST .../memories/{memory_id}/transition`)**: Moves memories through `pending -> active | rejected`, `active -> deprecated`, or `deprecated -> active`.
-- **Supersede (`POST .../memories/{memory_id}/supersede`)**: Atomically marks an `active` memory as `superseded` and creates a new `active` replacement linked via `supersedes_memory_id`.
-- **Archive (`DELETE .../memories/{memory_id}`)**: Soft-archives via lifecycle rules (`active -> deprecated`, `pending -> rejected`) rather than deleting historical evidence.
+### 6. Connect the MCP Server
 
-## Project Structure
-
-```text
-RepoMind/
-├── alembic/
-│   ├── env.py                          # Async Alembic migration runner
-│   └── versions/                       # Database schema migrations
-├── docs/
-│   ├── architecture-design.md          # Phase 1 architecture & implementation plan
-│   ├── database.md                     # PostgreSQL + pgvector setup & schema guide
-│   └── repomind-hld.md                 # High-Level Design document
-├── pyproject.toml                      # Package metadata, dependencies, pytest & ruff config
-├── requirements.txt                    # Runtime dependencies
-├── requirements-dev.txt                # Development & testing dependencies
-├── docker-compose.yml                  # Local PostgreSQL + pgvector container
-├── .env.example                        # Environment variable template
-├── src/repomind/
-│   ├── main.py                         # FastAPI app factory, lifespan, request-ID middleware
-│   ├── core/
-│   │   ├── config.py                   # Environment-backed Settings (REPOMIND_*)
-│   │   ├── logging.py                  # Structured JSON/console logging + request_id context
-│   │   └── exceptions.py               # Domain exception hierarchy
-│   ├── db/
-│   │   ├── base.py                     # SQLAlchemy DeclarativeBase & TimestampMixin
-│   │   └── session.py                  # AsyncEngine, session factory, DB health probe
-│   ├── models/
-│   │   └── memory.py                   # Memory, MemorySourceReference, MemoryEmbedding ORM models
-│   ├── schemas/
-│   │   ├── common.py                   # BaseSchema, ErrorResponse, Health/Readiness, PaginatedResponse
-│   │   ├── enums.py                    # MemoryType, MemoryStatus, MemoryScope, SourceRefType, Embedding*
-│   │   ├── memory.py                   # Memory CRUD, lifecycle transition, supersession & filter DTOs
-│   │   └── search.py                   # SemanticSearchRequest, SemanticSearchResponse DTOs
-│   ├── embeddings/
-│   │   ├── base.py                     # Provider-independent EmbeddingProvider protocol
-│   │   ├── factory.py                  # Provider selection from Settings
-│   │   └── google_genai.py             # Google GenAI (gemini-embedding-001) provider
-│   ├── repositories/
-│   │   └── memory_repo.py              # SQLAlchemy persistence, filtering & pgvector cosine search
-│   ├── services/
-│   │   ├── health_service.py           # Liveness & readiness evaluation logic
-│   │   ├── lifecycle.py                # Memory lifecycle state machine & provenance rules
-│   │   ├── embedding_service.py        # Document/query embedding orchestration & content hashing
-│   │   ├── memory_service.py           # Memory CRUD, lifecycle, supersession & embedding updates
-│   │   └── search_service.py           # Semantic search orchestration
-│   ├── mcp/
-│   │   ├── runtime.py                  # MCP lifespan, repo isolation & error translation
-│   │   └── server.py                   # FastMCP server & tool adapters
-│   └── api/
-│       ├── deps.py                     # FastAPI dependency injection providers
-│       ├── error_handlers.py           # Centralized exception-to-HTTP error mapping
-│       └── v1/
-│           ├── health.py               # GET /health and GET /ready endpoints
-│           ├── memories.py             # Repository-scoped memory CRUD & lifecycle endpoints
-│           ├── search.py               # POST /api/v1/memories/search endpoint
-│           └── router.py               # API v1 router aggregation
-└── tests/
-    ├── conftest.py
-    ├── unit/                           # Config, logging, schema, model, lifecycle & service tests
-    └── integration/                    # Lifespan, DB/pgvector, and memory API tests
+Start manually over `stdio` (default):
+```bash
+python -m repomind.mcp
+# or
+repomind-mcp
 ```
+
+**GitHub Copilot (VS Code)** — add `.vscode/mcp.json` to your target repository:
+```json
+{
+  "servers": {
+    "repomind": {
+      "type": "stdio",
+      "command": "/path/to/RepoMind/.venv/bin/python",
+      "args": ["-m", "repomind.mcp"],
+      "env": {
+        "REPOMIND_DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/repomind",
+        "REPOMIND_GOOGLE_API_KEY": "${env:REPOMIND_GOOGLE_API_KEY}",
+        "REPOMIND_MCP_REPOSITORY_ID": "payment-service"
+      }
+    }
+  }
+}
+```
+> On Windows, point `command` to `C:\\path\\to\\RepoMind\\.venv\\Scripts\\python.exe`.
+
+**Claude Code:**
+```bash
+claude mcp add repomind \
+  -e REPOMIND_DATABASE_URL="postgresql+asyncpg://postgres:postgres@localhost:5432/repomind" \
+  -e REPOMIND_GOOGLE_API_KEY="your-google-genai-api-key" \
+  -e REPOMIND_MCP_REPOSITORY_ID="payment-service" \
+  -- /path/to/RepoMind/.venv/bin/python -m repomind.mcp
+```
+
+Verify registered tools:
+```bash
+python -c "import asyncio; from repomind.mcp import create_mcp_server; print([t.name for t in asyncio.run(create_mcp_server().list_tools())])"
+# Expected: ['search_memories', 'get_memory', 'get_related_memories', 'report_memory_feedback']
+```
+
+### 7. REST API Endpoints
+
+| Method | Path | Description |
+| --- | --- | --- |
+| `GET` | `/health` | Liveness probe |
+| `GET` | `/ready` | Readiness probe (checks PostgreSQL + `pgvector`) |
+| `POST` | `/api/v1/repositories/{repository_id}/memories` | Create a memory (`pending` or `active`) |
+| `GET` | `/api/v1/repositories/{repository_id}/memories` | List memories with pagination and metadata filters |
+| `GET` | `/api/v1/repositories/{repository_id}/memories/{memory_id}` | Retrieve a memory by ID |
+| `PATCH` | `/api/v1/repositories/{repository_id}/memories/{memory_id}` | Partially update a mutable memory |
+| `DELETE` | `/api/v1/repositories/{repository_id}/memories/{memory_id}` | Soft-archive via lifecycle transition |
+| `POST` | `/api/v1/repositories/{repository_id}/memories/{memory_id}/transition` | Transition lifecycle status |
+| `POST` | `/api/v1/repositories/{repository_id}/memories/{memory_id}/supersede` | Atomically supersede an `active` memory |
+| `POST` | `/api/v1/memories/search` | Hybrid semantic/lexical search |
+
+### 8. Run Tests & Linter
+
+```bash
+# Unit & API contract tests (DB integration tests skip automatically if Postgres is unavailable)
+pytest
+
+# Full suite including live PostgreSQL + pgvector integration tests
+docker compose up -d postgres
+alembic upgrade head
+pytest -v
+
+# Lint
+ruff check src tests
+```
+
+---
+
+## Evaluation & Benchmarks
+
+RepoMind includes a reproducible HTTP-based evaluation framework in [`evaluation/`](evaluation/README.md) with 45 curated queries across 8 categories for the `rq` golden dataset (`direct_retrieval`, `semantic_retrieval`, `conceptual_retrieval`, `multi_memory_retrieval`, `ambiguous_retrieval`, `hard_negative`, `metadata_filter`, `negative_retrieval`).
+
+Run an evaluation against a running server:
+```bash
+python -m evaluation.runners.run_eval --dataset evaluation/datasets/rq --top-k 5
+```
+
+Latest reported `rq_golden_v2` results (`top_k=5`, from [`docs/RAG.md`](docs/RAG.md)):
+
+| Variant | HR@5 | R@5 | P@5 | MRR | nDCG@5 | Neg Acc | FPR |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Baseline (`hybrid_weighted`) | 1.0000 | 0.8987 | 0.3744 | 0.9295 | 0.8973 | 1.0000 | 0.0000 |
+| `hybrid_rrf` + exact identifiers | 1.0000 | 0.8987 | 0.3744 | **0.9551** | **0.9113** | 1.0000 | 0.0000 |
+| `hybrid_rrf` + `lexical` rerank | 1.0000 | 0.8838 | 0.3641 | **0.9744** | **0.9117** | 1.0000 | 0.0000 |
+
+---
 
 ## Configuration
 
-Settings are loaded from environment variables (or `.env`) with the `REPOMIND_` prefix:
+Settings are loaded from environment variables or `.env` with the `REPOMIND_` prefix.
+
+### Core, Database, Embeddings & MCP
 
 | Variable | Default | Description |
 | --- | --- | --- |
@@ -239,41 +492,69 @@ Settings are loaded from environment variables (or `.env`) with the `REPOMIND_` 
 | `REPOMIND_LOG_FORMAT` | `json` | `json` or `console` |
 | `REPOMIND_HOST` | `0.0.0.0` | Server bind host |
 | `REPOMIND_PORT` | `8000` | Server bind port |
-| `REPOMIND_DATABASE_URL` | `None` | Async PostgreSQL connection string (`postgresql+asyncpg://...`) |
-| `REPOMIND_AUTO_MIGRATE` | `true` | Auto-create database and run `alembic upgrade head` on startup |
+| `REPOMIND_DATABASE_URL` | `None` | Async PostgreSQL URL (`postgresql+asyncpg://...`) |
+| `REPOMIND_AUTO_MIGRATE` | `true` | Auto-create DB and run `alembic upgrade head` on startup |
 | `REPOMIND_DB_POOL_SIZE` | `5` | SQLAlchemy connection pool size |
 | `REPOMIND_DB_MAX_OVERFLOW` | `10` | SQLAlchemy max overflow connections |
-| `REPOMIND_DB_POOL_TIMEOUT` | `30` | Connection pool timeout (seconds) |
+| `REPOMIND_DB_POOL_TIMEOUT` | `30` | Pool timeout in seconds |
 | `REPOMIND_DB_ECHO` | `false` | Enable SQLAlchemy SQL logging |
 | `REPOMIND_EMBEDDING_PROVIDER` | `google` | Embedding provider (`google`) |
 | `REPOMIND_EMBEDDING_MODEL` | `gemini-embedding-001` | Embedding model name |
-| `REPOMIND_EMBEDDING_DIMENSIONS` | `1536` | Embedding vector dimensions |
+| `REPOMIND_EMBEDDING_DIMENSIONS` | `1536` | Vector dimensions |
 | `REPOMIND_GOOGLE_API_KEY` | `None` | Google GenAI API key (falls back to `GOOGLE_API_KEY` / `GEMINI_API_KEY`) |
-| `REPOMIND_EMBEDDING_TIMEOUT_SECONDS` | `15.0` | Per-request embedding API timeout (seconds) |
-| `REPOMIND_EMBEDDING_MAX_RETRIES` | `3` | Retry count for transient embedding errors/timeouts |
+| `REPOMIND_EMBEDDING_TIMEOUT_SECONDS` | `15.0` | Per-request embedding timeout (seconds) |
+| `REPOMIND_EMBEDDING_MAX_RETRIES` | `3` | Retry count for transient errors/timeouts |
 | `REPOMIND_EMBEDDING_RETRY_BACKOFF_SECONDS` | `0.5` | Base exponential backoff delay (seconds) |
-| `REPOMIND_MCP_REPOSITORY_ID` | `None` | Optional repository ID to pin the MCP server to a single workspace |
+| `REPOMIND_MCP_REPOSITORY_ID` | `None` | Optional repository ID to pin the MCP server to one workspace |
 
-## MCP Server (Copilot / Claude Code Integration)
+### Retrieval, Reranking & Diversity
 
-RepoMind provides an MCP server (`python -m repomind.mcp` or `repomind-mcp`) exposing `search_memories`, `get_memory`, `get_related_memories`, and `report_memory_feedback` over `stdio`.
+| Variable | Default | Description |
+| --- | --- | --- |
+| `REPOMIND_RETRIEVAL_STRATEGY` | `hybrid_rrf` | `hybrid_rrf` or `hybrid_weighted` |
+| `REPOMIND_RETRIEVAL_RRF_K` | `60` | RRF smoothing constant `k` |
+| `REPOMIND_RETRIEVAL_VECTOR_WEIGHT` | `1.0` | Vector channel weight in RRF |
+| `REPOMIND_RETRIEVAL_FTS_WEIGHT` | `0.7` | English FTS channel weight in RRF |
+| `REPOMIND_RETRIEVAL_SIMPLE_FTS_WEIGHT` | `0.8` | Unstemmed `simple` FTS channel weight in RRF |
+| `REPOMIND_RETRIEVAL_EXACT_IDENT_WEIGHT` | `1.2` | Exact technical identifier channel weight in RRF |
+| `REPOMIND_RETRIEVAL_HUBNESS_PENALTY` | `0.0` | Optional dampening for long/generic hub memories |
+| `REPOMIND_RERANK_ENABLED` | `false` | Enable Top-N → Top-K second-stage reranking |
+| `REPOMIND_RERANK_BACKEND` | `none` | `none`, `lexical`, or `cross_encoder` |
+| `REPOMIND_RERANK_CANDIDATE_K` | `10` | Candidate pool size fed into reranker |
+| `REPOMIND_RERANK_MODEL` | `cross-encoder/ms-marco-MiniLM-L-6-v2` | Cross-encoder model name |
+| `REPOMIND_MMR_ENABLED` | `false` | Enable MMR diversity selection |
+| `REPOMIND_MMR_LAMBDA` | `0.75` | Relevance vs. diversity balance (`1.0` = pure relevance) |
+| `REPOMIND_MMR_CANDIDATE_K` | `15` | Candidate pool size fed into MMR |
 
-See [docs/mcp.md](docs/mcp.md) for installation, environment variables, Copilot (`.vscode/mcp.json`) and Claude Code configuration, tool verification, and example queries.
+---
 
-## API Endpoints
+## Roadmap
 
-Interactive OpenAPI documentation is available at `/docs` (Swagger UI) and `/openapi.json`.
+### Implemented
 
-- `GET /health` & `GET /ready` — Liveness and readiness probes
-- `POST /api/v1/repositories/{repository_id}/memories` — Create memory
-- `GET /api/v1/repositories/{repository_id}/memories` — List memories with pagination & metadata filters
-- `GET /api/v1/repositories/{repository_id}/memories/{memory_id}` — Retrieve memory by ID
-- `PATCH /api/v1/repositories/{repository_id}/memories/{memory_id}` — Partial update
-- `DELETE /api/v1/repositories/{repository_id}/memories/{memory_id}` — Archive memory
-- `POST /api/v1/repositories/{repository_id}/memories/{memory_id}/transition` — Change lifecycle status
-- `POST /api/v1/repositories/{repository_id}/memories/{memory_id}/supersede` — Supersede an active memory
-- `POST /api/v1/memories/search` — Semantic similarity search
+- Core memory engine: FastAPI REST API, PostgreSQL + `pgvector` schema (`memories`, `memory_source_refs`, `memory_embeddings`, `memory_feedback`), async Alembic migrations, auto-migration on startup
+- Lifecycle state machine, required provenance for `active` memories, soft-archiving, and atomic supersession
+- Content-hash-aware Google GenAI (`gemini-embedding-001`) embedding pipeline with failure resilience
+- Hybrid RRF retrieval (`vector`, `english` FTS, unstemmed `simple` FTS, exact technical identifiers, provenance `external_id`) plus optional `lexical` / `cross_encoder` reranking, MMR diversity selection, and related-memory discovery
+- MCP server (`repomind-mcp`) with `search_memories`, `get_memory`, `get_related_memories`, and `report_memory_feedback`
+- Reproducible retrieval evaluation framework (`evaluation/`) with `rq_golden_v2` dataset and embedding cache
 
-## Database & Migrations
+### Planned
 
-See [docs/database.md](docs/database.md) for PostgreSQL + `pgvector` setup, Alembic migration commands, schema overview, and database integration test instructions.
+- **Automated ingestion & extraction pipeline:** LLM-based candidate extraction from PRs, code reviews, issues, incident reports, and design docs, plus the `submit_memory_candidate` MCP tool
+- **Multi-developer auth & access control:** Authentication, organization/repository RBAC, and audit logging for centrally deployed shared instances
+- **Scaled FTS indexing:** Stored generated `tsvector` columns with GIN indexes to avoid dynamic `to_tsvector()` evaluation on large repositories
+- **Deduplication & conflict review workflows:** Guided review queues for near-duplicate and conflicting candidate memories
+- **Task-level agent benchmarks:** Controlled evaluations comparing coding assistant outcomes with and without RepoMind retrieval
+
+---
+
+## Documentation
+
+- [MCP Server Integration Guide](docs/mcp.md) — Tool reference, environment variables, Copilot & Claude Code setup
+- [RAG & Retrieval Architecture](docs/RAG.md) — Indexing pipeline, query analysis, hybrid RRF fusion, reranking, MMR, and known trade-offs
+- [Database & Schema Guide](docs/database.md) — PostgreSQL + `pgvector` setup, Alembic commands, and schema overview
+- [High-Level Design (HLD)](docs/repomind-hld.md) — Problem framing, design principles, security model, and full phased roadmap
+- [Phase 1 Architecture Design](docs/P1-architecture-design.md) — Initial modular monolith design and implementation plan
+- [Evaluation Framework](evaluation/README.md) — Dataset schema, metric definitions, and CLI usage
+- [RQ v2 Evaluation Report](evaluation/results/rq_v2_evaluation_report.md) — Detailed failure analysis and retrieval findings
