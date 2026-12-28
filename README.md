@@ -11,6 +11,7 @@ RepoMind captures verified engineering knowledge—architectural decisions, cons
 - [What is RepoMind?](#what-is-repomind)
 - [The Problem](#the-problem)
 - [The Solution](#the-solution)
+- [Before vs. After RepoMind](#before-vs-after-repomind)
 - [Key Features](#key-features)
 - [Architecture](#architecture)
 - [How It Works](#how-it-works)
@@ -18,6 +19,7 @@ RepoMind captures verified engineering knowledge—architectural decisions, cons
 - [Tech Stack](#tech-stack)
 - [Getting Started](#getting-started)
 - [Evaluation & Benchmarks](#evaluation--benchmarks)
+- [Current Limitations](#current-limitations)
 - [Configuration](#configuration)
 - [Roadmap](#roadmap)
 - [Documentation](#documentation)
@@ -60,6 +62,40 @@ RepoMind separates **canonical engineering knowledge** from **retrieval indexing
 3. **Index for Hybrid Search** — Generate asymmetric 1536-dimensional `gemini-embedding-001` embeddings (`RETRIEVAL_DOCUMENT` / `RETRIEVAL_QUERY`) stored in a decoupled `memory_embeddings` table alongside SHA-256 content hashes.
 4. **Retrieve with Precision** — Combine `pgvector` HNSW cosine search with PostgreSQL `english` FTS, unstemmed `simple` FTS, exact technical identifier matching, and provenance `external_id` lookup via Reciprocal Rank Fusion (RRF), with optional reranking and MMR diversity selection.
 5. **Serve via REST & MCP** — Expose full CRUD/lifecycle management over FastAPI and read/feedback tools (`search_memories`, `get_memory`, `get_related_memories`, `report_memory_feedback`) over MCP.
+
+---
+
+## Before vs. After RepoMind
+
+Without persistent memory, a coding agent starts each session from the current files and whatever fits in the conversation window. With RepoMind connected over MCP, the agent can query repository-scoped engineering context before proposing or making changes—it still remains responsible for reading the code, verifying assumptions, and implementing the edit.
+
+| Area | Without RepoMind | With RepoMind |
+| --- | --- | --- |
+| **Historical decisions** | Relies only on what is visible in current code or local docs; rationale from past sessions is often missing. | Queries active `decision` memories with `search_memories` and inspects linked `source_references` via `get_memory`. |
+| **Implementation constraints** | May treat compatibility logic or defensive checks as dead code and remove them. | Surfaces active `constraint` and `dependency` records scoped to the repository, service, or module before refactoring. |
+| **Known pitfalls** | Can reintroduce issues or repeat approaches that already failed in earlier work. | Retrieves `pitfall` and `incident` memories (including exact symbols like `--burst`, `__main__`, or error codes). |
+| **Debugging context** | Starts investigation from scratch using only current logs and source files. | Checks `operational_knowledge` and uses `get_related_memories` to surface adjacent context linked by tags, module, or supersession. |
+
+### Concrete Example (VS Code MCP Integration)
+
+With RepoMind configured in `.vscode/mcp.json` over `stdio` and pinned to `payment-service` via `REPOMIND_MCP_REPOSITORY_ID`, consider the task:
+
+> *"Clean up the legacy `status_code` field from the payment webhook response."*
+
+- **Without RepoMind:** The agent inspects the current payment controller and local references. If no internal caller uses `status_code` anymore, it may conclude the field is unused and propose removing it—unaware that external webhook consumers still depend on it.
+- **With RepoMind:** Before editing, the agent calls the MCP server directly:
+  ```json
+  {
+    "tool": "search_memories",
+    "arguments": {
+      "query": "legacy payment webhook status_code response format",
+      "repository_id": "payment-service",
+      "service_name": "payment",
+      "top_k": 5
+    }
+  }
+  ```
+  `search_memories` returns matching memories along with `related_memories`, similarity scores, and `source_references`. The agent sees the active constraint to retain the legacy envelope, can call `get_memory` to inspect its full lifecycle metadata and `PR-412` reference, or call `get_related_memories` to check adjacent constraints before deciding how to proceed. If the constraint is no longer accurate after the migration completes, it can flag it non-destructively with `report_memory_feedback` (`feedback_type: "stale"`).
 
 ---
 
@@ -471,6 +507,27 @@ Latest reported `rq_golden_v2` results (`top_k=5`, from [`docs/RAG.md`](docs/RAG
 | Baseline (`hybrid_weighted`) | 1.0000 | 0.8987 | 0.3744 | 0.9295 | 0.8973 | 1.0000 | 0.0000 |
 | `hybrid_rrf` + exact identifiers | 1.0000 | 0.8987 | 0.3744 | **0.9551** | **0.9113** | 1.0000 | 0.0000 |
 | `hybrid_rrf` + `lexical` rerank | 1.0000 | 0.8838 | 0.3641 | **0.9744** | **0.9117** | 1.0000 | 0.0000 |
+
+### Why Precision@5 Can Look Low
+
+`Precision@5` is bounded by both the number of expected relevant memories for a query and the fixed number of retrieved candidates (`K = 5`). Because many repository queries only have 1–2 relevant memories, returning all 5 candidates caps the maximum achievable precision even when every relevant memory is found.
+
+For example, if **2** memories are relevant and **5** are retrieved with both relevant memories present:
+
+- **Precision@5** = `2 / 5` = **0.40**
+- **Recall@5** = `2 / 2` = **1.00**
+
+A relatively low `Precision@5` alongside high `Hit Rate@5` and `Recall@5` therefore does not automatically indicate poor retrieval. That said, irrelevant candidates in the remaining Top-5 slots still matter—they add noise to the coding agent's context window and are tracked through `MRR`, `nDCG@5`, and failure analysis.
+
+---
+
+## Current Limitations
+
+- **Manual memory ingestion:** Memories must currently be created, updated, and transitioned explicitly through the REST API.
+- **No automated extraction yet:** Automated candidate extraction from pull requests, issues, code reviews, or incident reports is not implemented.
+- **Dependence on memory quality and coverage:** Retrieval quality is limited by the accuracy, completeness, metadata hygiene, and lifecycle maintenance of the memories stored for a repository.
+- **No multi-developer auth/RBAC:** User authentication, authorization, and audit logging are not implemented; repository isolation is currently enforced via `repository_id` scoping.
+- **No task-level agent benchmarks yet:** While retrieval quality is benchmarked on `rq_golden_v2`, end-to-end improvements in coding-agent task outcomes (with vs. without RepoMind) have not yet been benchmarked.
 
 ---
 
