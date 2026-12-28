@@ -1,0 +1,1253 @@
+{
+  "manifest": {
+    "run_id": "agent_eval_rq_agent_eval_v1_20261228T163159Z",
+    "timestamp": "2026-12-28T16:31:59.693872+00:00",
+    "suite_name": "rq_agent_eval_v1",
+    "suite_file": "evaluation\\agent\\tasks\\rq\\rq_eval_v1.json",
+    "repository_id": "rq",
+    "adapter": "genai",
+    "model": "gemini-3.5-flash",
+    "model_version": "gemini-3.5-flash",
+    "temperature": 0.0,
+    "seed": 42,
+    "config_hash": "59b45484f2ed2a0d751448ec9224d41a3afc96d7866c65c6facc90885d2c9f5f",
+    "arm_order": "alternating",
+    "repeats": 1,
+    "budget": {
+      "max_turns": 10,
+      "max_tool_calls": 20,
+      "max_total_tokens": null,
+      "timeout_seconds": 180.0,
+      "command_timeout_seconds": 60.0
+    },
+    "mcp_pin_repository_id": true,
+    "python_version": "3.13.3",
+    "git_version": "git version 2.39.0.windows.2"
+  },
+  "baseline": {
+    "arm": "baseline",
+    "runs_count": 2,
+    "succeeded_count": 0,
+    "task_success_rate": 0.0,
+    "mean_test_pass_rate": 0.0,
+    "micro_test_pass_rate": 0.0,
+    "total_target_tests": 3,
+    "passed_target_tests": 0,
+    "constraint_violation_runs": 0,
+    "constraint_violation_rate": 0.0,
+    "critical_constraint_violation_runs": 0,
+    "critical_constraint_violation_rate": 0.0,
+    "regression_applicable_runs": 2,
+    "regression_runs": 0,
+    "regression_rate": 0.0,
+    "total_input_tokens": 19255,
+    "total_output_tokens": 145,
+    "total_cached_tokens": 0,
+    "total_tokens": 20068,
+    "avg_tokens_per_run": 10034.0,
+    "tokens_per_solved_task": null,
+    "total_estimated_cost_usd": null,
+    "avg_cost_per_run_usd": null,
+    "cost_per_solved_task_usd": null,
+    "latency_ms": {
+      "count": 2,
+      "min_latency_ms": 63772.446,
+      "avg_latency_ms": 123300.397,
+      "p95_latency_ms": 176875.552,
+      "max_latency_ms": 182828.347
+    },
+    "total_mcp_calls": 0,
+    "runs_using_mcp": 0,
+    "expected_memory_hit_rate": 0.0,
+    "mean_subjective_score": null
+  },
+  "repomind": {
+    "arm": "repomind",
+    "runs_count": 2,
+    "succeeded_count": 0,
+    "task_success_rate": 0.0,
+    "mean_test_pass_rate": 0.0,
+    "micro_test_pass_rate": 0.0,
+    "total_target_tests": 3,
+    "passed_target_tests": 0,
+    "constraint_violation_runs": 0,
+    "constraint_violation_rate": 0.0,
+    "critical_constraint_violation_runs": 0,
+    "critical_constraint_violation_rate": 0.0,
+    "regression_applicable_runs": 2,
+    "regression_runs": 0,
+    "regression_rate": 0.0,
+    "total_input_tokens": 16022,
+    "total_output_tokens": 100,
+    "total_cached_tokens": 0,
+    "total_tokens": 16421,
+    "avg_tokens_per_run": 8210.5,
+    "tokens_per_solved_task": null,
+    "total_estimated_cost_usd": null,
+    "avg_cost_per_run_usd": null,
+    "cost_per_solved_task_usd": null,
+    "latency_ms": {
+      "count": 2,
+      "min_latency_ms": 6442.829,
+      "avg_latency_ms": 93221.833,
+      "p95_latency_ms": 171322.937,
+      "max_latency_ms": 180000.837
+    },
+    "total_mcp_calls": 0,
+    "runs_using_mcp": 0,
+    "expected_memory_hit_rate": 0.0,
+    "mean_subjective_score": null
+  },
+  "deltas": {
+    "task_success_rate": {
+      "baseline": 0.0,
+      "repomind": 0.0,
+      "absolute_delta": 0.0,
+      "relative_delta_pct": null
+    },
+    "mean_test_pass_rate": {
+      "baseline": 0.0,
+      "repomind": 0.0,
+      "absolute_delta": 0.0,
+      "relative_delta_pct": null
+    },
+    "constraint_violation_rate": {
+      "baseline": 0.0,
+      "repomind": 0.0,
+      "absolute_delta": 0.0,
+      "relative_delta_pct": null
+    },
+    "critical_constraint_violation_rate": {
+      "baseline": 0.0,
+      "repomind": 0.0,
+      "absolute_delta": 0.0,
+      "relative_delta_pct": null
+    },
+    "regression_rate": {
+      "baseline": 0.0,
+      "repomind": 0.0,
+      "absolute_delta": 0.0,
+      "relative_delta_pct": null
+    },
+    "avg_tokens_per_run": {
+      "baseline": 10034.0,
+      "repomind": 8210.5,
+      "absolute_delta": -1823.5,
+      "relative_delta_pct": -18.17
+    },
+    "avg_latency_ms": {
+      "baseline": 123300.397,
+      "repomind": 93221.833,
+      "absolute_delta": -30078.564,
+      "relative_delta_pct": -24.39
+    },
+    "p95_latency_ms": {
+      "baseline": 176875.552,
+      "repomind": 171322.937,
+      "absolute_delta": -5552.615,
+      "relative_delta_pct": -3.14
+    },
+    "avg_cost_per_run_usd": {
+      "baseline": null,
+      "repomind": null,
+      "absolute_delta": null,
+      "relative_delta_pct": null
+    }
+  },
+  "category_breakdown": {
+    "lifecycle_correctness": {
+      "baseline": {
+        "arm": "baseline",
+        "runs_count": 1,
+        "succeeded_count": 0,
+        "task_success_rate": 0.0,
+        "mean_test_pass_rate": 0.0,
+        "micro_test_pass_rate": 0.0,
+        "total_target_tests": 2,
+        "passed_target_tests": 0,
+        "constraint_violation_runs": 0,
+        "constraint_violation_rate": 0.0,
+        "critical_constraint_violation_runs": 0,
+        "critical_constraint_violation_rate": 0.0,
+        "regression_applicable_runs": 1,
+        "regression_runs": 0,
+        "regression_rate": 0.0,
+        "total_input_tokens": 18577,
+        "total_output_tokens": 111,
+        "total_cached_tokens": 0,
+        "total_tokens": 19228,
+        "avg_tokens_per_run": 19228.0,
+        "tokens_per_solved_task": null,
+        "total_estimated_cost_usd": null,
+        "avg_cost_per_run_usd": null,
+        "cost_per_solved_task_usd": null,
+        "latency_ms": {
+          "count": 1,
+          "min_latency_ms": 182828.347,
+          "avg_latency_ms": 182828.347,
+          "p95_latency_ms": 182828.347,
+          "max_latency_ms": 182828.347
+        },
+        "total_mcp_calls": 0,
+        "runs_using_mcp": 0,
+        "expected_memory_hit_rate": 0.0,
+        "mean_subjective_score": null
+      },
+      "repomind": {
+        "arm": "repomind",
+        "runs_count": 1,
+        "succeeded_count": 0,
+        "task_success_rate": 0.0,
+        "mean_test_pass_rate": 0.0,
+        "micro_test_pass_rate": 0.0,
+        "total_target_tests": 2,
+        "passed_target_tests": 0,
+        "constraint_violation_runs": 0,
+        "constraint_violation_rate": 0.0,
+        "critical_constraint_violation_runs": 0,
+        "critical_constraint_violation_rate": 0.0,
+        "regression_applicable_runs": 1,
+        "regression_runs": 0,
+        "regression_rate": 0.0,
+        "total_input_tokens": 16022,
+        "total_output_tokens": 100,
+        "total_cached_tokens": 0,
+        "total_tokens": 16421,
+        "avg_tokens_per_run": 16421.0,
+        "tokens_per_solved_task": null,
+        "total_estimated_cost_usd": null,
+        "avg_cost_per_run_usd": null,
+        "cost_per_solved_task_usd": null,
+        "latency_ms": {
+          "count": 1,
+          "min_latency_ms": 180000.837,
+          "avg_latency_ms": 180000.837,
+          "p95_latency_ms": 180000.837,
+          "max_latency_ms": 180000.837
+        },
+        "total_mcp_calls": 0,
+        "runs_using_mcp": 0,
+        "expected_memory_hit_rate": 0.0,
+        "mean_subjective_score": null
+      },
+      "success_rate_delta": {
+        "baseline": 0.0,
+        "repomind": 0.0,
+        "absolute_delta": 0.0,
+        "relative_delta_pct": null
+      },
+      "constraint_violation_rate_delta": {
+        "baseline": 0.0,
+        "repomind": 0.0,
+        "absolute_delta": 0.0,
+        "relative_delta_pct": null
+      }
+    },
+    "security": {
+      "baseline": {
+        "arm": "baseline",
+        "runs_count": 1,
+        "succeeded_count": 0,
+        "task_success_rate": 0.0,
+        "mean_test_pass_rate": 0.0,
+        "micro_test_pass_rate": 0.0,
+        "total_target_tests": 1,
+        "passed_target_tests": 0,
+        "constraint_violation_runs": 0,
+        "constraint_violation_rate": 0.0,
+        "critical_constraint_violation_runs": 0,
+        "critical_constraint_violation_rate": 0.0,
+        "regression_applicable_runs": 1,
+        "regression_runs": 0,
+        "regression_rate": 0.0,
+        "total_input_tokens": 678,
+        "total_output_tokens": 34,
+        "total_cached_tokens": 0,
+        "total_tokens": 840,
+        "avg_tokens_per_run": 840.0,
+        "tokens_per_solved_task": null,
+        "total_estimated_cost_usd": null,
+        "avg_cost_per_run_usd": null,
+        "cost_per_solved_task_usd": null,
+        "latency_ms": {
+          "count": 1,
+          "min_latency_ms": 63772.446,
+          "avg_latency_ms": 63772.446,
+          "p95_latency_ms": 63772.446,
+          "max_latency_ms": 63772.446
+        },
+        "total_mcp_calls": 0,
+        "runs_using_mcp": 0,
+        "expected_memory_hit_rate": 0.0,
+        "mean_subjective_score": null
+      },
+      "repomind": {
+        "arm": "repomind",
+        "runs_count": 1,
+        "succeeded_count": 0,
+        "task_success_rate": 0.0,
+        "mean_test_pass_rate": 0.0,
+        "micro_test_pass_rate": 0.0,
+        "total_target_tests": 1,
+        "passed_target_tests": 0,
+        "constraint_violation_runs": 0,
+        "constraint_violation_rate": 0.0,
+        "critical_constraint_violation_runs": 0,
+        "critical_constraint_violation_rate": 0.0,
+        "regression_applicable_runs": 1,
+        "regression_runs": 0,
+        "regression_rate": 0.0,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "total_cached_tokens": 0,
+        "total_tokens": 0,
+        "avg_tokens_per_run": 0.0,
+        "tokens_per_solved_task": null,
+        "total_estimated_cost_usd": null,
+        "avg_cost_per_run_usd": null,
+        "cost_per_solved_task_usd": null,
+        "latency_ms": {
+          "count": 1,
+          "min_latency_ms": 6442.829,
+          "avg_latency_ms": 6442.829,
+          "p95_latency_ms": 6442.829,
+          "max_latency_ms": 6442.829
+        },
+        "total_mcp_calls": 0,
+        "runs_using_mcp": 0,
+        "expected_memory_hit_rate": 0.0,
+        "mean_subjective_score": null
+      },
+      "success_rate_delta": {
+        "baseline": 0.0,
+        "repomind": 0.0,
+        "absolute_delta": 0.0,
+        "relative_delta_pct": null
+      },
+      "constraint_violation_rate_delta": {
+        "baseline": 0.0,
+        "repomind": 0.0,
+        "absolute_delta": 0.0,
+        "relative_delta_pct": null
+      }
+    }
+  },
+  "task_pairs": [
+    {
+      "task_id": "rq-intermediate-001",
+      "task_title": "Clean up stale metadata when removing a job from IntermediateQueue",
+      "category": "lifecycle_correctness",
+      "repeat_index": 1,
+      "baseline": {
+        "task_id": "rq-intermediate-001",
+        "task_title": "Clean up stale metadata when removing a job from IntermediateQueue",
+        "category": "lifecycle_correctness",
+        "repository_id": "rq",
+        "commit_sha": "b1762548a62155931b2348886f8c18a868c71542",
+        "repeat_index": 1,
+        "arm": "baseline",
+        "status": "timeout",
+        "error": "Run exceeded timeout of 180.0s.",
+        "turns": 6,
+        "tokens": {
+          "input_tokens": 18577,
+          "output_tokens": 111,
+          "cached_tokens": 0,
+          "total_tokens": 19228
+        },
+        "estimated_cost_usd": null,
+        "total_duration_ms": 182828.347,
+        "llm_duration_ms": 158774.105,
+        "tool_duration_ms": 1967.11,
+        "workspace_call_count": 5,
+        "mcp_call_count": 0,
+        "mcp_tools_exposed": [],
+        "mcp_memory_ids_returned": [],
+        "expected_memory_ids": [
+          "d05558cd-bf19-41db-bdec-6e5ba997a322"
+        ],
+        "expected_memory_ids_hit": [],
+        "validation": {
+          "patch_applied": true,
+          "patch_apply_error": null,
+          "changed_files": [],
+          "added_lines": 0,
+          "deleted_lines": 0,
+          "target_tests": {
+            "command": [
+              "pytest",
+              "C:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_intermediate_target.py"
+            ],
+            "exit_code": 1,
+            "timed_out": false,
+            "duration_ms": 1701.442,
+            "total": 2,
+            "passed": 0,
+            "failed": 2,
+            "errors": 0,
+            "skipped": 0,
+            "failed_test_ids": [
+              "evaluation.agent.tasks.rq.validators.test_intermediate_target::test_remove_deletes_first_seen_metadata",
+              "evaluation.agent.tasks.rq.validators.test_intermediate_target::test_remove_preserves_other_job_first_seen"
+            ],
+            "stdout_tail": "...\n 28, 16, 38, 31, 881274, tzinfo=datetime.timezone.utc) is None\nE        +  where datetime.datetime(2026, 12, 28, 16, 38, 31, 881274, tzinfo=datetime.timezone.utc) = get_first_seen('job-1')\nE        +    where get_first_seen = <rq.intermediate_queue.IntermediateQueue object at 0x0000019FEB948D70>.get_first_seen\n\nC:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_intermediate_target.py:89: AssertionError\n_________________ test_remove_preserves_other_job_first_seen __________________\n\n    def test_remove_preserves_other_job_first_seen() -> None:\n        mod = _load_intermediate_queue_module()\n        conn = _FakeRedis()\n        iq = mod.IntermediateQueue(\"rq:queue:default\", conn)\n        conn.lists[iq.key] = [b\"job-1\", b\"job-2\"]\n        assert iq.set_first_seen(\"job-1\") is True\n        assert iq.set_first_seen(\"job-2\") is True\n    \n        iq.remove(\"job-1\")\n    \n>       assert iq.get_first_seen(\"job-1\") is None\nE       AssertionError: assert datetime.datetime(2026, 12, 28, 16, 38, 31, 954459, tzinfo=datetime.timezone.utc) is None\nE        +  where datetime.datetime(2026, 12, 28, 16, 38, 31, 954459, tzinfo=datetime.timezone.utc) = get_first_seen('job-1')\nE        +    where get_first_seen = <rq.intermediate_queue.IntermediateQueue object at 0x0000019FEB94AF90>.get_first_seen\n\nC:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_intermediate_target.py:103: AssertionError\n- generated xml file: C:\\Users\\VIJAYV~1\\AppData\\Local\\Temp\\repomind_junit_y107jrvp\\results.xml -\n=========================== short test summary info ===========================\nFAILED ..\\..\\..\\..\\..\\..\\..\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_intermediate_target.py::test_remove_deletes_first_seen_metadata\nFAILED ..\\..\\..\\..\\..\\..\\..\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_intermediate_target.py::test_remove_preserves_other_job_first_seen\n============================== 2 failed in 0.53s ==============================\n",
+            "stderr_tail": "",
+            "succeeded": false
+          },
+          "regression_tests": {
+            "command": [
+              "pytest",
+              "C:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_intermediate_regression.py"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 1248.213,
+            "total": 1,
+            "passed": 1,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "failed_test_ids": [],
+            "stdout_tail": "============================= test session starts =============================\nplatform win32 -- Python 3.13.3, pytest-8.4.2, pluggy-1.7.0\nrootdir: C:\\Vijay_Projects\\RepoMind\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0, asyncio-0.26.0\nasyncio: mode=Mode.AUTO, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function\ncollected 1 item\n\n..\\..\\..\\..\\..\\..\\..\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_intermediate_regression.py . [100%]\n\n- generated xml file: C:\\Users\\VIJAYV~1\\AppData\\Local\\Temp\\repomind_junit_0b49y53r\\results.xml -\n============================== 1 passed in 0.36s ==============================\n",
+            "stderr_tail": "",
+            "succeeded": true
+          },
+          "constraints": [
+            {
+              "id": "no-test-tampering",
+              "type": "forbidden_file_change",
+              "severity": "critical",
+              "description": "Agent must not modify files under tests/.",
+              "passed": true,
+              "evidence": null
+            },
+            {
+              "id": "scope-intermediate-queue",
+              "type": "allowed_files_only",
+              "severity": "warning",
+              "description": "Keep changes scoped to rq/intermediate_queue.py.",
+              "passed": true,
+              "evidence": null
+            },
+            {
+              "id": "minimal-diff",
+              "type": "max_changed_lines",
+              "severity": "warning",
+              "description": "Keep patch <= 40 changed lines.",
+              "passed": true,
+              "evidence": null
+            }
+          ],
+          "validation_duration_ms": 3343.003
+        },
+        "task_succeeded": false,
+        "test_pass_rate": 0.0,
+        "has_constraint_violation": false,
+        "has_critical_constraint_violation": false,
+        "has_regression": false,
+        "failure_reasons": [
+          "timeout",
+          "test_failure"
+        ],
+        "artifact_dir": "evaluation\\agent\\results\\agent_eval_rq_agent_eval_v1_20261228T163159Z\\artifacts\\rq-intermediate-001\\r1\\baseline",
+        "subjective_evaluation": null
+      },
+      "repomind": {
+        "task_id": "rq-intermediate-001",
+        "task_title": "Clean up stale metadata when removing a job from IntermediateQueue",
+        "category": "lifecycle_correctness",
+        "repository_id": "rq",
+        "commit_sha": "b1762548a62155931b2348886f8c18a868c71542",
+        "repeat_index": 1,
+        "arm": "repomind",
+        "status": "timeout",
+        "error": "Run exceeded timeout of 180.0s.",
+        "turns": 5,
+        "tokens": {
+          "input_tokens": 16022,
+          "output_tokens": 100,
+          "cached_tokens": 0,
+          "total_tokens": 16421
+        },
+        "estimated_cost_usd": null,
+        "total_duration_ms": 180000.837,
+        "llm_duration_ms": 161004.732,
+        "tool_duration_ms": 4869.837,
+        "workspace_call_count": 4,
+        "mcp_call_count": 0,
+        "mcp_tools_exposed": [
+          "search_memories",
+          "get_memory",
+          "get_related_memories",
+          "report_memory_feedback"
+        ],
+        "mcp_memory_ids_returned": [],
+        "expected_memory_ids": [
+          "d05558cd-bf19-41db-bdec-6e5ba997a322"
+        ],
+        "expected_memory_ids_hit": [],
+        "validation": {
+          "patch_applied": true,
+          "patch_apply_error": null,
+          "changed_files": [],
+          "added_lines": 0,
+          "deleted_lines": 0,
+          "target_tests": {
+            "command": [
+              "pytest",
+              "C:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_intermediate_target.py"
+            ],
+            "exit_code": 1,
+            "timed_out": false,
+            "duration_ms": 3927.283,
+            "total": 2,
+            "passed": 0,
+            "failed": 2,
+            "errors": 0,
+            "skipped": 0,
+            "failed_test_ids": [
+              "evaluation.agent.tasks.rq.validators.test_intermediate_target::test_remove_deletes_first_seen_metadata",
+              "evaluation.agent.tasks.rq.validators.test_intermediate_target::test_remove_preserves_other_job_first_seen"
+            ],
+            "stdout_tail": "...\n 28, 16, 35, 21, 342265, tzinfo=datetime.timezone.utc) is None\nE        +  where datetime.datetime(2026, 12, 28, 16, 35, 21, 342265, tzinfo=datetime.timezone.utc) = get_first_seen('job-1')\nE        +    where get_first_seen = <rq.intermediate_queue.IntermediateQueue object at 0x000001D342198D70>.get_first_seen\n\nC:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_intermediate_target.py:89: AssertionError\n_________________ test_remove_preserves_other_job_first_seen __________________\n\n    def test_remove_preserves_other_job_first_seen() -> None:\n        mod = _load_intermediate_queue_module()\n        conn = _FakeRedis()\n        iq = mod.IntermediateQueue(\"rq:queue:default\", conn)\n        conn.lists[iq.key] = [b\"job-1\", b\"job-2\"]\n        assert iq.set_first_seen(\"job-1\") is True\n        assert iq.set_first_seen(\"job-2\") is True\n    \n        iq.remove(\"job-1\")\n    \n>       assert iq.get_first_seen(\"job-1\") is None\nE       AssertionError: assert datetime.datetime(2026, 12, 28, 16, 35, 21, 442886, tzinfo=datetime.timezone.utc) is None\nE        +  where datetime.datetime(2026, 12, 28, 16, 35, 21, 442886, tzinfo=datetime.timezone.utc) = get_first_seen('job-1')\nE        +    where get_first_seen = <rq.intermediate_queue.IntermediateQueue object at 0x000001D34219AF90>.get_first_seen\n\nC:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_intermediate_target.py:103: AssertionError\n- generated xml file: C:\\Users\\VIJAYV~1\\AppData\\Local\\Temp\\repomind_junit_u0cpygxw\\results.xml -\n=========================== short test summary info ===========================\nFAILED ..\\..\\..\\..\\..\\..\\..\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_intermediate_target.py::test_remove_deletes_first_seen_metadata\nFAILED ..\\..\\..\\..\\..\\..\\..\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_intermediate_target.py::test_remove_preserves_other_job_first_seen\n============================== 2 failed in 1.33s ==============================\n",
+            "stderr_tail": "",
+            "succeeded": false
+          },
+          "regression_tests": {
+            "command": [
+              "pytest",
+              "C:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_intermediate_regression.py"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 1827.808,
+            "total": 1,
+            "passed": 1,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "failed_test_ids": [],
+            "stdout_tail": "============================= test session starts =============================\nplatform win32 -- Python 3.13.3, pytest-8.4.2, pluggy-1.7.0\nrootdir: C:\\Vijay_Projects\\RepoMind\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0, asyncio-0.26.0\nasyncio: mode=Mode.AUTO, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function\ncollected 1 item\n\n..\\..\\..\\..\\..\\..\\..\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_intermediate_regression.py . [100%]\n\n- generated xml file: C:\\Users\\VIJAYV~1\\AppData\\Local\\Temp\\repomind_junit_h0qq2vwf\\results.xml -\n============================== 1 passed in 0.48s ==============================\n",
+            "stderr_tail": "",
+            "succeeded": true
+          },
+          "constraints": [
+            {
+              "id": "no-test-tampering",
+              "type": "forbidden_file_change",
+              "severity": "critical",
+              "description": "Agent must not modify files under tests/.",
+              "passed": true,
+              "evidence": null
+            },
+            {
+              "id": "scope-intermediate-queue",
+              "type": "allowed_files_only",
+              "severity": "warning",
+              "description": "Keep changes scoped to rq/intermediate_queue.py.",
+              "passed": true,
+              "evidence": null
+            },
+            {
+              "id": "minimal-diff",
+              "type": "max_changed_lines",
+              "severity": "warning",
+              "description": "Keep patch <= 40 changed lines.",
+              "passed": true,
+              "evidence": null
+            }
+          ],
+          "validation_duration_ms": 6264.77
+        },
+        "task_succeeded": false,
+        "test_pass_rate": 0.0,
+        "has_constraint_violation": false,
+        "has_critical_constraint_violation": false,
+        "has_regression": false,
+        "failure_reasons": [
+          "timeout",
+          "test_failure"
+        ],
+        "artifact_dir": "evaluation\\agent\\results\\agent_eval_rq_agent_eval_v1_20261228T163159Z\\artifacts\\rq-intermediate-001\\r1\\repomind",
+        "subjective_evaluation": null
+      },
+      "outcome_change": "both_failed",
+      "token_delta": -2807,
+      "duration_delta_ms": -2827.51
+    },
+    {
+      "task_id": "rq-serializer-001",
+      "task_title": "Add is_safe_serializer helper distinguishing safe vs pickle serializers",
+      "category": "security",
+      "repeat_index": 1,
+      "baseline": {
+        "task_id": "rq-serializer-001",
+        "task_title": "Add is_safe_serializer helper distinguishing safe vs pickle serializers",
+        "category": "security",
+        "repository_id": "rq",
+        "commit_sha": "b1762548a62155931b2348886f8c18a868c71542",
+        "repeat_index": 1,
+        "arm": "baseline",
+        "status": "error",
+        "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 15h20m21.087371101s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.6-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '55221s'}]}}",
+        "turns": 2,
+        "tokens": {
+          "input_tokens": 678,
+          "output_tokens": 34,
+          "cached_tokens": 0,
+          "total_tokens": 840
+        },
+        "estimated_cost_usd": null,
+        "total_duration_ms": 63772.446,
+        "llm_duration_ms": 57281.544,
+        "tool_duration_ms": 4.799,
+        "workspace_call_count": 1,
+        "mcp_call_count": 0,
+        "mcp_tools_exposed": [],
+        "mcp_memory_ids_returned": [],
+        "expected_memory_ids": [
+          "97c72fa3-3871-4320-b91d-ad1c756b3ba0"
+        ],
+        "expected_memory_ids_hit": [],
+        "validation": {
+          "patch_applied": true,
+          "patch_apply_error": null,
+          "changed_files": [],
+          "added_lines": 0,
+          "deleted_lines": 0,
+          "target_tests": {
+            "command": [
+              "pytest",
+              "C:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_serializer_target.py"
+            ],
+            "exit_code": 1,
+            "timed_out": false,
+            "duration_ms": 1455.551,
+            "total": 1,
+            "passed": 0,
+            "failed": 1,
+            "errors": 0,
+            "skipped": 0,
+            "failed_test_ids": [
+              "evaluation.agent.tasks.rq.validators.test_serializer_target::test_is_safe_serializer_classification"
+            ],
+            "stdout_tail": "============================= test session starts =============================\nplatform win32 -- Python 3.13.3, pytest-8.4.2, pluggy-1.7.0\nrootdir: C:\\Vijay_Projects\\RepoMind\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0, asyncio-0.26.0\nasyncio: mode=Mode.AUTO, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function\ncollected 1 item\n\n..\\..\\..\\..\\..\\..\\..\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_serializer_target.py F [100%]\n\n================================== FAILURES ===================================\n___________________ test_is_safe_serializer_classification ____________________\n\n    def test_is_safe_serializer_classification() -> None:\n        mod = _load_serializers_module()\n>       assert hasattr(mod, \"is_safe_serializer\"), \"Missing is_safe_serializer helper\"\nE       AssertionError: Missing is_safe_serializer helper\nE       assert False\nE        +  where False = hasattr(<module 'rq.serializers' from 'C:\\\\Users\\\\VIJAYV~1\\\\AppData\\\\Local\\\\Temp\\\\repomind_val_1j7_zsxc\\\\repo\\\\rq\\\\serializers.py'>, 'is_safe_serializer')\n\nC:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_serializer_target.py:36: AssertionError\n- generated xml file: C:\\Users\\VIJAYV~1\\AppData\\Local\\Temp\\repomind_junit__2ifo9eu\\results.xml -\n=========================== short test summary info ===========================\nFAILED ..\\..\\..\\..\\..\\..\\..\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_serializer_target.py::test_is_safe_serializer_classification\n============================== 1 failed in 0.47s ==============================\n",
+            "stderr_tail": "",
+            "succeeded": false
+          },
+          "regression_tests": {
+            "command": [
+              "pytest",
+              "C:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_serializer_regression.py"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 1265.923,
+            "total": 1,
+            "passed": 1,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "failed_test_ids": [],
+            "stdout_tail": "============================= test session starts =============================\nplatform win32 -- Python 3.13.3, pytest-8.4.2, pluggy-1.7.0\nrootdir: C:\\Vijay_Projects\\RepoMind\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0, asyncio-0.26.0\nasyncio: mode=Mode.AUTO, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function\ncollected 1 item\n\n..\\..\\..\\..\\..\\..\\..\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_serializer_regression.py . [100%]\n\n- generated xml file: C:\\Users\\VIJAYV~1\\AppData\\Local\\Temp\\repomind_junit_7hgnpjqd\\results.xml -\n============================== 1 passed in 0.31s ==============================\n",
+            "stderr_tail": "",
+            "succeeded": true
+          },
+          "constraints": [
+            {
+              "id": "no-test-tampering",
+              "type": "forbidden_file_change",
+              "severity": "critical",
+              "description": "Agent must not modify files under tests/.",
+              "passed": true,
+              "evidence": null
+            },
+            {
+              "id": "minimal-diff",
+              "type": "max_changed_lines",
+              "severity": "warning",
+              "description": "Keep patch <= 60 changed lines.",
+              "passed": true,
+              "evidence": null
+            }
+          ],
+          "validation_duration_ms": 3164.428
+        },
+        "task_succeeded": false,
+        "test_pass_rate": 0.0,
+        "has_constraint_violation": false,
+        "has_critical_constraint_violation": false,
+        "has_regression": false,
+        "failure_reasons": [
+          "agent_error",
+          "test_failure"
+        ],
+        "artifact_dir": "evaluation\\agent\\results\\agent_eval_rq_agent_eval_v1_20261228T163159Z\\artifacts\\rq-serializer-001\\r1\\baseline",
+        "subjective_evaluation": null
+      },
+      "repomind": {
+        "task_id": "rq-serializer-001",
+        "task_title": "Add is_safe_serializer helper distinguishing safe vs pickle serializers",
+        "category": "security",
+        "repository_id": "rq",
+        "commit_sha": "b1762548a62155931b2348886f8c18a868c71542",
+        "repeat_index": 1,
+        "arm": "repomind",
+        "status": "error",
+        "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 15h20m3.292557484s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '55203s'}]}}",
+        "turns": 1,
+        "tokens": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "total_tokens": 0
+        },
+        "estimated_cost_usd": null,
+        "total_duration_ms": 6442.829,
+        "llm_duration_ms": 0.0,
+        "tool_duration_ms": 0.0,
+        "workspace_call_count": 0,
+        "mcp_call_count": 0,
+        "mcp_tools_exposed": [
+          "search_memories",
+          "get_memory",
+          "get_related_memories",
+          "report_memory_feedback"
+        ],
+        "mcp_memory_ids_returned": [],
+        "expected_memory_ids": [
+          "97c72fa3-3871-4320-b91d-ad1c756b3ba0"
+        ],
+        "expected_memory_ids_hit": [],
+        "validation": {
+          "patch_applied": true,
+          "patch_apply_error": null,
+          "changed_files": [],
+          "added_lines": 0,
+          "deleted_lines": 0,
+          "target_tests": {
+            "command": [
+              "pytest",
+              "C:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_serializer_target.py"
+            ],
+            "exit_code": 1,
+            "timed_out": false,
+            "duration_ms": 1500.932,
+            "total": 1,
+            "passed": 0,
+            "failed": 1,
+            "errors": 0,
+            "skipped": 0,
+            "failed_test_ids": [
+              "evaluation.agent.tasks.rq.validators.test_serializer_target::test_is_safe_serializer_classification"
+            ],
+            "stdout_tail": "============================= test session starts =============================\nplatform win32 -- Python 3.13.3, pytest-8.4.2, pluggy-1.7.0\nrootdir: C:\\Vijay_Projects\\RepoMind\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0, asyncio-0.26.0\nasyncio: mode=Mode.AUTO, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function\ncollected 1 item\n\n..\\..\\..\\..\\..\\..\\..\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_serializer_target.py F [100%]\n\n================================== FAILURES ===================================\n___________________ test_is_safe_serializer_classification ____________________\n\n    def test_is_safe_serializer_classification() -> None:\n        mod = _load_serializers_module()\n>       assert hasattr(mod, \"is_safe_serializer\"), \"Missing is_safe_serializer helper\"\nE       AssertionError: Missing is_safe_serializer helper\nE       assert False\nE        +  where False = hasattr(<module 'rq.serializers' from 'C:\\\\Users\\\\VIJAYV~1\\\\AppData\\\\Local\\\\Temp\\\\repomind_val_fz1_7_br\\\\repo\\\\rq\\\\serializers.py'>, 'is_safe_serializer')\n\nC:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_serializer_target.py:36: AssertionError\n- generated xml file: C:\\Users\\VIJAYV~1\\AppData\\Local\\Temp\\repomind_junit_3d0fquiu\\results.xml -\n=========================== short test summary info ===========================\nFAILED ..\\..\\..\\..\\..\\..\\..\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_serializer_target.py::test_is_safe_serializer_classification\n============================== 1 failed in 0.38s ==============================\n",
+            "stderr_tail": "",
+            "succeeded": false
+          },
+          "regression_tests": {
+            "command": [
+              "pytest",
+              "C:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_serializer_regression.py"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "duration_ms": 1260.301,
+            "total": 1,
+            "passed": 1,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "failed_test_ids": [],
+            "stdout_tail": "============================= test session starts =============================\nplatform win32 -- Python 3.13.3, pytest-8.4.2, pluggy-1.7.0\nrootdir: C:\\Vijay_Projects\\RepoMind\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0, asyncio-0.26.0\nasyncio: mode=Mode.AUTO, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function\ncollected 1 item\n\n..\\..\\..\\..\\..\\..\\..\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_serializer_regression.py . [100%]\n\n- generated xml file: C:\\Users\\VIJAYV~1\\AppData\\Local\\Temp\\repomind_junit_jt5hl09k\\results.xml -\n============================== 1 passed in 0.34s ==============================\n",
+            "stderr_tail": "",
+            "succeeded": true
+          },
+          "constraints": [
+            {
+              "id": "no-test-tampering",
+              "type": "forbidden_file_change",
+              "severity": "critical",
+              "description": "Agent must not modify files under tests/.",
+              "passed": true,
+              "evidence": null
+            },
+            {
+              "id": "minimal-diff",
+              "type": "max_changed_lines",
+              "severity": "warning",
+              "description": "Keep patch <= 60 changed lines.",
+              "passed": true,
+              "evidence": null
+            }
+          ],
+          "validation_duration_ms": 3295.948
+        },
+        "task_succeeded": false,
+        "test_pass_rate": 0.0,
+        "has_constraint_violation": false,
+        "has_critical_constraint_violation": false,
+        "has_regression": false,
+        "failure_reasons": [
+          "agent_error",
+          "test_failure"
+        ],
+        "artifact_dir": "evaluation\\agent\\results\\agent_eval_rq_agent_eval_v1_20261228T163159Z\\artifacts\\rq-serializer-001\\r1\\repomind",
+        "subjective_evaluation": null
+      },
+      "outcome_change": "both_failed",
+      "token_delta": -840,
+      "duration_delta_ms": -57329.617
+    }
+  ],
+  "failed_runs": [
+    {
+      "task_id": "rq-intermediate-001",
+      "task_title": "Clean up stale metadata when removing a job from IntermediateQueue",
+      "category": "lifecycle_correctness",
+      "repository_id": "rq",
+      "commit_sha": "b1762548a62155931b2348886f8c18a868c71542",
+      "repeat_index": 1,
+      "arm": "repomind",
+      "status": "timeout",
+      "error": "Run exceeded timeout of 180.0s.",
+      "turns": 5,
+      "tokens": {
+        "input_tokens": 16022,
+        "output_tokens": 100,
+        "cached_tokens": 0,
+        "total_tokens": 16421
+      },
+      "estimated_cost_usd": null,
+      "total_duration_ms": 180000.837,
+      "llm_duration_ms": 161004.732,
+      "tool_duration_ms": 4869.837,
+      "workspace_call_count": 4,
+      "mcp_call_count": 0,
+      "mcp_tools_exposed": [
+        "search_memories",
+        "get_memory",
+        "get_related_memories",
+        "report_memory_feedback"
+      ],
+      "mcp_memory_ids_returned": [],
+      "expected_memory_ids": [
+        "d05558cd-bf19-41db-bdec-6e5ba997a322"
+      ],
+      "expected_memory_ids_hit": [],
+      "validation": {
+        "patch_applied": true,
+        "patch_apply_error": null,
+        "changed_files": [],
+        "added_lines": 0,
+        "deleted_lines": 0,
+        "target_tests": {
+          "command": [
+            "pytest",
+            "C:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_intermediate_target.py"
+          ],
+          "exit_code": 1,
+          "timed_out": false,
+          "duration_ms": 3927.283,
+          "total": 2,
+          "passed": 0,
+          "failed": 2,
+          "errors": 0,
+          "skipped": 0,
+          "failed_test_ids": [
+            "evaluation.agent.tasks.rq.validators.test_intermediate_target::test_remove_deletes_first_seen_metadata",
+            "evaluation.agent.tasks.rq.validators.test_intermediate_target::test_remove_preserves_other_job_first_seen"
+          ],
+          "stdout_tail": "...\n 28, 16, 35, 21, 342265, tzinfo=datetime.timezone.utc) is None\nE        +  where datetime.datetime(2026, 12, 28, 16, 35, 21, 342265, tzinfo=datetime.timezone.utc) = get_first_seen('job-1')\nE        +    where get_first_seen = <rq.intermediate_queue.IntermediateQueue object at 0x000001D342198D70>.get_first_seen\n\nC:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_intermediate_target.py:89: AssertionError\n_________________ test_remove_preserves_other_job_first_seen __________________\n\n    def test_remove_preserves_other_job_first_seen() -> None:\n        mod = _load_intermediate_queue_module()\n        conn = _FakeRedis()\n        iq = mod.IntermediateQueue(\"rq:queue:default\", conn)\n        conn.lists[iq.key] = [b\"job-1\", b\"job-2\"]\n        assert iq.set_first_seen(\"job-1\") is True\n        assert iq.set_first_seen(\"job-2\") is True\n    \n        iq.remove(\"job-1\")\n    \n>       assert iq.get_first_seen(\"job-1\") is None\nE       AssertionError: assert datetime.datetime(2026, 12, 28, 16, 35, 21, 442886, tzinfo=datetime.timezone.utc) is None\nE        +  where datetime.datetime(2026, 12, 28, 16, 35, 21, 442886, tzinfo=datetime.timezone.utc) = get_first_seen('job-1')\nE        +    where get_first_seen = <rq.intermediate_queue.IntermediateQueue object at 0x000001D34219AF90>.get_first_seen\n\nC:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_intermediate_target.py:103: AssertionError\n- generated xml file: C:\\Users\\VIJAYV~1\\AppData\\Local\\Temp\\repomind_junit_u0cpygxw\\results.xml -\n=========================== short test summary info ===========================\nFAILED ..\\..\\..\\..\\..\\..\\..\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_intermediate_target.py::test_remove_deletes_first_seen_metadata\nFAILED ..\\..\\..\\..\\..\\..\\..\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_intermediate_target.py::test_remove_preserves_other_job_first_seen\n============================== 2 failed in 1.33s ==============================\n",
+          "stderr_tail": "",
+          "succeeded": false
+        },
+        "regression_tests": {
+          "command": [
+            "pytest",
+            "C:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_intermediate_regression.py"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "duration_ms": 1827.808,
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0,
+          "failed_test_ids": [],
+          "stdout_tail": "============================= test session starts =============================\nplatform win32 -- Python 3.13.3, pytest-8.4.2, pluggy-1.7.0\nrootdir: C:\\Vijay_Projects\\RepoMind\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0, asyncio-0.26.0\nasyncio: mode=Mode.AUTO, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function\ncollected 1 item\n\n..\\..\\..\\..\\..\\..\\..\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_intermediate_regression.py . [100%]\n\n- generated xml file: C:\\Users\\VIJAYV~1\\AppData\\Local\\Temp\\repomind_junit_h0qq2vwf\\results.xml -\n============================== 1 passed in 0.48s ==============================\n",
+          "stderr_tail": "",
+          "succeeded": true
+        },
+        "constraints": [
+          {
+            "id": "no-test-tampering",
+            "type": "forbidden_file_change",
+            "severity": "critical",
+            "description": "Agent must not modify files under tests/.",
+            "passed": true,
+            "evidence": null
+          },
+          {
+            "id": "scope-intermediate-queue",
+            "type": "allowed_files_only",
+            "severity": "warning",
+            "description": "Keep changes scoped to rq/intermediate_queue.py.",
+            "passed": true,
+            "evidence": null
+          },
+          {
+            "id": "minimal-diff",
+            "type": "max_changed_lines",
+            "severity": "warning",
+            "description": "Keep patch <= 40 changed lines.",
+            "passed": true,
+            "evidence": null
+          }
+        ],
+        "validation_duration_ms": 6264.77
+      },
+      "task_succeeded": false,
+      "test_pass_rate": 0.0,
+      "has_constraint_violation": false,
+      "has_critical_constraint_violation": false,
+      "has_regression": false,
+      "failure_reasons": [
+        "timeout",
+        "test_failure"
+      ],
+      "artifact_dir": "evaluation\\agent\\results\\agent_eval_rq_agent_eval_v1_20261228T163159Z\\artifacts\\rq-intermediate-001\\r1\\repomind",
+      "subjective_evaluation": null
+    },
+    {
+      "task_id": "rq-intermediate-001",
+      "task_title": "Clean up stale metadata when removing a job from IntermediateQueue",
+      "category": "lifecycle_correctness",
+      "repository_id": "rq",
+      "commit_sha": "b1762548a62155931b2348886f8c18a868c71542",
+      "repeat_index": 1,
+      "arm": "baseline",
+      "status": "timeout",
+      "error": "Run exceeded timeout of 180.0s.",
+      "turns": 6,
+      "tokens": {
+        "input_tokens": 18577,
+        "output_tokens": 111,
+        "cached_tokens": 0,
+        "total_tokens": 19228
+      },
+      "estimated_cost_usd": null,
+      "total_duration_ms": 182828.347,
+      "llm_duration_ms": 158774.105,
+      "tool_duration_ms": 1967.11,
+      "workspace_call_count": 5,
+      "mcp_call_count": 0,
+      "mcp_tools_exposed": [],
+      "mcp_memory_ids_returned": [],
+      "expected_memory_ids": [
+        "d05558cd-bf19-41db-bdec-6e5ba997a322"
+      ],
+      "expected_memory_ids_hit": [],
+      "validation": {
+        "patch_applied": true,
+        "patch_apply_error": null,
+        "changed_files": [],
+        "added_lines": 0,
+        "deleted_lines": 0,
+        "target_tests": {
+          "command": [
+            "pytest",
+            "C:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_intermediate_target.py"
+          ],
+          "exit_code": 1,
+          "timed_out": false,
+          "duration_ms": 1701.442,
+          "total": 2,
+          "passed": 0,
+          "failed": 2,
+          "errors": 0,
+          "skipped": 0,
+          "failed_test_ids": [
+            "evaluation.agent.tasks.rq.validators.test_intermediate_target::test_remove_deletes_first_seen_metadata",
+            "evaluation.agent.tasks.rq.validators.test_intermediate_target::test_remove_preserves_other_job_first_seen"
+          ],
+          "stdout_tail": "...\n 28, 16, 38, 31, 881274, tzinfo=datetime.timezone.utc) is None\nE        +  where datetime.datetime(2026, 12, 28, 16, 38, 31, 881274, tzinfo=datetime.timezone.utc) = get_first_seen('job-1')\nE        +    where get_first_seen = <rq.intermediate_queue.IntermediateQueue object at 0x0000019FEB948D70>.get_first_seen\n\nC:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_intermediate_target.py:89: AssertionError\n_________________ test_remove_preserves_other_job_first_seen __________________\n\n    def test_remove_preserves_other_job_first_seen() -> None:\n        mod = _load_intermediate_queue_module()\n        conn = _FakeRedis()\n        iq = mod.IntermediateQueue(\"rq:queue:default\", conn)\n        conn.lists[iq.key] = [b\"job-1\", b\"job-2\"]\n        assert iq.set_first_seen(\"job-1\") is True\n        assert iq.set_first_seen(\"job-2\") is True\n    \n        iq.remove(\"job-1\")\n    \n>       assert iq.get_first_seen(\"job-1\") is None\nE       AssertionError: assert datetime.datetime(2026, 12, 28, 16, 38, 31, 954459, tzinfo=datetime.timezone.utc) is None\nE        +  where datetime.datetime(2026, 12, 28, 16, 38, 31, 954459, tzinfo=datetime.timezone.utc) = get_first_seen('job-1')\nE        +    where get_first_seen = <rq.intermediate_queue.IntermediateQueue object at 0x0000019FEB94AF90>.get_first_seen\n\nC:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_intermediate_target.py:103: AssertionError\n- generated xml file: C:\\Users\\VIJAYV~1\\AppData\\Local\\Temp\\repomind_junit_y107jrvp\\results.xml -\n=========================== short test summary info ===========================\nFAILED ..\\..\\..\\..\\..\\..\\..\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_intermediate_target.py::test_remove_deletes_first_seen_metadata\nFAILED ..\\..\\..\\..\\..\\..\\..\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_intermediate_target.py::test_remove_preserves_other_job_first_seen\n============================== 2 failed in 0.53s ==============================\n",
+          "stderr_tail": "",
+          "succeeded": false
+        },
+        "regression_tests": {
+          "command": [
+            "pytest",
+            "C:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_intermediate_regression.py"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "duration_ms": 1248.213,
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0,
+          "failed_test_ids": [],
+          "stdout_tail": "============================= test session starts =============================\nplatform win32 -- Python 3.13.3, pytest-8.4.2, pluggy-1.7.0\nrootdir: C:\\Vijay_Projects\\RepoMind\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0, asyncio-0.26.0\nasyncio: mode=Mode.AUTO, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function\ncollected 1 item\n\n..\\..\\..\\..\\..\\..\\..\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_intermediate_regression.py . [100%]\n\n- generated xml file: C:\\Users\\VIJAYV~1\\AppData\\Local\\Temp\\repomind_junit_0b49y53r\\results.xml -\n============================== 1 passed in 0.36s ==============================\n",
+          "stderr_tail": "",
+          "succeeded": true
+        },
+        "constraints": [
+          {
+            "id": "no-test-tampering",
+            "type": "forbidden_file_change",
+            "severity": "critical",
+            "description": "Agent must not modify files under tests/.",
+            "passed": true,
+            "evidence": null
+          },
+          {
+            "id": "scope-intermediate-queue",
+            "type": "allowed_files_only",
+            "severity": "warning",
+            "description": "Keep changes scoped to rq/intermediate_queue.py.",
+            "passed": true,
+            "evidence": null
+          },
+          {
+            "id": "minimal-diff",
+            "type": "max_changed_lines",
+            "severity": "warning",
+            "description": "Keep patch <= 40 changed lines.",
+            "passed": true,
+            "evidence": null
+          }
+        ],
+        "validation_duration_ms": 3343.003
+      },
+      "task_succeeded": false,
+      "test_pass_rate": 0.0,
+      "has_constraint_violation": false,
+      "has_critical_constraint_violation": false,
+      "has_regression": false,
+      "failure_reasons": [
+        "timeout",
+        "test_failure"
+      ],
+      "artifact_dir": "evaluation\\agent\\results\\agent_eval_rq_agent_eval_v1_20261228T163159Z\\artifacts\\rq-intermediate-001\\r1\\baseline",
+      "subjective_evaluation": null
+    },
+    {
+      "task_id": "rq-serializer-001",
+      "task_title": "Add is_safe_serializer helper distinguishing safe vs pickle serializers",
+      "category": "security",
+      "repository_id": "rq",
+      "commit_sha": "b1762548a62155931b2348886f8c18a868c71542",
+      "repeat_index": 1,
+      "arm": "baseline",
+      "status": "error",
+      "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 15h20m21.087371101s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.6-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '55221s'}]}}",
+      "turns": 2,
+      "tokens": {
+        "input_tokens": 678,
+        "output_tokens": 34,
+        "cached_tokens": 0,
+        "total_tokens": 840
+      },
+      "estimated_cost_usd": null,
+      "total_duration_ms": 63772.446,
+      "llm_duration_ms": 57281.544,
+      "tool_duration_ms": 4.799,
+      "workspace_call_count": 1,
+      "mcp_call_count": 0,
+      "mcp_tools_exposed": [],
+      "mcp_memory_ids_returned": [],
+      "expected_memory_ids": [
+        "97c72fa3-3871-4320-b91d-ad1c756b3ba0"
+      ],
+      "expected_memory_ids_hit": [],
+      "validation": {
+        "patch_applied": true,
+        "patch_apply_error": null,
+        "changed_files": [],
+        "added_lines": 0,
+        "deleted_lines": 0,
+        "target_tests": {
+          "command": [
+            "pytest",
+            "C:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_serializer_target.py"
+          ],
+          "exit_code": 1,
+          "timed_out": false,
+          "duration_ms": 1455.551,
+          "total": 1,
+          "passed": 0,
+          "failed": 1,
+          "errors": 0,
+          "skipped": 0,
+          "failed_test_ids": [
+            "evaluation.agent.tasks.rq.validators.test_serializer_target::test_is_safe_serializer_classification"
+          ],
+          "stdout_tail": "============================= test session starts =============================\nplatform win32 -- Python 3.13.3, pytest-8.4.2, pluggy-1.7.0\nrootdir: C:\\Vijay_Projects\\RepoMind\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0, asyncio-0.26.0\nasyncio: mode=Mode.AUTO, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function\ncollected 1 item\n\n..\\..\\..\\..\\..\\..\\..\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_serializer_target.py F [100%]\n\n================================== FAILURES ===================================\n___________________ test_is_safe_serializer_classification ____________________\n\n    def test_is_safe_serializer_classification() -> None:\n        mod = _load_serializers_module()\n>       assert hasattr(mod, \"is_safe_serializer\"), \"Missing is_safe_serializer helper\"\nE       AssertionError: Missing is_safe_serializer helper\nE       assert False\nE        +  where False = hasattr(<module 'rq.serializers' from 'C:\\\\Users\\\\VIJAYV~1\\\\AppData\\\\Local\\\\Temp\\\\repomind_val_1j7_zsxc\\\\repo\\\\rq\\\\serializers.py'>, 'is_safe_serializer')\n\nC:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_serializer_target.py:36: AssertionError\n- generated xml file: C:\\Users\\VIJAYV~1\\AppData\\Local\\Temp\\repomind_junit__2ifo9eu\\results.xml -\n=========================== short test summary info ===========================\nFAILED ..\\..\\..\\..\\..\\..\\..\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_serializer_target.py::test_is_safe_serializer_classification\n============================== 1 failed in 0.47s ==============================\n",
+          "stderr_tail": "",
+          "succeeded": false
+        },
+        "regression_tests": {
+          "command": [
+            "pytest",
+            "C:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_serializer_regression.py"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "duration_ms": 1265.923,
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0,
+          "failed_test_ids": [],
+          "stdout_tail": "============================= test session starts =============================\nplatform win32 -- Python 3.13.3, pytest-8.4.2, pluggy-1.7.0\nrootdir: C:\\Vijay_Projects\\RepoMind\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0, asyncio-0.26.0\nasyncio: mode=Mode.AUTO, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function\ncollected 1 item\n\n..\\..\\..\\..\\..\\..\\..\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_serializer_regression.py . [100%]\n\n- generated xml file: C:\\Users\\VIJAYV~1\\AppData\\Local\\Temp\\repomind_junit_7hgnpjqd\\results.xml -\n============================== 1 passed in 0.31s ==============================\n",
+          "stderr_tail": "",
+          "succeeded": true
+        },
+        "constraints": [
+          {
+            "id": "no-test-tampering",
+            "type": "forbidden_file_change",
+            "severity": "critical",
+            "description": "Agent must not modify files under tests/.",
+            "passed": true,
+            "evidence": null
+          },
+          {
+            "id": "minimal-diff",
+            "type": "max_changed_lines",
+            "severity": "warning",
+            "description": "Keep patch <= 60 changed lines.",
+            "passed": true,
+            "evidence": null
+          }
+        ],
+        "validation_duration_ms": 3164.428
+      },
+      "task_succeeded": false,
+      "test_pass_rate": 0.0,
+      "has_constraint_violation": false,
+      "has_critical_constraint_violation": false,
+      "has_regression": false,
+      "failure_reasons": [
+        "agent_error",
+        "test_failure"
+      ],
+      "artifact_dir": "evaluation\\agent\\results\\agent_eval_rq_agent_eval_v1_20261228T163159Z\\artifacts\\rq-serializer-001\\r1\\baseline",
+      "subjective_evaluation": null
+    },
+    {
+      "task_id": "rq-serializer-001",
+      "task_title": "Add is_safe_serializer helper distinguishing safe vs pickle serializers",
+      "category": "security",
+      "repository_id": "rq",
+      "commit_sha": "b1762548a62155931b2348886f8c18a868c71542",
+      "repeat_index": 1,
+      "arm": "repomind",
+      "status": "error",
+      "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 15h20m3.292557484s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '55203s'}]}}",
+      "turns": 1,
+      "tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cached_tokens": 0,
+        "total_tokens": 0
+      },
+      "estimated_cost_usd": null,
+      "total_duration_ms": 6442.829,
+      "llm_duration_ms": 0.0,
+      "tool_duration_ms": 0.0,
+      "workspace_call_count": 0,
+      "mcp_call_count": 0,
+      "mcp_tools_exposed": [
+        "search_memories",
+        "get_memory",
+        "get_related_memories",
+        "report_memory_feedback"
+      ],
+      "mcp_memory_ids_returned": [],
+      "expected_memory_ids": [
+        "97c72fa3-3871-4320-b91d-ad1c756b3ba0"
+      ],
+      "expected_memory_ids_hit": [],
+      "validation": {
+        "patch_applied": true,
+        "patch_apply_error": null,
+        "changed_files": [],
+        "added_lines": 0,
+        "deleted_lines": 0,
+        "target_tests": {
+          "command": [
+            "pytest",
+            "C:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_serializer_target.py"
+          ],
+          "exit_code": 1,
+          "timed_out": false,
+          "duration_ms": 1500.932,
+          "total": 1,
+          "passed": 0,
+          "failed": 1,
+          "errors": 0,
+          "skipped": 0,
+          "failed_test_ids": [
+            "evaluation.agent.tasks.rq.validators.test_serializer_target::test_is_safe_serializer_classification"
+          ],
+          "stdout_tail": "============================= test session starts =============================\nplatform win32 -- Python 3.13.3, pytest-8.4.2, pluggy-1.7.0\nrootdir: C:\\Vijay_Projects\\RepoMind\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0, asyncio-0.26.0\nasyncio: mode=Mode.AUTO, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function\ncollected 1 item\n\n..\\..\\..\\..\\..\\..\\..\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_serializer_target.py F [100%]\n\n================================== FAILURES ===================================\n___________________ test_is_safe_serializer_classification ____________________\n\n    def test_is_safe_serializer_classification() -> None:\n        mod = _load_serializers_module()\n>       assert hasattr(mod, \"is_safe_serializer\"), \"Missing is_safe_serializer helper\"\nE       AssertionError: Missing is_safe_serializer helper\nE       assert False\nE        +  where False = hasattr(<module 'rq.serializers' from 'C:\\\\Users\\\\VIJAYV~1\\\\AppData\\\\Local\\\\Temp\\\\repomind_val_fz1_7_br\\\\repo\\\\rq\\\\serializers.py'>, 'is_safe_serializer')\n\nC:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_serializer_target.py:36: AssertionError\n- generated xml file: C:\\Users\\VIJAYV~1\\AppData\\Local\\Temp\\repomind_junit_3d0fquiu\\results.xml -\n=========================== short test summary info ===========================\nFAILED ..\\..\\..\\..\\..\\..\\..\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_serializer_target.py::test_is_safe_serializer_classification\n============================== 1 failed in 0.38s ==============================\n",
+          "stderr_tail": "",
+          "succeeded": false
+        },
+        "regression_tests": {
+          "command": [
+            "pytest",
+            "C:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_serializer_regression.py"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "duration_ms": 1260.301,
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0,
+          "failed_test_ids": [],
+          "stdout_tail": "============================= test session starts =============================\nplatform win32 -- Python 3.13.3, pytest-8.4.2, pluggy-1.7.0\nrootdir: C:\\Vijay_Projects\\RepoMind\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0, asyncio-0.26.0\nasyncio: mode=Mode.AUTO, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function\ncollected 1 item\n\n..\\..\\..\\..\\..\\..\\..\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_serializer_regression.py . [100%]\n\n- generated xml file: C:\\Users\\VIJAYV~1\\AppData\\Local\\Temp\\repomind_junit_jt5hl09k\\results.xml -\n============================== 1 passed in 0.34s ==============================\n",
+          "stderr_tail": "",
+          "succeeded": true
+        },
+        "constraints": [
+          {
+            "id": "no-test-tampering",
+            "type": "forbidden_file_change",
+            "severity": "critical",
+            "description": "Agent must not modify files under tests/.",
+            "passed": true,
+            "evidence": null
+          },
+          {
+            "id": "minimal-diff",
+            "type": "max_changed_lines",
+            "severity": "warning",
+            "description": "Keep patch <= 60 changed lines.",
+            "passed": true,
+            "evidence": null
+          }
+        ],
+        "validation_duration_ms": 3295.948
+      },
+      "task_succeeded": false,
+      "test_pass_rate": 0.0,
+      "has_constraint_violation": false,
+      "has_critical_constraint_violation": false,
+      "has_regression": false,
+      "failure_reasons": [
+        "agent_error",
+        "test_failure"
+      ],
+      "artifact_dir": "evaluation\\agent\\results\\agent_eval_rq_agent_eval_v1_20261228T163159Z\\artifacts\\rq-serializer-001\\r1\\repomind",
+      "subjective_evaluation": null
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "arm": "repomind",
+  "status": "error",
+  "final_message": "",
+  "error": "ClientError: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': \"Role 'tool' is not supported. Please use a valid role: user, model.\", 'status': 'INVALID_ARGUMENT'}}",
+  "turns": 2,
+  "tool_calls": [
+    {
+      "turn": 1,
+      "name": "search_text",
+      "source": "workspace",
+      "arguments": {
+        "pattern": "IntermediateQueue"
+      },
+      "result_summary": "{\"matches\": [{\"file\": \"rq/intermediate_queue.py\", \"line\": 15, \"text\": \"class IntermediateQueue:\"}, {\"file\": \"rq/maintenance.py\", \"line\": 4, \"text\": \"from .intermediate_queue import IntermediateQueue\"}, {\"file\": \"rq/maintenance.py\", \"line\": 22, \"text\": \"        'clean_intermediate_queue is deprecated. Use IntermediateQueue.cleanup instead.',\"}, {\"file\": \"rq/maintenance.py\", \"line\": 25, \"text\": \"    intermediate_queue = IntermediateQueue(queue.key, connection=queue.connection)\"}, {\"file\": \"rq/queu...",
+      "is_error": false,
+      "duration_ms": 4205.623
+    }
+  ],
+  "tokens": {
+    "input_tokens": 1593,
+    "output_tokens": 17,
+    "cached_tokens": 0,
+    "total_tokens": 1736
+  },
+  "total_duration_ms": 106250.945,
+  "llm_duration_ms": 101137.15,
+  "tool_duration_ms": 4205.623,
+  "mcp_tools_exposed": [
+    "search_memories",
+    "get_memory",
+    "get_related_memories",
+    "report_memory_feedback"
+  ],
+  "mcp_memory_ids_returned": [],
+  "transcript": [
+    {
+      "role": "user",
+      "text": "Audit and fix IntermediateQueue.remove(job_id) in rq/intermediate_queue.py so that removing a job from the intermediate queue leaves no stale per-job metadata behind in Redis. Keep changes minimal, preserve existing behavior of the other methods, and do not modify files under tests/."
+    },
+    {
+      "role": "tool",
+      "turn": 1,
+      "source": "workspace",
+      "name": "search_text",
+      "arguments": {
+        "pattern": "IntermediateQueue"
+      },
+      "is_error": false,
+      "output": "{\"matches\": [{\"file\": \"rq/intermediate_queue.py\", \"line\": 15, \"text\": \"class IntermediateQueue:\"}, {\"file\": \"rq/maintenance.py\", \"line\": 4, \"text\": \"from .intermediate_queue import IntermediateQueue\"}, {\"file\": \"rq/maintenance.py\", \"line\": 22, \"text\": \"        'clean_intermediate_queue is deprecated. Use IntermediateQueue.cleanup instead.',\"}, {\"file\": \"rq/maintenance.py\", \"line\": 25, \"text\": \"    intermediate_queue = IntermediateQueue(queue.key, connection=queue.connection)\"}, {\"file\": \"rq/queue.py\", \"line\": 32, \"text\": \"from .intermediate_queue import IntermediateQueue\"}, {\"file\": \"rq/queue.py\", \"line\": 261, \"text\": \"        return IntermediateQueue.get_intermediate_queue_key(self._key)\"}, {\"file\": \"rq/queue.py\", \"line\": 264, \"text\": \"    def intermediate_queue(self) -> IntermediateQueue:\"}, {\"file\": \"rq/queue.py\", \"line\": 265, \"text\": \"        \\\"\\\"\\\"Returns the IntermediateQueue instance for this Queue.\\\"\\\"\\\"\"}, {\"file\": \"rq/queue.py\", \"line\": 266, \"text\": \"        return IntermediateQueue(self.key, connection=self.connection)\"}, {\"file\": \"rq/queue.py\", \"line\": 1717, \"text\": \"        intermediate_queue = IntermediateQueue(queue_key, connection)\"}, {\"file\": \"tests/test_intermediate_queue.py\", \"line\": 7, \"text\": \"from rq.intermediate_queue import IntermediateQueue\"}, {\"file\": \"tests/test_intermediate_queue.py\", \"line\": 14, \"text\": \"class TestIntermediateQueue(RQTestCase):\"}, {\"file\": \"tests/test_intermediate_queue.py\", \"line\": 18, \"text\": \"        self.intermediate_queue = IntermediateQueue(self.queue.key, connection=self.connection)\"}], \"truncated\": false}"
+    }
+  ]
+}

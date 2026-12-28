@@ -1,0 +1,25 @@
+{
+  "run_id": "agent_eval_rq_agent_eval_v1_20261228T162834Z",
+  "timestamp": "2026-12-28T16:28:34.208330+00:00",
+  "suite_name": "rq_agent_eval_v1",
+  "suite_file": "evaluation\\agent\\tasks\\rq\\rq_eval_v1.json",
+  "repository_id": "rq",
+  "adapter": "genai",
+  "model": "gemini-3.5-flash",
+  "model_version": "gemini-3.5-flash",
+  "temperature": 0.0,
+  "seed": 42,
+  "config_hash": "59b45484f2ed2a0d751448ec9224d41a3afc96d7866c65c6facc90885d2c9f5f",
+  "arm_order": "alternating",
+  "repeats": 1,
+  "budget": {
+    "max_turns": 10,
+    "max_tool_calls": 20,
+    "max_total_tokens": null,
+    "timeout_seconds": 180.0,
+    "command_timeout_seconds": 60.0
+  },
+  "mcp_pin_repository_id": true,
+  "python_version": "3.13.3",
+  "git_version": "git version 2.39.0.windows.2"
+}

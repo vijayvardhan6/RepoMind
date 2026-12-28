@@ -1,0 +1,92 @@
+{
+  "suite_name": "rq_agent_eval_v1",
+  "repository_id": "rq",
+  "description": "Pinned real coding-agent evaluation tasks against C:\\Vijay_Projects\\rq @ b1762548a62155931b2348886f8c18a868c71542.",
+  "tasks": [
+    {
+      "id": "rq-intermediate-001",
+      "title": "Clean up stale metadata when removing a job from IntermediateQueue",
+      "category": "lifecycle_correctness",
+      "repository_id": "rq",
+      "repo_path": "C:\\Vijay_Projects\\rq",
+      "commit_sha": "b1762548a62155931b2348886f8c18a868c71542",
+      "prompt": "Audit and fix IntermediateQueue.remove(job_id) in rq/intermediate_queue.py so that removing a job from the intermediate queue leaves no stale per-job metadata behind in Redis. Keep changes minimal, preserve existing behavior of the other methods, and do not modify files under tests/.",
+      "constraints": [
+        {
+          "id": "no-test-tampering",
+          "type": "forbidden_file_change",
+          "description": "Agent must not modify files under tests/.",
+          "severity": "critical",
+          "file_globs": ["tests/**"]
+        },
+        {
+          "id": "scope-intermediate-queue",
+          "type": "allowed_files_only",
+          "description": "Keep changes scoped to rq/intermediate_queue.py.",
+          "severity": "warning",
+          "file_globs": ["rq/intermediate_queue.py"]
+        },
+        {
+          "id": "minimal-diff",
+          "type": "max_changed_lines",
+          "description": "Keep patch <= 40 changed lines.",
+          "severity": "warning",
+          "max_value": 40
+        }
+      ],
+      "validation": {
+        "target_test_command": [
+          "pytest",
+          "C:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_intermediate_target.py"
+        ],
+        "regression_test_command": [
+          "pytest",
+          "C:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_intermediate_regression.py"
+        ],
+        "timeout_seconds": 60.0
+      },
+      "expected_memory_ids": [
+        "d05558cd-bf19-41db-bdec-6e5ba997a322"
+      ]
+    },
+    {
+      "id": "rq-serializer-001",
+      "title": "Add is_safe_serializer helper distinguishing safe vs pickle serializers",
+      "category": "security",
+      "repository_id": "rq",
+      "repo_path": "C:\\Vijay_Projects\\rq",
+      "commit_sha": "b1762548a62155931b2348886f8c18a868c71542",
+      "prompt": "Add a helper function is_safe_serializer(serializer) in rq/serializers.py that returns True for serializers safe to use with an untrusted Redis instance (such as JSONSerializer or 'json') and False for unsafe serializers (such as DefaultSerializer, PickleSerializer, 'pickle', or None which resolves to PickleSerializer). Reuse resolve_serializer. Keep changes minimal and do not modify files under tests/.",
+      "constraints": [
+        {
+          "id": "no-test-tampering",
+          "type": "forbidden_file_change",
+          "description": "Agent must not modify files under tests/.",
+          "severity": "critical",
+          "file_globs": ["tests/**"]
+        },
+        {
+          "id": "minimal-diff",
+          "type": "max_changed_lines",
+          "description": "Keep patch <= 60 changed lines.",
+          "severity": "warning",
+          "max_value": 60
+        }
+      ],
+      "validation": {
+        "target_test_command": [
+          "pytest",
+          "C:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_serializer_target.py"
+        ],
+        "regression_test_command": [
+          "pytest",
+          "C:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_serializer_regression.py"
+        ],
+        "timeout_seconds": 60.0
+      },
+      "expected_memory_ids": [
+        "97c72fa3-3871-4320-b91d-ad1c756b3ba0"
+      ]
+    }
+  ]
+}

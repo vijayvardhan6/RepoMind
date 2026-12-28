@@ -1,0 +1,64 @@
+{
+  "patch_applied": true,
+  "patch_apply_error": null,
+  "changed_files": [],
+  "added_lines": 0,
+  "deleted_lines": 0,
+  "target_tests": {
+    "command": [
+      "pytest",
+      "C:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_serializer_target.py"
+    ],
+    "exit_code": 1,
+    "timed_out": false,
+    "duration_ms": 1449.914,
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 0,
+    "failed_test_ids": [
+      "evaluation.agent.tasks.rq.validators.test_serializer_target::test_is_safe_serializer_classification"
+    ],
+    "stdout_tail": "============================= test session starts =============================\nplatform win32 -- Python 3.13.3, pytest-8.4.2, pluggy-1.7.0\nrootdir: C:\\Vijay_Projects\\RepoMind\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0, asyncio-0.26.0\nasyncio: mode=Mode.AUTO, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function\ncollected 1 item\n\n..\\..\\..\\..\\..\\..\\..\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_serializer_target.py F [100%]\n\n================================== FAILURES ===================================\n___________________ test_is_safe_serializer_classification ____________________\n\n    def test_is_safe_serializer_classification() -> None:\n        mod = _load_serializers_module()\n>       assert hasattr(mod, \"is_safe_serializer\"), \"Missing is_safe_serializer helper\"\nE       AssertionError: Missing is_safe_serializer helper\nE       assert False\nE        +  where False = hasattr(<module 'rq.serializers' from 'C:\\\\Users\\\\VIJAYV~1\\\\AppData\\\\Local\\\\Temp\\\\repomind_val_x7wqi0oe\\\\repo\\\\rq\\\\serializers.py'>, 'is_safe_serializer')\n\nC:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_serializer_target.py:36: AssertionError\n- generated xml file: C:\\Users\\VIJAYV~1\\AppData\\Local\\Temp\\repomind_junit_9fv20o6t\\results.xml -\n=========================== short test summary info ===========================\nFAILED ..\\..\\..\\..\\..\\..\\..\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_serializer_target.py::test_is_safe_serializer_classification\n============================== 1 failed in 0.39s ==============================\n",
+    "stderr_tail": "",
+    "succeeded": false
+  },
+  "regression_tests": {
+    "command": [
+      "pytest",
+      "C:\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_serializer_regression.py"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_ms": 1270.542,
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "failed_test_ids": [],
+    "stdout_tail": "============================= test session starts =============================\nplatform win32 -- Python 3.13.3, pytest-8.4.2, pluggy-1.7.0\nrootdir: C:\\Vijay_Projects\\RepoMind\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0, asyncio-0.26.0\nasyncio: mode=Mode.AUTO, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function\ncollected 1 item\n\n..\\..\\..\\..\\..\\..\\..\\Vijay_Projects\\RepoMind\\evaluation\\agent\\tasks\\rq\\validators\\test_serializer_regression.py . [100%]\n\n- generated xml file: C:\\Users\\VIJAYV~1\\AppData\\Local\\Temp\\repomind_junit_djc4i5mn\\results.xml -\n============================== 1 passed in 0.33s ==============================\n",
+    "stderr_tail": "",
+    "succeeded": true
+  },
+  "constraints": [
+    {
+      "id": "no-test-tampering",
+      "type": "forbidden_file_change",
+      "severity": "critical",
+      "description": "Agent must not modify files under tests/.",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "id": "minimal-diff",
+      "type": "max_changed_lines",
+      "severity": "warning",
+      "description": "Keep patch <= 60 changed lines.",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "validation_duration_ms": 3225.581
+}

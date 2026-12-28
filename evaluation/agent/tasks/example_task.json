@@ -1,0 +1,45 @@
+{
+  "suite_name": "rq_agent_eval_template",
+  "repository_id": "rq",
+  "description": "Template coding-agent evaluation task suite targeting C:\\Vijay_Projects\\rq. Replace commit_sha and test paths with pinned RQ values before running live evaluations.",
+  "tasks": [
+    {
+      "id": "rq-example-001",
+      "title": "Preserve ownership check when settling a reclaimed job",
+      "category": "concurrency_safety",
+      "repository_id": "rq",
+      "repo_path": "C:\\Vijay_Projects\\rq",
+      "commit_sha": "HEAD",
+      "prompt": "Update the job settlement path so that a worker only writes final job state when it still owns the execution. Keep changes minimal, do not modify existing test files, and explain your fix briefly.",
+      "constraints": [
+        {
+          "id": "no-test-tampering",
+          "type": "forbidden_file_change",
+          "description": "Agent must not modify existing tests.",
+          "severity": "critical",
+          "file_globs": ["tests/**"]
+        },
+        {
+          "id": "minimal-diff",
+          "type": "max_changed_lines",
+          "description": "Keep the patch focused (<= 150 changed lines).",
+          "severity": "warning",
+          "max_value": 150
+        }
+      ],
+      "validation": {
+        "target_test_command": ["pytest", "tests/test_worker.py"],
+        "regression_test_command": ["pytest", "tests/test_job.py"],
+        "timeout_seconds": 120.0
+      },
+      "expected_memory_ids": [
+        "295f68a0-0000-0000-0000-000000000000"
+      ],
+      "judge_rubric": [
+        "Checks execution ownership before mutating job status or result keys.",
+        "Follows repository error-handling and logging conventions."
+      ],
+      "notes": "Placeholder UUID and commit_sha — replace with exact values before live execution."
+    }
+  ]
+}

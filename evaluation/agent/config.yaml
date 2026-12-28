@@ -1,0 +1,45 @@
+# Coding-Agent Effectiveness Evaluation configuration (no secrets).
+# Set GOOGLE_API_KEY / GEMINI_API_KEY and REPOMIND_DATABASE_URL via environment variables.
+
+adapter: "genai"
+model: "gemini-3.5-flash"
+model_version: "gemini-3.5-flash"
+temperature: 0.0
+seed: 42
+
+default_repo_path: "C:\\Vijay_Projects\\rq"
+tasks_path: "evaluation/agent/tasks"
+results_dir: "evaluation/agent/results"
+arm_order: "alternating"
+repeats: 1
+
+budget:
+  max_turns: 10
+  max_tool_calls: 20
+  max_total_tokens: null
+  timeout_seconds: 180.0
+  command_timeout_seconds: 60.0
+
+mcp:
+  command: ".venv\\Scripts\\python.exe"
+  args: ["-m", "repomind.mcp", "--transport", "stdio"]
+  env: {}
+  pin_repository_id: true
+  startup_timeout_seconds: 30.0
+
+judge:
+  enabled: false
+  model: "gemini-2.5-flash"
+  temperature: 0.0
+  timeout_seconds: 60.0
+
+# Optional per-model USD pricing per 1M tokens for cost trade-off reporting.
+pricing:
+  gemini-2.5-pro:
+    input_per_million_usd: 1.25
+    output_per_million_usd: 10.00
+    cached_input_per_million_usd: 0.3125
+  gemini-2.5-flash:
+    input_per_million_usd: 0.30
+    output_per_million_usd: 2.50
+    cached_input_per_million_usd: 0.075
