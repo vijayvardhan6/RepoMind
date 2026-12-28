@@ -39,19 +39,15 @@ RepoMind acts as an assistant-independent memory backend that complements code s
 
 ## The Problem
 
-Coding agents start each session with what they can inspect right now: source files, tests, and local documentation. Critical engineering context is routinely missing from those files because it is spread across:
+AI coding agents are built around the current repository state and whatever context is available inside a single session. They can read the code as it exists today, but source code alone does not explain *why* an implementation looks the way it does, what alternatives were ruled out, or which constraints future changes must preserve.
 
-- Pull request discussions and code review comments
-- Incident reports and postmortems
-- Architecture decision records and design docs
-- Debugging sessions and developer handoffs
-- Temporary compatibility constraints waiting on external consumers
+Across sessions, important repository-specific knowledge—decisions, constraints, implementation reasoning, and lessons learned—either disappears when a session ends or stays scattered across developer notes, discussions, PRs, incidents, and ADRs. As a result, agents working in a familiar codebase can:
 
-Without persistent, repository-scoped memory, coding agents can propose locally reasonable changes that:
+- Repeat mistakes that were already diagnosed and fixed in earlier work
+- Violate existing constraints or compatibility requirements that are not obvious from local code
+- Propose changes that conflict with the reasoning behind the current implementation
 
-- Remove compatibility adapters still depended on by downstream webhooks or consumers
-- Reintroduce retry or caching bugs that were fixed in a past incident
-- Violate operational invariants that are not obvious from a single file
+To stay reliable over time, this knowledge needs to be captured as structured, maintainable memories tied to the repository and retrieved selectively through MCP when a coding agent actually needs it.
 
 ---
 
