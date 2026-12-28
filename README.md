@@ -76,26 +76,47 @@ Without persistent memory, a coding agent starts each session from the current f
 | **Known pitfalls** | Can reintroduce issues or repeat approaches that already failed in earlier work. | Retrieves `pitfall` and `incident` memories (including exact symbols like `--burst`, `__main__`, or error codes). |
 | **Debugging context** | Starts investigation from scratch using only current logs and source files. | Checks `operational_knowledge` and uses `get_related_memories` to surface adjacent context linked by tags, module, or supersession. |
 
-### Concrete Example (VS Code MCP Integration)
+### Real Scenario (via RepoMind MCP)
 
-With RepoMind configured in `.vscode/mcp.json` over `stdio` and pinned to `payment-service` via `REPOMIND_MCP_REPOSITORY_ID`, consider the task:
+Using the live `repomind` MCP server over `stdio`, consider the following task on the `rq` repository:
 
-> *"Clean up the legacy `status_code` field from the payment webhook response."*
+> *"Simplify the scheduler heartbeat renewal loop that extends the Redis lock."*
 
-- **Without RepoMind:** The agent inspects the current payment controller and local references. If no internal caller uses `status_code` anymore, it may conclude the field is unused and propose removing it—unaware that external webhook consumers still depend on it.
-- **With RepoMind:** Before editing, the agent calls the MCP server directly:
+- **Before (without RepoMind):** The agent reads the heartbeat code and sees a Redis lock renewal call. Without repository history, it may refactor the loop without verifying lock ownership, risking duplicate job scheduling when a paused or delayed scheduler renews a lock that another instance has already acquired.
+- **After (with RepoMind via MCP):** Before editing, the agent queries `search_memories` for `repository_id: "rq"` and can inspect the full record with `get_memory`:
   ```json
   {
-    "tool": "search_memories",
+    "tool": "get_memory",
     "arguments": {
-      "query": "legacy payment webhook status_code response format",
-      "repository_id": "payment-service",
-      "service_name": "payment",
-      "top_k": 5
+      "memory_id": "3d12742b-aa91-456d-9aae-32b800f3c372",
+      "repository_id": "rq"
     }
   }
   ```
-  `search_memories` returns matching memories along with `related_memories`, similarity scores, and `source_references`. The agent sees the active constraint to retain the legacy envelope, can call `get_memory` to inspect its full lifecycle metadata and `PR-412` reference, or call `get_related_memories` to check adjacent constraints before deciding how to proceed. If the constraint is no longer accurate after the migration completes, it can flag it non-destructively with `report_memory_feedback` (`feedback_type: "stale"`).
+  Actual MCP response (from the local `rq` memory store):
+  ```json
+  {
+    "id": "3d12742b-aa91-456d-9aae-32b800f3c372",
+    "repository_id": "rq",
+    "service_name": "rq",
+    "module_name": "scheduler",
+    "title": "Verify scheduler lock ownership before renewing its heartbeat",
+    "content": "RQ scheduler instances use Redis locks to prevent multiple schedulers from processing the same queue simultaneously. A scheduler may experience delays or network instability, allowing its lock to expire and another scheduler to acquire it. The original scheduler must verify that it still owns the lock before renewing its expiration. Otherwise, multiple scheduler instances may believe they own the same queue and schedule duplicate jobs. Use a unique ownership token and verify ownership during heartbeat renewal.",
+    "memory_type": "constraint",
+    "scope": "repository",
+    "status": "active",
+    "confidence": 0.98,
+    "tags": ["rq", "redis", "scheduler", "distributed-lock", "heartbeat", "duplicate-jobs", "concurrency"],
+    "source_references": [
+      {
+        "ref_type": "issue",
+        "external_id": "2338",
+        "url": "https://github.com/rq/rq/issues/2338"
+      }
+    ]
+  }
+  ```
+  The agent sees the active constraint and its linked issue (`#2338`) before editing, so it preserves the unique ownership-token check during heartbeat renewal. It can also call `get_related_memories` for adjacent scheduler constraints, or flag outdated records non-destructively via `report_memory_feedback` (`feedback_type: "stale"`).
 
 ---
 
@@ -261,21 +282,33 @@ sequenceDiagram
 
 **Why it helps:** Instead of treating the legacy envelope as dead code based only on local references, the agent sees the active constraint and its PR provenance before proposing a breaking change.
 
-### Example 2: Exact Technical Identifiers & Failure Modes
+### Example 2: Exact Technical Identifiers (`first_seen`) & Failure Modes
 
 **Engineering question:**
-> "Why does defining a callable inside `__main__` break distributed execution?"
+> "Why do we need to delete `first_seen` metadata when a job leaves the intermediate queue?"
 
-Standard English stemming and pure dense embeddings can under-weight literal symbols such as `__main__`, `first_seen`, `max_idle_time`, `--burst`, `BLPOP`, or `WRONGTYPE`. RepoMind's deterministic `query_analysis` extracts those tokens and queries them with PostgreSQL's unstemmed `simple` FTS dictionary and case-insensitive literal `ILIKE` matching alongside `pgvector` similarity, surfacing the exact pitfall memory ahead of broadly worded worker memories.
+**Stored memory (`constraint`, `status: active`):**
+```json
+{
+  "title": "Delete first_seen metadata when jobs leave the intermediate queue",
+  "content": "RQ's IntermediateQueue uses a first_seen timestamp to identify jobs that remain stuck in the intermediate queue. This metadata must be deleted when a job leaves the intermediate queue. If the first_seen key survives after removal, a later dequeue of the same job ID can be incorrectly classified as an already-stuck job. Concurrent worker maintenance operations can then requeue the same job multiple times, consume additional retries, or mark a currently executing job as failed. Cleanup of intermediate queue entries must also clean up their associated first_seen metadata.",
+  "memory_type": "constraint",
+  "scope": "repository",
+  "service_name": "rq",
+  "module_name": "intermediate_queue",
+  "tags": ["rq", "redis", "intermediate-queue", "cleanup", "stale-metadata", "retry", "concurrency"],
+  "confidence": 0.99,
+  "source_references": [
+    {
+      "ref_type": "issue",
+      "external_id": "2610",
+      "url": "https://github.com/rq/rq/issues/2610"
+    }
+  ]
+}
+```
 
-### Example 3: MCP Tool Prompts in Copilot / Claude Code
-
-Once connected to RepoMind over MCP, coding assistants can invoke:
-
-- **Search constraints:** *"Use RepoMind `search_memories` for `repository_id: 'payment-service'` to check why we retain the legacy payment response format."*
-- **Inspect provenance:** *"Call `get_memory` for memory `<uuid>` in `payment-service` and show its PR/commit `source_references`."*
-- **Explore related context:** *"Call `get_related_memories` for memory `<uuid>` in `payment-service` to find related constraints or incidents."*
-- **Flag outdated knowledge:** *"Call `report_memory_feedback` on memory `<uuid>` in `payment-service` with `feedback_type: 'stale'` explaining that the v1 webhook endpoint was retired."*
+**Why it helps:** Standard English stemming and pure dense embeddings can under-weight literal symbols like `first_seen`. RepoMind's deterministic `query_analysis` extracts exact technical identifiers and matches them via unstemmed `simple` FTS and `ILIKE` alongside `pgvector` similarity—surfacing this constraint and its issue reference before a cleanup change drops the metadata deletion.
 
 ---
 
